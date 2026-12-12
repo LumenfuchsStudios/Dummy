@@ -1,0 +1,32 @@
+{
+    "output": "build/debug",
+    "pipeline": [
+        {
+            "data_pack": {
+                "load": [
+                    "src/dummy_lib",
+                    "src/lumenfuchs"
+                ]
+            },
+            "resource_pack": {
+                "load": [
+                    "src/lumenfuchs"
+                ]
+            }
+        },
+        {
+            "data_pack": {
+                "load": [
+                    "src/lumenfuchs-dummy",
+                    "assets/data_pack"
+                ]
+            },
+            "resource_pack": {
+                "load": [
+                    "src/lumenfuchs-dummy",
+                    "assets/resource_pack"
+                ]
+            }
+        }
+    ]
+}

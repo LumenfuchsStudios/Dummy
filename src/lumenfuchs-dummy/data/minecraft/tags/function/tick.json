@@ -1,6 +1,5 @@
 {
 	"values": [
-		"dummy_lib:__core/tick",
 		"lumenfuchs-dummy:core/tick"
 	]
 }

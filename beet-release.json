@@ -1,0 +1,14 @@
+{
+    "extend": [
+        "beet.json"
+    ],
+    "output": "build/release",
+    "name": "Lumenfuchs' Dummy",
+    "version": "2.0.0-dev",
+    "data_pack": {
+        "zipped": true
+    },
+    "resource_pack": {
+        "zipped": true
+    }
+}

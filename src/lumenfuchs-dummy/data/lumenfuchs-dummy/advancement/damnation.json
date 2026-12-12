@@ -1,5 +1,5 @@
 {
-    "parent": "lumenfuchs-dummy:the_dummy",
+    "parent": "lumenfuchs-dummy:get_void_shard",
     "display": {
         "icon": {
             "id": "charcoal"

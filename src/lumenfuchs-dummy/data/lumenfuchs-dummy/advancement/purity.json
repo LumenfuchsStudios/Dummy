@@ -1,5 +1,5 @@
 {
-    "parent": "lumenfuchs-dummy:the_dummy",
+    "parent": "lumenfuchs-dummy:get_cleanser",
     "display": {
         "icon": {
             "id": "sugar",

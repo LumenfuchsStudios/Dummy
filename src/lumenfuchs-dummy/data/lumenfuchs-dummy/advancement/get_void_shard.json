@@ -1,0 +1,43 @@
+{
+    "parent": "lumenfuchs-dummy:the_dummy",
+    "display": {
+        "icon": {
+            "id": "echo_shard",
+            "components": {
+                "enchantment_glint_override": true
+            }
+        },
+        "title": {
+            "translate": "advancements.lumenfuchs-dummy.get_void_shard.title",
+            "fallback": "Crystallized Malice"
+        },
+        "description": {
+            "translate": "advancements.lumenfuchs-dummy.get_void_shard.description",
+            "fallback": "Obtain a Void Shard."
+        },
+        "frame": "task",
+        "hidden": true
+    },
+    "criteria": {
+        "get_void_shard": {
+            "trigger": "inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "enchanted_book"
+                        ],
+                        "components": {
+                            "custom_data": {
+                                "lumenfuchs-dummy.items.dummy_attack": true
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "experience": 16
+    }
+}

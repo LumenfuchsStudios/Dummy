@@ -1,0 +1,43 @@
+{
+    "parent": "lumenfuchs-dummy:the_dummy",
+    "display": {
+        "icon": {
+            "id": "stick",
+            "components": {
+                "enchantment_glint_override": true
+            }
+        },
+        "title": {
+            "translate": "advancements.lumenfuchs-dummy.get_cleanser.title",
+            "fallback": "Divine Intervention"
+        },
+        "description": {
+            "translate": "advancements.lumenfuchs-dummy.get_cleanser.description",
+            "fallback": "Obtain the Cleanser."
+        },
+        "frame": "task",
+        "hidden": true
+    },
+    "criteria": {
+        "get_cleanser": {
+            "trigger": "inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "stick"
+                        ],
+                        "components": {
+                            "custom_data": {
+                                "dummy_lib.items.dummy_remover": true
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "experience": 12
+    }
+}

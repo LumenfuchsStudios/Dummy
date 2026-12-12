@@ -3,6 +3,10 @@
 ## * Displays extra particles and removes some health when the dummy entity is hit by the Cleanser.
 
 
+# Ignore if dead
+execute if entity @s[tag=dummy_lib.dummy.is_dead] run return fail
+
+
 # Display audiovisual feedback
 playsound entity.wither.hurt hostile @a[distance=..32] ~ ~ ~ 0.8 0.5 0.1
 

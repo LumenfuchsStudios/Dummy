@@ -29,7 +29,7 @@ To update an existing world's datapack, delete the `Lumenfuchs-Dummy` folder at 
 * To open a helpful message containing both links above, run `/function lumenfuchs:_help`,
 
 > [!NOTE]
-> For a complete list of the datapack's capabilities, see [here](./USAGE.md).
+> For a complete list of the datapack's capabilities, see [USAGE](./USAGE.md).
 
 ## License
 

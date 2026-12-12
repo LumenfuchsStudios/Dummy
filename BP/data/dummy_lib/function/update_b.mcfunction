@@ -1,6 +1,6 @@
 ## * AydenTFoxx @ 2025-01-13 .. 2025-04-07
 ## * 
-## * Updates the dummy with entity-like and custom behavior.
+## * Updates the dummy with shared, immutable behavior.
 
 
 #? Failsafe: Set GUID

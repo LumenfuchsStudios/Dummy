@@ -1,0 +1,31 @@
+{
+    "parent": "lumenfuchs-dummy:the_dummy",
+    "display": {
+        "icon": {
+            "id": "sugar",
+            "components": {
+                "enchantment_glint_override": true
+            }
+        },
+        "title": {
+            "translate": "advancements.lumenfuchs-dummy.purity.title",
+            "fallback": "Ascended Being"
+        },
+        "description": {
+            "translate": "advancements.lumenfuchs-dummy.purity.description",
+            "fallback": "The shadows hold no power unto thyself.",
+            "color": "yellow"
+        },
+        "frame": "challenge",
+        "hidden": true
+    },
+    "criteria": {
+        "max_purity": {
+            "trigger": "impossible"
+        }
+    },
+    "rewards": {
+        "experience": 20,
+        "function": "lumenfuchs-dummy:dummy/utils/purity/max"
+    }
+}

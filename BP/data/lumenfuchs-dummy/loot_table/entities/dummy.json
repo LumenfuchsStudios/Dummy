@@ -1,0 +1,187 @@
+{
+    "type": "advancement_reward",
+    "pools": [
+        {
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "stick",
+                    "modifier": [
+                        {
+                            "type": "set_components",
+                            "components": {
+                                "item_name": {
+                                    "translate": "item.lumenfuchs-dummy.cleanser",
+                                    "fallback": "The Cleanser"
+                                },
+                                "lore": [
+                                    {
+                                        "translate": "item.lumenfuchs-dummy.cleanser.lore",
+                                        "fallback": "\"The banishment of all shadowy creatures.\"",
+                                        "color": "gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "rarity": "uncommon",
+                                "enchantment_glint_override": true,
+                                "custom_data": {
+                                    "dummy_lib.items.dummy_remover": true
+                                }
+                            }
+                        }
+                    ],
+                    "quality": 3,
+                    "weight": 3
+                },
+                {
+                    "type": "item",
+                    "name": "wither_skeleton_spawn_egg",
+                    "modifier": [
+                        {
+                            "type": "set_components",
+                            "components": {
+                                "item_name": {
+                                    "translate": "item.lumenfuchs-dummy.dummy_spawn_egg",
+                                    "fallback": "Dummy Spawn Egg"
+                                },
+                                "lore": [
+                                    {
+                                        "translate": "item.lumenfuchs-dummy.dummy_spawn_egg.lore",
+                                        "fallback": "A vile creature lies within.",
+                                        "color": "gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "rarity": "uncommon",
+                                "enchantment_glint_override": true,
+                                "entity_data": {
+                                    "id": "marker",
+                                    "Tags": [
+                                        "lumenfuchs-dummy.dummy.vessel"
+                                    ]
+                                }
+                            }
+                        }
+                    ],
+                    "quality": 2,
+                    "weight": 2
+                },
+                {
+                    "type": "item",
+                    "name": "endermite_spawn_egg",
+                    "modifier": [
+                        {
+                            "type": "set_components",
+                            "components": {
+                                "item_name": {
+                                    "translate": "item.lumenfuchs-dummy.seeker_spawn_egg",
+                                    "fallback": "Seeker Spawn Egg"
+                                },
+                                "lore": [
+                                    {
+                                        "translate": "item.lumenfuchs-dummy.seeker_spawn_egg.lore",
+                                        "fallback": "A pumpkin lies inside.",
+                                        "color": "gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "rarity": "rare",
+                                "enchantment_glint_override": true,
+                                "entity_data": {
+                                    "id": "marker",
+                                    "Tags": [
+                                        "lumenfuchs-dummy.seeker.vessel"
+                                    ]
+                                }
+                            }
+                        }
+                    ],
+                    "quality": 1,
+                    "weight": 5
+                },
+                {
+                    "type": "tag",
+                    "items": "#lumenfuchs-dummy:dummy_material",
+                    "expand": true,
+                    "weight": 8
+                },
+                {
+                    "type": "empty",
+                    "quality": -1,
+                    "weight": 10
+                }
+            ],
+            "rolls": 1,
+            "bonus_rolls": 1.0
+        },
+        {
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "enchanted_book",
+                    "modifier": [
+                        {
+                            "type": "set_components",
+                            "components": {
+                                "stored_enchantments": {
+                                    "vanishing_curse": 1
+                                },
+                                "consumable": {
+                                    "animation": "bow",
+                                    "consume_seconds": 2.4,
+                                    "has_consume_particles": false,
+                                    "on_consume_effects": [
+                                        {
+                                            "type": "play_sound",
+                                            "sound": "ambient.cave"
+                                        }
+                                    ],
+                                    "sound": "ambient.basalt_deltas.mood"
+                                },
+                                "custom_data": {
+                                    "lumenfuchs-dummy.items.dummy_attack": true
+                                },
+                                "item_name": {
+                                    "translate": "item.lumenfuchs-dummy.dummy_attack",
+                                    "fallback": "Void Shard"
+                                },
+                                "item_model": "echo_shard",
+                                "lore": [
+                                    {
+                                        "translate": "item.lumenfuchs-dummy.dummy_attack.lore",
+                                        "fallback": "\"A shard of the Dummy's grim power.\"",
+                                        "italic": false,
+                                        "color": "gray"
+                                    }
+                                ],
+                                "max_stack_size": 16,
+                                "rarity": "rare",
+                                "use_cooldown": {
+                                    "seconds": 0.8,
+                                    "cooldown_group": "lumenfuchs-dummy:dummy.attack"
+                                }
+                            }
+                        }
+                    ],
+                    "quality": 3,
+                    "weight": 1
+                },
+                {
+                    "type": "empty",
+                    "quality": -1,
+                    "weight": 3
+                }
+            ],
+            "rolls": 1,
+            "bonus_rolls": 0.0,
+            "condition": {
+                "type": "entity_properties",
+                "entity": "this",
+                "predicate": {
+                    "nbt": "{ Tags: [ lumenfuchs-dummy.entity.dummy ] }"
+                }
+            }
+        }
+    ],
+    "random_sequence": "lumenfuchs-dummy:dummy_eg"
+}

@@ -1,6 +1,6 @@
 ## * AydenTFoxx @ 2025-01-16 .. 2025-04-08
 ## * 
-## * Updates the dummy with entity-like and custom behavior.
+## * Updates the dummy with entity-like physics and behavior.
 
 ## ? Function Arguments:
 #? storage: The namespaced storage to read the datapack's settings from.

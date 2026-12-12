@@ -1,0 +1,13 @@
+{
+	"criteria": {
+		"build_totem": {
+			"trigger": "placed_block",
+			"conditions": {
+				"location": "lumenfuchs-dummy:dummy_totem"
+			}
+		}
+	},
+	"rewards": {
+		"function": "lumenfuchs-dummy:dummy/events/totem_built"
+	}
+}

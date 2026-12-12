@@ -1,6 +1,6 @@
 {
 	"values": [
 		"dummy_lib:__core/load",
-		"lumenfuchs:load"
+		"lumenfuchs-dummy:core/load"
 	]
 }

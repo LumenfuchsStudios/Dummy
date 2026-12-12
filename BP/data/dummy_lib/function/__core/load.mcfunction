@@ -55,9 +55,6 @@ execute unless score #dummy_lib.current_version dummy_lib.dummy matches 1.. unle
 execute unless score #dummy_lib.current_version dummy_lib.dummy = #dummy_lib.target_version dummy_lib.dummy \
 	run return run function dummy_lib:__core/upgrade_version
 
-# Initialize settings
-execute unless data storage dummy_lib:flags { first_load: true } run function dummy_lib:__core/load_settings
-
 
 # Set first load
 execute unless data storage dummy_lib:flags { first_load: true } run data modify storage dummy_lib:flags first_load_true set value true

@@ -1,0 +1,20 @@
+{
+	"criteria": {
+		"requirement": {
+			"trigger": "using_item",
+			"conditions": {
+				"item": {
+					"items": "enchanted_book",
+					"components": {
+						"custom_data": {
+							"lumenfuchs-dummy.items.dummy_attack": true
+						}
+					}
+				}
+			}
+		}
+	},
+	"rewards": {
+		"function": "lumenfuchs-dummy:items/dummy_attack/charge"
+	}
+}

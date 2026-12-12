@@ -20,7 +20,7 @@
 	},
 	"criteria": {
 		"world_loaded": {
-			"trigger": "impossible"
+			"trigger": "tick"
 		}
 	}
 }

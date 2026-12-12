@@ -1,0 +1,15 @@
+{
+    "type": "set_count",
+    "count": 0,
+    "condition": {
+        "type": "entity_properties",
+        "entity": "this",
+        "predicate": {
+            "equipment": {
+                "mainhand": {
+                    "items": "writable_book"
+                }
+            }
+        }
+    }
+}

@@ -1,8 +1,8 @@
 {
-	"condition": "any_of",
+	"type": "any_of",
 	"terms": [
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "#dummy_lib:redstone_source"
@@ -10,7 +10,7 @@
 			}
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "#dummy_lib:redstone_source"
@@ -19,7 +19,7 @@
 			"offsetY": 1
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "#dummy_lib:redstone_source"
@@ -28,7 +28,7 @@
 			"offsetY": -1
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": [
@@ -41,7 +41,7 @@
 			}
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "redstone_wire",
@@ -52,7 +52,7 @@
 			}
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "redstone_wire",
@@ -63,7 +63,7 @@
 			}
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "redstone_wire",
@@ -74,7 +74,7 @@
 			}
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "redstone_wire",
@@ -85,7 +85,7 @@
 			}
 		},
 		{
-			"condition": "location_check",
+			"type": "location_check",
 			"predicate": {
 				"block": {
 					"blocks": "redstone_wire",
@@ -96,10 +96,10 @@
 			}
 		},
 		{
-			"condition": "all_of",
+			"type": "all_of",
 			"terms": [
 				{
-					"condition": "location_check",
+					"type": "location_check",
 					"predicate": {
 						"block": {
 							"blocks": "#dummy_lib:transparent"
@@ -108,7 +108,7 @@
 					"offsetY": -1
 				},
 				{
-					"condition": "location_check",
+					"type": "location_check",
 					"predicate": {
 						"block": {
 							"blocks": "#dummy_lib:transparent"
@@ -117,7 +117,7 @@
 					"offsetY": -2
 				},
 				{
-					"condition": "location_check",
+					"type": "location_check",
 					"predicate": {
 						"block": {
 							"blocks": "#dummy_lib:transparent"
@@ -128,12 +128,12 @@
 			]
 		},
 		{
-			"condition": "all_of",
+			"type": "all_of",
 			"terms": [
 				{
-					"condition": "inverted",
+					"type": "inverted",
 					"term": {
-						"condition": "location_check",
+						"type": "location_check",
 						"predicate": {
 							"block": {
 								"blocks": "#dummy_lib:transparent"
@@ -142,9 +142,9 @@
 					}
 				},
 				{
-					"condition": "inverted",
+					"type": "inverted",
 					"term": {
-						"condition": "location_check",
+						"type": "location_check",
 						"predicate": {
 							"block": {
 								"blocks": "#dummy_lib:transparent"
@@ -154,9 +154,9 @@
 					}
 				},
 				{
-					"condition": "inverted",
+					"type": "inverted",
 					"term": {
-						"condition": "location_check",
+						"type": "location_check",
 						"predicate": {
 							"block": {
 								"blocks": "#dummy_lib:transparent"

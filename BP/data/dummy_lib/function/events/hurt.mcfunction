@@ -9,6 +9,9 @@
 # Ignore if invulnerable
 execute if entity @s[tag=dummy_lib.dummy.is_hurt] run return fail
 
+# Ignore if dead
+execute if entity @s[tag=dummy_lib.dummy.is_dead] run return fail
+
 
 # If harming item was Golden Arcane's Remover Stick, instantly perish.
 execute if items entity @p weapon.mainhand stick[custom_data~{ goldark.items.remover_stick: true }] run return run function dummy_lib:utils/force_remove
@@ -16,12 +19,12 @@ execute if items entity @p weapon.mainhand debug_stick[custom_data~{ goldark.ite
 
 # If harming item was The Cleanser, deal extra damage
 execute if items entity @p weapon.mainhand stick[custom_data~{ dummy_lib.items.dummy_remover: true }] run function dummy_lib:events/hit_by_cleanser
-execute if items entity @p weapon.mainhand stick[custom_data~{ lumenfuchs.items.dummy_remover: true }] run function dummy_lib:events/hit_by_cleanser
+execute if items entity @p weapon.mainhand stick[custom_data~{ lumenfuchs-dummy.items.dummy_remover: true }] run function dummy_lib:events/hit_by_cleanser
 
 
 # Display audiovisual feedback
 execute unless entity @s[tag=dummy_lib.dummy.is_dead] run playsound entity.generic.hurt neutral @a[distance=..16] ~ ~ ~
-$execute unless entity @s[tag=dummy_lib.dummy.is_dead] run particle block{ block_state: { Name: $(torso) } } ~ ~1 ~ 0.0 0.0 0.0 1.0 12
+$execute unless entity @s[tag=dummy_lib.dummy.is_dead] run particle block{ block_state: { id: $(torso) } } ~ ~1 ~ 0.0 0.0 0.0 1.0 12
 
 
 # Remove health

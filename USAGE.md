@@ -8,7 +8,7 @@ The datapack adds a singular entity: the Dummy. Relentless and nigh-unstoppable,
 
 The Dummy is a condensed mass of darkness, said to be from the depths of the Void. Some even go as far as to say it is an omen which seeks those who are abandoned by their gods.
 
-By default, the Dummy does not spawn on its own (see [here](#dummynatural_spawning-default-true)). In order to be present in a world, the player must summon it by either of two methods:
+By default, the Dummy does not spawn on its own (see [#Natural Spawning](#dummynatural_spawning-default-true)). In order to be present in a world, the player must summon it by either of two methods:
 
 * Running the command: `/function lumenfuchs:dummy/summon`
 * Building a Dummy Totem, made with (almost) any black-dyed material placed in a T shape, with a Glowstone block at its top.
@@ -26,7 +26,7 @@ When targeted, a player may also hear the faint sound of wind unusually agitated
 
 The Dummy has a set of default behaviors whenever there are players within its detection range:
 
-| Range (inclusive) | Behavior   |
+| Range (inclusive) | Behavior |
 | :---------------: | -------- |
 | 512 blocks (32 chunks) | The Dummy *stalks* the nearest player, walking towards their position. It phases through blocks and climbs any wall, but will avoid holes and strongly powered redstone. |
 | 128 blocks (8 chunks) | The Dummy *stares* the nearest player, facing its body towards its target. If stared back, it freezes. |

@@ -39,4 +39,4 @@ data remove storage lumenfuchs-dummy:flags first_load
 scoreboard players operation #lumenfuchs_dummy.current_version dummy_lib.dummy = #lumenfuchs_dummy.target_version dummy_lib.dummy
 
 # Reload datapack
-function lumenfuchs-dummy:load
+function lumenfuchs-dummy:core/load

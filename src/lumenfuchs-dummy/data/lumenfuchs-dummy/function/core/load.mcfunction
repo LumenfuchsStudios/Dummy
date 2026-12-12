@@ -53,11 +53,11 @@ execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy matches 1
 
 # Update to latest version
 execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy = #lumenfuchs_dummy.target_version dummy_lib.dummy \
-        run return run function lumenfuchs-dummy:upgrade_version
+        run return run function lumenfuchs-dummy:core/upgrade_version
 
 
 # Initialize settings
-execute unless data storage lumenfuchs-dummy:flags { first_load: true } run function lumenfuchs-dummy:load_settings
+execute unless data storage lumenfuchs-dummy:flags { first_load: true } run function lumenfuchs-dummy:core/load_settings
 
 # Set first load
 execute unless data storage lumenfuchs-dummy:flags { first_load: true } run data modify storage lumenfuchs-dummy:flags first_load_true set value true

@@ -74,7 +74,7 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove s
 execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage lumenfuchs-dummy:flags first_load_true
 execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage lumenfuchs-dummy:flags first_load_settings
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=400..500 }] run schedule function lumenfuchs-dummy:load 20t
+execute if entity @s[scores={ lumenfuchs-dummy.settings=400..500 }] run schedule function lumenfuchs-dummy:core/load 20t
 
 
 ## * SET

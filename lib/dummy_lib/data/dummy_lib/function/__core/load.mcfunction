@@ -57,5 +57,4 @@ execute unless score #dummy_lib.current_version dummy_lib.dummy = #dummy_lib.tar
 
 
 # Set first load
-execute unless data storage dummy_lib:flags { first_load: true } run data modify storage dummy_lib:flags first_load_true set value true
 execute unless data storage dummy_lib:flags { first_load: true } run data modify storage dummy_lib:flags first_load set value true

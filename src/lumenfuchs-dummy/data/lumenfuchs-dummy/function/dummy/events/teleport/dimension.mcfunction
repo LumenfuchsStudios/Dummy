@@ -46,11 +46,8 @@ execute if score @s dummy_lib.dummy matches 180 if data storage lumenfuchs-dummy
 execute if score @s dummy_lib.dummy matches 180.. unless block ~ ~-1 ~ #dragon_immune run particle soul_fire_flame ^ ^ ^0.5 0.1 0.1 0.1 0.01 2 force
 execute if score @s dummy_lib.dummy matches 180.. unless block ~ ~-1 ~ #dragon_immune run particle soul_fire_flame ^ ^ ^-0.5 0.1 0.1 0.1 0.01 2 force
 
-execute if score @s dummy_lib.dummy matches 180.. unless data storage lumenfuchs-dummy:flags { dummy: { griefing: true } } \
-		run return run function dummy_lib:physics/move { direction: "~ ~-0.5 ~" }
-
-execute if score @s dummy_lib.dummy matches 180.. unless block ~ ~-1 ~ #dragon_immune \
-		run return run setblock ~ ~-1 ~ air destroy
+execute if score @s dummy_lib.dummy matches 180.. if data storage lumenfuchs-dummy:flags { dummy: { griefing: true } } \
+		unless block ~ ~-1 ~ #dragon_immune run setblock ~ ~-1 ~ air destroy
 
 
 # Phase through blocks (unbreakable: Dragon-immune)

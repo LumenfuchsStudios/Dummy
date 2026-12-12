@@ -3,6 +3,12 @@
 ## * Periodically attempts to spawn the Dummy while the player is in dark areas.
 
 
+## Ignore if under skylight and spawn_with_player_under_skylight (yea love the name) is disabled.
+execute unless data storage lumenfuchs-dummy:flags { dummy: { spawn_with_player_under_skylight: true } } \
+		if predicate dummy_lib:block/is_under_skylight \
+		run return fail
+
+
 # Tick clock
 scoreboard players operation @s dummy_lib.dummy += #dummy_lib_tick_rate_a dummy_lib.dummy
 

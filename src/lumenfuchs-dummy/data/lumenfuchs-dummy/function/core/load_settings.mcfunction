@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-15 .. 2025-01-31
+## * AydenTFoxx @ 2025-01-15 .. 2026-12-12
 ## * 
 ## * Loads all settings for the datapack at their default values.
 
@@ -33,6 +33,10 @@ execute unless data storage lumenfuchs-dummy:flags dummy.natural_spawning run da
 ## (dummy.spawn_under_skylight) | Default: ON
 # Allows the Dummy entity to spawn in blocks with direct view to the sky.
 execute unless data storage lumenfuchs-dummy:flags dummy.spawn_under_skylight run data modify storage lumenfuchs-dummy:flags dummy.spawn_under_skylight set value true
+
+## (dummy.spawn_with_player_under_skylight) | Default: ON
+# Allows the Dummy entity to spawn in blocks with direct view to the sky.
+execute unless data storage lumenfuchs-dummy:flags dummy.spawn_with_player_under_skylight run data modify storage lumenfuchs-dummy:flags dummy.spawn_with_player_under_skylight set value true
 
 ## (dummy.drop_loot) | Default: ON
 # Allows the Dummy entity to drop random items upon death.

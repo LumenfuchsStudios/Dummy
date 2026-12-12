@@ -55,8 +55,10 @@ scoreboard players set @a[scores={ lumenfuchs-dummy.settings=1.. }] lumenfuchs-d
 ## DUMMY SPAWNING
 
 # Tick spawning timer when in poorly lit areas
-execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true } } unless entity @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy] \
-		as @a[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] at @s if predicate dummy_lib:block/light/low unless predicate dummy_lib:block/is_under_skylight \
+execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true } } \
+		unless entity @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=0..] \
+		as @a[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] at @s \
+		if predicate dummy_lib:block/light/low \
 		run function lumenfuchs-dummy:dummy/events/spawn/tick_spawning
 
 # Attempt spawning

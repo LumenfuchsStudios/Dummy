@@ -44,7 +44,8 @@ scoreboard players enable @a lumenfuchs-dummy.settings
 # 7 | 1.4.0
 # 8 | 1.5.0 - 1.5.1
 # 9 | 1.6.0
-scoreboard players set #lumenfuchs_dummy.target_version dummy_lib.dummy 8
+# 10 | 2.0.0
+scoreboard players set #lumenfuchs_dummy.target_version dummy_lib.dummy 10
 
 # Set current version to latest
 execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy matches 1.. unless data storage lumenfuchs-dummy:flags { first_load: true } \

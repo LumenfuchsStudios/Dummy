@@ -4,13 +4,13 @@
         {
             "data_pack": {
                 "load": [
-                    "src/dummy_lib",
-                    "src/lumenfuchs"
+                    "lib/dummy_lib",
+                    "lib/lumenfuchs"
                 ]
             },
             "resource_pack": {
                 "load": [
-                    "src/lumenfuchs"
+                    "lib/lumenfuchs"
                 ]
             }
         },

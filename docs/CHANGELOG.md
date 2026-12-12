@@ -8,13 +8,20 @@ Legend:
 > 🔺 Enhancement  
 > 🔧 Technical
 
-## v1.6.1 - Unreleased
+## v2.0.0 - UNRELEASED
 
-### Codename: `Hotfix: ...`[^nocode]
+### Codename: `...`[^nocode]
 
-* 🔧 Changed Dummy Altar's activation to no longer be triggered by players in Spectator mode.
+* ⚠️ BREAKING: Renamed several features from the shared `lumenfuchs` namespace to `lumenfuchs-dummy`.
+  * Affected entries include: advancements (v1.6.0 ones will be revoked), recipes, items, entities, plus any cross-mod feature relying on the old namespace.
+  * Existing Dummies/Seekers and Dummy Altars will be automatically updated, but advancements, recipes and items (spawn eggs, Void Shards, The Cleanser, etc.) will not; You will need to re-obtain those if upgrading from v1.6.0 or below.
+
+* ✳️ Updated datapack to Minecraft 26.1 and above; Support for earlier versions will be dropped.
+* 🐛 Fixed Dummy Altar's activation being triggered by players in Spectator mode.
+* 🐛 Fixed Seeker's advancement being unobtainable without cheats (since v1.6.0).
+* 🔺 Changed Void Shard to no longer be consumed when failing to hit a target.
+* 🔺 Changed Void Shard's alternate mode to be triggered by sneaking, instead of by using the item in your offhand.
 * 🔧 Removed `#minecraft:load` and `#minecraft:tick` function tags from 1.21.4 overlay.
-* 🔧 Reverted change to Seeker's advancement trigger; Now granted to the closest player to the spawned Seeker.
 
 ## v1.6.0 - 2025-05-10
 

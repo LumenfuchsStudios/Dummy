@@ -24,9 +24,9 @@ To update an existing world's datapack, delete the `Lumenfuchs-Dummy` folder at 
 
 ## Usage
 
-* To summon a Dummy entity, run `/function lumenfuchs:dummy/summon`
-* To open the settings panel, run `/function lumenfuchs:_settings`
-* To open a helpful message containing both links above, run `/function lumenfuchs:_help`,
+* To summon a Dummy entity, run `/function lumenfuchs-dummy:dummy/summon`
+* To open the settings panel, run `/function lumenfuchs-dummy:settings`
+* To open a helpful message containing both links above, run `/function lumenfuchs-dummy:help`,
 
 > [!NOTE]
 > For a complete list of the datapack's capabilities, see [USAGE](./docs/USAGE.md).

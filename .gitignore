@@ -1,7 +1,7 @@
 !/.github
 !/.gitignore
 
-build/
-out/
+build
+out
 
 .*

@@ -10,7 +10,7 @@ The Dummy is a condensed mass of darkness, said to be from the depths of the Voi
 
 By default, the Dummy does not spawn on its own (see [#Natural Spawning](#dummynatural_spawning-default-true)). In order to be present in a world, the player must summon it by either of two methods:
 
-* Running the command: `/function lumenfuchs:dummy/summon`
+* Running the command: `/function lumenfuchs-dummy:dummy/summon`
 * Building a Dummy Totem, made with (almost) any black-dyed material placed in a T shape, with a Glowstone block at its top.
 
 ![The Dummy Totem, an omen of darkness and destruction.](./.github/assets/dummy_totem.png)
@@ -57,9 +57,9 @@ The Dummy is but a mere example. Many of its quirks are fitting to the character
 
 The datapack provides settings for tweaking nearly all of the Dummy's behavior, divided in four categories. All settings are set at the first world load (i.e. when first opening/reloading the world with the datapack enabled), and are not restored if removed unless the `first_load` *flag* is removed.
 
-> Flags are bits of data saved at storage `lumenfuchs:flags`, which tell the datapack how to operate. All settings are saved as flags in the same location.
+> Flags are bits of data saved at storage `lumenfuchs-dummy:flags`, which tell the datapack how to operate. All settings are saved as flags in the same location.
 
-All settings can be seen and edited on the datapack's **settings panel**, accessible by running the command `/trigger lumenfuchs:settings`
+All settings can be seen and edited on the datapack's **settings panel**, accessible by running the command `/trigger lumenfuchs-dummy:settings`
 
 ### Appearance
 

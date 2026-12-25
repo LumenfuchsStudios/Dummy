@@ -1,7 +1,9 @@
-## * AydenTFoxx @ 2025-03-05 .. 2025-04-02
+## * AydenTFoxx @ 2025-03-05 .. 2026-12-25
 ## * 
 ## * Executes a single-target Dummy blast a few blocks ahead of the player.
 ## ? This variant deals damage to the closest creature to the target position.
+
+# Merry Krismas buff!
 
 
 # Revoke trigger
@@ -18,7 +20,7 @@ execute anchored eyes positioned ^ ^ ^4 unless entity @n[type=!#dummy_lib:techni
 
 # Damage mob
 execute anchored eyes positioned ^ ^ ^4 unless entity @n[type=interaction, tag=dummy_lib.entity, distance=..4.5] \
-		run damage @n[type=!#dummy_lib:technical, tag=!lumenfuchs-dummy.player.dummy_attack, tag=!lumenfuchs-dummy.player.purity, distance=..4.5] 8 sonic_boom by @s
+		run damage @n[type=!#dummy_lib:technical, tag=!lumenfuchs-dummy.player.dummy_attack, tag=!lumenfuchs-dummy.player.purity, distance=..4.5] 12 sonic_boom by @s
 
 # Damage Dummy
 execute anchored eyes positioned ^ ^ ^4 as @n[type=interaction, tag=dummy_lib.entity, distance=..4.5] at @s \

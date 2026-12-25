@@ -1,13 +1,15 @@
-## * AydenTFoxx @ 2025-01-14 .. 2025-04-01
+## * AydenTFoxx @ 2025-01-14 .. 2026-12-25
 ## * 
 ## * Simulates the dummy entity taking damage.
 
 ## ? Function Arguments:
 #? torso: The ID of the material for the dummy entity's hurt particles; Reuses the torso's material by default.
 
+# Merry Krismas hotfix! Stop being hurt by the ghosts man.
+
 
 # Ignore if invulnerable
-execute if entity @s[tag=dummy_lib.dummy.is_hurt] run return fail
+execute if entity @s[tag=dummy_lib.dummy.is_hurt] run return run data remove entity @s attack
 
 # Ignore if dead
 execute if entity @s[tag=dummy_lib.dummy.is_dead] run return fail

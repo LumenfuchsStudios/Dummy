@@ -46,6 +46,7 @@
 
 
     "lumenfuchs-dummy.dummy_altar.get_purity": "Your Purity is %s.",
+    "lumenfuchs-dummy.dummy_altar.get_purity.fail": "Purity is disabled in this world.",
     "lumenfuchs-dummy.dummy_altar.get_purity.locked": "Your Purity is %s to %s.",
     "lumenfuchs-dummy.dummy_altar.locked": "locked",
 

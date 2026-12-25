@@ -1,10 +1,12 @@
-## * AydenTFoxx @ 2025-04-05 .. 2025-12-24
+## * AydenTFoxx @ 2025-04-05 .. 2025-12-25
 ## * 
 ## * Returns the user's current Purity level, without impacting it at all.
 ## * So far, this is the only method of directly accessing one's Purity value.
 
 # I've once though about being called Aydden... nah.
 # Ayddan is a funnier one, but (sorta?) already taken
+
+# Merry Krismas: Gimme some damn feedback.
 
 
 # Revoke trigger
@@ -14,7 +16,7 @@ advancement revoke @s only lumenfuchs-dummy:internal/dummy_altar/get_purity
 execute as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] if score @s dummy_lib.clock matches 1.. run return fail
 
 # Ignore if Purity is disabled
-execute if data storage lumenfuchs-dummy:flags { dummy: { purity: false } } run return fail
+execute if data storage lumenfuchs-dummy:flags { dummy: { purity: false } } run return run title @s actionbar { "translate": "lumenfuchs-dummy.dummy_altar.get_purity.fail", "fallback": "Purity is disabled in this world.", "color": "red" }
 
 
 # Set Purity score if none is found

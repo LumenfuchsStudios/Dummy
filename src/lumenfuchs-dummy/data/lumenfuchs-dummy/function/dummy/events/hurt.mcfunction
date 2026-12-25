@@ -1,6 +1,8 @@
-## * AydenTFoxx @ 2025-01-14 .. 2025-03-02
+## * AydenTFoxx @ 2025-01-14 .. 2026-12-25
 ## * 
 ## * Simulates the dummy taking damage.
+
+# Merry Krismas! Now you can one-shot the Dummy.
 
 
 ## Stop attack
@@ -15,6 +17,11 @@ execute if score @s dummy_lib.clock matches 120.. run playsound ambient.soul_san
 
 # Remove extra health
 execute if score @s dummy_lib.clock matches 120.. run scoreboard players remove @s dummy_lib.health 1
+
+# QUADRUPLE with the Cleanser
+execute if score @s dummy_lib.clock matches 120.. if items entity @p[distance=..8] weapon.mainhand stick[custom_data~{ dummy_lib.items.dummy_remover: 1b }] \
+        run scoreboard players remove @s dummy_lib.health 4
+
 
 # Revert attack trigger
 execute if score @s dummy_lib.clock matches 1.. run scoreboard players set @s dummy_lib.clock -20

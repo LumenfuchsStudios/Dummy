@@ -1,10 +1,21 @@
-## * AydenTFoxx @ 2025-01-15 .. 2025-04-07
+## * AydenTFoxx @ 2025-01-15 .. 2026-12-25
 ## * 
 ## * Performs the dummy's signature "attack" ability.
 
+# Merry Kris(mas)!
+
 
 # STOP EVERYTHING!!1! (kris get the banana)
-stopsound @a[distance=..64]
+stopsound @a[distance=..64] ambient
+stopsound @a[distance=..64] block
+stopsound @a[distance=..64] hostile
+stopsound @a[distance=..64] neutral
+stopsound @a[distance=..64] record
+stopsound @a[distance=..64] ui
+stopsound @a[distance=..64] weather
+
+execute as @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] unless entity @s[gamemode=creative] run stopsound @a[distance=..64] music
+
 
 # Damage nearest player
 execute if entity @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] run damage @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] 8 sonic_boom by @s

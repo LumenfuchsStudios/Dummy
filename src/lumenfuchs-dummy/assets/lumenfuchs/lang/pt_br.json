@@ -46,6 +46,7 @@
 
 
     "lumenfuchs-dummy.dummy_altar.get_purity": "Sua Pureza é %s.",
+    "lumenfuchs-dummy.dummy_altar.get_purity.fail": "Pureza está desabilitada neste mundo.",
     "lumenfuchs-dummy.dummy_altar.get_purity.locked": "Sua Pureza está %s em %s.",
     "lumenfuchs-dummy.dummy_altar.locked": "travada",
 

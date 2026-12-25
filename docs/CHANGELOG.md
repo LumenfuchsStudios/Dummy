@@ -21,6 +21,19 @@ Caused by v2.0:
 Prior to v2.0:
 
 * 🐛 Fixed Seeker twitching when stared by a player while targeting another mob. (No more dancing Seekers!)
+* 🐛 Fixed Dummy and Seeker taking "ghost hits" if attacked very quickly by a player.
+* 🔺 Killing Dummies with the Dummy Altar (using the Cleanser's ritual) now grants one Purity for every affected Dummy.
+* 🔺 Hitting a Dummy with a Cleanser just before it attacks now correctly deals 8x damage (which one-shots any Dummy ever).
+* 🔺 Attempting to read a player's Purity in a world where Purity is disabled now shows a proper message to inform the player.
+* 🔺 The Dummy's special attack no longer interrupts music (when in Creative mode), global sounds (e.g. boss deaths), or the narrator's voice.
+* 🔺 Greatly increased the damage of the Void Shard in single- and multi-target modes
+  * Single-target mode is now slightly stronger, to better balance its drawback of only hitting one entity at a time.
+* 🔺 Greatly increased drop chances and amount of dropped items for the Dummy and Seeker's loot table; Rare items (especially Void Shards) should be much easier to obtain now.
+  * This is a temporary change for the holidays, and will most likely be dialed back a little within the next non-hotfix update.
+* 🔺 Dummies and Seekers stepping in grass at night no longer play wet grass noises.
+  * They still do play wet grass noises when it's raining or thundering, but now independently from time of day.
+* 🔧 Added predicate: `dummy_lib:block/is_rainy`
+  * Determines if the current block position is exposed and receiving rain.
 * 🔧 Reduced DummyLib's forceload anchor's lifespan from `2400` ticks to `200` ticks, as both the Dummy and Seeker simply remove and readd them every tick while forceloading their own chunks. (Not ideal, but 'tis the way of the code)
 
 Anyway, Merry Krism🐛 (bug ate changelog)

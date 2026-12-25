@@ -1,8 +1,10 @@
-## * AydenTFoxx @ 2025-04-05 - 2025-04-07
+## * AydenTFoxx @ 2025-04-05 .. 2026-12-25
 ## * 
 ## * Delivers a SIGKILL to all DummyLib entities in a large radius.
 
 # Happy b-day, Ayden!
+
+# Merry Krismas, y'all!
 
 
 ## INIT
@@ -39,6 +41,9 @@ particle end_rod ~ ~1.5 ~ 0.1 0.2 0.1 0.02 4 force
 # Ignore until end
 execute unless score @s dummy_lib.clock matches 80.. run return 0
 
+
+# Grant Purity
+execute as @e[type=interaction, tag=dummy_lib.entity, tag=lumenfuchs-dummy.entity.dummy, distance=..512] if predicate dummy_lib:random/50 as @p[distance=..32] run function lumenfuchs-dummy:dummy/utils/add_purity
 
 # Trigger "death" to all DummyLib creatures
 execute as @e[type=interaction, tag=dummy_lib.entity, distance=..512] at @s run function dummy_lib:events/death

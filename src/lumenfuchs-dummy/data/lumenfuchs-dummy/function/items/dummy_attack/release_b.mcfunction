@@ -1,7 +1,9 @@
-## * AydenTFoxx @ 2025-03-05 .. 2025-04-02
+## * AydenTFoxx @ 2025-03-05 .. 2026-12-25
 ## * 
 ## * Executes an AoE Dummy blast a few blocks ahead of the player.
 ## ? This variant deals damage to all creatures around the target position.
+
+# Merry Krismas buff!
 
 
 # Revoke trigger
@@ -18,7 +20,7 @@ execute anchored eyes positioned ^ ^ ^4 unless entity @n[type=!#dummy_lib:techni
 
 # Damage mob
 execute anchored eyes positioned ^ ^ ^4 as @n[type=!#dummy_lib:technical, type=!player, distance=..7.5, limit=8] \
-		run damage @s 8 sonic_boom by @p
+		run damage @s 10 sonic_boom by @p
 
 # Damage Dummy
 execute anchored eyes positioned ^ ^ ^4 as @n[type=interaction, tag=dummy_lib.entity, distance=..8, limit=4] at @s \

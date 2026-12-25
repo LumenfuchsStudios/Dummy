@@ -1,6 +1,8 @@
-## * AydenTFoxx @ 2025-01-15 .. 2025-02-20
+## * AydenTFoxx @ 2025-01-15 .. 2026-12-25
 ## * 
 ## * Plays step noises depending on the dummy entity's standing block.
+
+# Merryyy KRISMASSSSS! Grass isn't wet at night anymore. Enjoy!
 
 
 ## Ignore if block below is Wool-related
@@ -34,7 +36,7 @@ execute if block ~ ~-1 ~ #dummy_lib:misc/amethyst run return run playsound block
 
 
 # Shovel-related (soft blocks)
-execute if block ~ ~-1 ~ grass_block if predicate dummy_lib:block/is_under_skylight unless predicate dummy_lib:block/light/full \
+execute if block ~ ~-1 ~ grass_block if predicate dummy_lib:block/is_rainy \
 		run return run playsound block.wet_grass.step neutral @a[distance=..32] ~ ~ ~ 1 0.8 0.1
 
 execute if block ~ ~-1 ~ #mineable/shovel run return run playsound block.grass.step neutral @a[distance=..32] ~ ~ ~ 1 0.8 0.1

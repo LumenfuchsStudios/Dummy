@@ -16,21 +16,21 @@ function lumenfuchs-dummy:dummy/events/teleport/_prepare
 
 
 # Spawn anchor
-execute if score @s dummy_lib.dummy matches 200.. as @p[gamemode=!spectator] at @s \
-		unless score @s lumenfuchs-dummy.purity matches 12.. run function lumenfuchs-dummy:dummy/events/spawn/try_spawning
+execute if score @s dummy_lib.dummy matches 200.. as @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] at @s \
+		run function lumenfuchs-dummy:dummy/events/spawn/try_spawning
 
 
 # Set health of new Dummy
-execute if score @s dummy_lib.dummy matches 200.. at @p[gamemode=!spectator] at @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..32] \
+execute if score @s dummy_lib.dummy matches 200.. at @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] at @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..32] \
 		if block ~ ~ ~ #dummy_lib:transparent if block ~ ~1 ~ #dummy_lib:transparent unless block ~ ~-1 ~ #dummy_lib:transparent \
 		run scoreboard players operation @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..1] dummy_lib.health = @s dummy_lib.health
 
 # Add force-spawn tag
-execute if score @s dummy_lib.dummy matches 200.. at @p[gamemode=!spectator] as @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..32] \
+execute if score @s dummy_lib.dummy matches 200.. at @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] as @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..32] \
 		if score @s dummy_lib.health matches 1.. run tag @s add lumenfuchs-dummy.dummy_spawn.force_spawn
 
 
 # Remove self
-execute if score @s dummy_lib.dummy matches 200.. at @p[gamemode=!spectator] at @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..32] \
+execute if score @s dummy_lib.dummy matches 200.. at @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] at @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, distance=..32] \
 		if entity @n[type=marker, tag=lumenfuchs-dummy.entity.dummy_spawn, tag=lumenfuchs-dummy.dummy_spawn.force_spawn, distance=..1] \
 		run kill @s

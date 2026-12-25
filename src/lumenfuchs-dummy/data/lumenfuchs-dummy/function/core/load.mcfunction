@@ -54,7 +54,7 @@ execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy matches 1
 
 # Update to latest version
 execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy = #lumenfuchs_dummy.target_version dummy_lib.dummy \
-        run return run function lumenfuchs-dummy:core/upgrade_version
+        run return run function lumenfuchs-dummy:core/utils/upgrade_version
 
 
 # Initialize settings

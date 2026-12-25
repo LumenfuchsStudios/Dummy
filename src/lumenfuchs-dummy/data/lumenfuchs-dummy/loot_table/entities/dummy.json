@@ -30,7 +30,7 @@
                             }
                         }
                     ],
-                    "quality": 3,
+                    "quality": 5,
                     "weight": 3
                 },
                 {
@@ -63,7 +63,7 @@
                             }
                         }
                     ],
-                    "quality": 2,
+                    "quality": 3,
                     "weight": 2
                 },
                 {
@@ -103,16 +103,16 @@
                     "type": "tag",
                     "items": "#lumenfuchs-dummy:dummy_material",
                     "expand": true,
-                    "weight": 8
+                    "weight": 7
                 },
                 {
                     "type": "empty",
                     "quality": -1,
-                    "weight": 10
+                    "weight": 8
                 }
             ],
             "rolls": 1,
-            "bonus_rolls": 1.0
+            "bonus_rolls": 2.0
         },
         {
             "entries": [
@@ -163,23 +163,35 @@
                             }
                         }
                     ],
-                    "quality": 3,
+                    "quality": 5,
                     "weight": 1
                 },
                 {
                     "type": "empty",
                     "quality": -1,
-                    "weight": 3
+                    "weight": 2
                 }
             ],
             "rolls": 1,
-            "bonus_rolls": 0.0,
+            "bonus_rolls": 1.0,
             "condition": {
-                "type": "entity_properties",
-                "entity": "this",
-                "predicate": {
-                    "nbt": "{ Tags: [ lumenfuchs-dummy.entity.dummy ] }"
-                }
+                "type": "any_of",
+                "terms": [
+                    {
+                        "type": "entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "nbt": "{ Tags: [ lumenfuchs-dummy.entity.dummy ] }"
+                        }
+                    },
+                    {
+                        "type": "entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "entity_type": "player"
+                        }
+                    }
+                ]
             }
         }
     ],

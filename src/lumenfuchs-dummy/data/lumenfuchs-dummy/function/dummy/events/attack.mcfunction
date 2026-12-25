@@ -7,21 +7,21 @@
 stopsound @a[distance=..64]
 
 # Damage nearest player
-execute if entity @p[gamemode=!creative, gamemode=!spectator, distance=..64] run damage @p[gamemode=!creative, gamemode=!spectator, distance=..64] 8 sonic_boom by @s
+execute if entity @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] run damage @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] 8 sonic_boom by @s
 
 # Inflict context-dependant debuffs
-execute as @p[gamemode=!creative, gamemode=!spectator, distance=..64] if score @s lumenfuchs-dummy.purity matches ..-16 run effect give @s wither 4 2
-execute if entity @s[tag=lumenfuchs-dummy.entity.mimic] as @p[gamemode=!creative, gamemode=!spectator, distance=..64] unless score @s lumenfuchs-dummy.purity matches 12.. run effect give @s slowness 8 2
+execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } as @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] if score @s lumenfuchs-dummy.purity matches ..-16 run effect give @s wither 4 2
+execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } if entity @s[tag=lumenfuchs-dummy.entity.mimic] as @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] unless score @s lumenfuchs-dummy.purity matches 12.. run effect give @s slowness 8 2
 
 # Damage non-player creatures
-execute unless entity @p[gamemode=!creative, gamemode=!spectator, distance=..64] as @e[type=!#dummy_lib:technical, distance=..16] run damage @s 8 sonic_boom by @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy]
+execute unless entity @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] as @e[type=!#dummy_lib:technical, distance=..16] run damage @s 8 sonic_boom by @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy]
 
 
 # Display audiovisual feedback
 execute anchored eyes run particle flame ^ ^ ^1 0.3 0.4 0.3 0.05 24 force
 
-execute at @p[gamemode=!creative, gamemode=!spectator, distance=..64] run particle large_smoke ~ ~0.8 ~ 0.15 0.3 0.15 0.05 16
-execute unless entity @p[gamemode=!creative, gamemode=!spectator, distance=..64] at @e[type=!#dummy_lib:technical, type=!player, distance=..16] run particle explosion ~ ~1 ~ 0.0 0.0 0.0 1 1 force
+execute at @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] run particle large_smoke ~ ~0.8 ~ 0.15 0.3 0.15 0.05 16
+execute unless entity @p[gamemode=!creative, gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..64] at @e[type=!#dummy_lib:technical, type=!player, distance=..16] run particle explosion ~ ~1 ~ 0.0 0.0 0.0 1 1 force
 
 playsound entity.warden.sonic_boom master @a[distance=..32] ~ ~ ~ 2 0.7 0.2
 playsound ambient.soul_sand_valley.mood master @a[distance=..32] ~ ~ ~ 1 0.8 0.5

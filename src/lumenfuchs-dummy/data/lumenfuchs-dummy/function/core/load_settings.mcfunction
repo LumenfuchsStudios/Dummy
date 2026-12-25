@@ -26,6 +26,25 @@ execute unless data storage lumenfuchs-dummy:flags dummy.material_hurt \
 # Forceloads the chunk at the Dummy entity's position.
 execute unless data storage lumenfuchs-dummy:flags dummy.forceload_chunks run data modify storage lumenfuchs-dummy:flags dummy.forceload_chunks set value true
 
+## (dummy.drop_loot) | Default: ON
+# Allows the Dummy entity to drop random items upon death.
+execute unless data storage lumenfuchs-dummy:flags dummy.drop_loot run data modify storage lumenfuchs-dummy:flags dummy.drop_loot set value true
+
+## (dummy.griefing) | Default: ON
+# Allows the Dummy entity to commit destructive actions in the world, such as breaking torches and tunneling through dimensions.
+execute unless data storage lumenfuchs-dummy:flags dummy.griefing run data modify storage lumenfuchs-dummy:flags dummy.griefing set value true
+
+## (dummy.purity) | Default: ON
+# Toggles the Purity mechanic, allowing the Dummy to spawn more or less often based on previous interactions with the player.
+execute unless data storage lumenfuchs-dummy:flags dummy.purity run data modify storage lumenfuchs-dummy:flags dummy.purity set value true
+
+## (dummy.lock_purity) | Default: OFF
+# Prevents Purity from being modified by Dummy interactions while still allowing its effects to be observed in-game.
+execute unless data storage lumenfuchs-dummy:flags dummy.lock_purity run data modify storage lumenfuchs-dummy:flags dummy.lock_purity set value false
+
+
+#? Spawning
+
 ## (dummy.natural_spawning) | Default: ON
 # Allows the Dummy entity to spawn naturally in complete darkness.
 execute unless data storage lumenfuchs-dummy:flags dummy.natural_spawning run data modify storage lumenfuchs-dummy:flags dummy.natural_spawning set value true
@@ -38,13 +57,9 @@ execute unless data storage lumenfuchs-dummy:flags dummy.spawn_under_skylight ru
 # Allows the Dummy entity to spawn in blocks with direct view to the sky.
 execute unless data storage lumenfuchs-dummy:flags dummy.spawn_with_player_under_skylight run data modify storage lumenfuchs-dummy:flags dummy.spawn_with_player_under_skylight set value true
 
-## (dummy.drop_loot) | Default: ON
-# Allows the Dummy entity to drop random items upon death.
-execute unless data storage lumenfuchs-dummy:flags dummy.drop_loot run data modify storage lumenfuchs-dummy:flags dummy.drop_loot set value true
-
-## (dummy.griefing) | Default: ON
-# Allows the Dummy entity to commit destructive actions in the world, such as breaking torches and tunneling through dimensions.
-execute unless data storage lumenfuchs-dummy:flags dummy.griefing run data modify storage lumenfuchs-dummy:flags dummy.griefing set value true
+## (dummy.despawn_under_sunlight) | Default: ON
+# Allows the Dummy entity to despawn when exposed to sunlight.
+execute unless data storage lumenfuchs-dummy:flags dummy.despawn_under_sunlight run data modify storage lumenfuchs-dummy:flags dummy.despawn_under_sunlight set value true
 
 
 #? Weirdness
@@ -98,14 +113,23 @@ execute unless data storage lumenfuchs-dummy:flags dummy.attack_player_distance 
 # The ambient sound played occasionally by the Dummy to players within staring distance.
 execute unless data storage lumenfuchs-dummy:flags dummy.ambience_presence run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence set value "block.stone.break"
 
-## (dummy.ambience_presence_volume) | Default: "block.stone.break"
-# The ambient sound played occasionally by the Dummy to players within staring distance.
-execute unless data storage lumenfuchs-dummy:flags dummy.ambience_presence_volume run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence_volume set value "block.stone.break"
+## (dummy.ambience_presence_volume) | Default: 2.0
+# The volume of the ambient sound played occasionally by the Dummy to players within staring distance.
+execute unless data storage lumenfuchs-dummy:flags dummy.ambience_presence_volume run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence_volume set value 2.0
 
-## (dummy.ambience_presence) | Default: "block.stone.break"
-# The ambient sound played occasionally by the Dummy to players within staring distance.
-execute unless data storage lumenfuchs-dummy:flags dummy.ambience_presence run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence set value "block.stone.break"
+## (dummy.ambience_presence_pitch) | Default: 0.5
+# The pitch of the ambient sound played occasionally by the Dummy to players within staring distance.
+execute unless data storage lumenfuchs-dummy:flags dummy.ambience_presence_pitch run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence_pitch set value 0.5
+
 
 ## (dummy.ambience_target) | Default: "ambient.soul_sand_valley.additions"
 # The ambient sound played by the Dummy to the player it is currently following.
 execute unless data storage lumenfuchs-dummy:flags dummy.ambience_target run data modify storage lumenfuchs-dummy:flags dummy.ambience_target set value "ambient.soul_sand_valley.additions"
+
+## (dummy.ambience_target_volume) | Default: 1.0
+# The volume of the ambient sound played by the Dummy to the player it is currently following.
+execute unless data storage lumenfuchs-dummy:flags dummy.ambience_target_volume run data modify storage lumenfuchs-dummy:flags dummy.ambience_target_volume set value 1.0
+
+## (dummy.ambience_target_pitch) | Default: 1.5
+# The pitch of the ambient sound played by the Dummy to the player it is currently following.
+execute unless data storage lumenfuchs-dummy:flags dummy.ambience_target_pitch run data modify storage lumenfuchs-dummy:flags dummy.ambience_target_pitch set value 1.5

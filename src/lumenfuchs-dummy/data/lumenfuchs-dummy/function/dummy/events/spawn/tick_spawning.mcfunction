@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-17 .. 2025-04-07
+## * AydenTFoxx @ 2025-01-17 .. 2025-12-24
 ## * 
 ## * Periodically attempts to spawn the Dummy while the player is in dark areas.
 
@@ -8,12 +8,18 @@ execute unless data storage lumenfuchs-dummy:flags { dummy: { spawn_with_player_
 		if predicate dummy_lib:block/is_under_skylight \
 		run return fail
 
+## Ignore if Purity is enabled and the player has high Purity
+execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
+		if entity @s[tag=lumenfuchs-dummy.player.purity] \
+		run return fail
+
 
 # Tick clock
 scoreboard players operation @s dummy_lib.dummy += #dummy_lib_tick_rate_a dummy_lib.dummy
 
 # Double clock
-scoreboard players operation @s[scores={ lumenfuchs-dummy.purity=..-10 }] dummy_lib.dummy += #dummy_lib_tick_rate_a dummy_lib.dummy
+execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
+		run scoreboard players operation @s[scores={ lumenfuchs-dummy.purity=..-10 }] dummy_lib.dummy += #dummy_lib_tick_rate_a dummy_lib.dummy
 
 
 # Roll for spawning

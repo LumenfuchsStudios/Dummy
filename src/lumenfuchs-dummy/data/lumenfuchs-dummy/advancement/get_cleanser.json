@@ -9,7 +9,7 @@
         },
         "title": {
             "translate": "advancements.lumenfuchs-dummy.get_cleanser.title",
-            "fallback": "Divine Intervention"
+            "fallback": "Divine Justice"
         },
         "description": {
             "translate": "advancements.lumenfuchs-dummy.get_cleanser.description",

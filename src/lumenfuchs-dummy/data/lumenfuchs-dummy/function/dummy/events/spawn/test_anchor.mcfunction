@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-17 .. 2025-03-04
+## * AydenTFoxx @ 2025-01-17 .. 2026-12-24
 ## * 
 ## * Verifies if the given anchor's position is valid for spawning. If true, the Dummy is summoned.
 ## ? All checks may be overridden by adding the "lumenfuchs-dummy.dummy_spawn.force_spawn" tag to the anchor itself.
@@ -46,6 +46,10 @@ playsound ambient.nether_wastes.mood master @p[gamemode=!spectator, distance=..6
 
 # Summon Dummy
 function lumenfuchs-dummy:dummy/summon
+
+# Tag natural spawn
+tag @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..2] add lumenfuchs-dummy.dummy.is_natural
+
 
 # Remove self
 kill @s[type=#dummy_lib:technical]

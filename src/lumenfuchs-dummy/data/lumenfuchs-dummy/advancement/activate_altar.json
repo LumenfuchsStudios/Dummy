@@ -1,0 +1,28 @@
+{
+    "parent": "lumenfuchs-dummy:find_altar",
+    "display": {
+        "icon": {
+            "id": "respawn_anchor",
+            "components": {
+                "enchantment_glint_override": true
+            }
+        },
+        "title": {
+            "translate": "advancements.lumenfuchs-dummy.find_altar.title",
+            "fallback": "Unholy Awakening"
+        },
+        "description": {
+            "translate": "advancements.lumenfuchs-dummy.find_altar.description",
+            "fallback": "Watch a Dummy Altar come to life by feeding it your own life essence"
+        },
+        "frame": "goal"
+    },
+    "criteria": {
+        "activated_altar": {
+            "trigger": "impossible"
+        }
+    },
+    "rewards": {
+        "experience": 15
+    }
+}

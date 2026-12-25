@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-01
+## * AydenTFoxx @ 2025-04-01 .. 2026-12-24
 ## * 
 ## * Increments a given player's Purity score.
 
@@ -6,30 +6,30 @@
 #? player: The UUID of the player to be affected by this function.
 
 
-# Select target
-$tag @p[nbt={ UUID: $(player) }, distance=..8] add lumenfuchs-dummy.dummy.tweak_purity
+## Ignore if Purity is disabled
+execute if data storage lumenfuchs-dummy:flags { dummy: { lock_purity: true } } run return fail
+
+## Ignore if max purity
+execute if score @s lumenfuchs-dummy.purity matches 20.. run return 0
 
 
 # Increase score
-execute as @p[tag=lumenfuchs-dummy.dummy.tweak_purity, distance=..8] unless score @s lumenfuchs-dummy.purity matches 20.. \
-        run scoreboard players add @s lumenfuchs-dummy.purity 1
+scoreboard players add @s lumenfuchs-dummy.purity 1
+
 
 # Update Purity tag
-execute as @p[tag=lumenfuchs-dummy.dummy.tweak_purity, distance=..8] \
-        if score @s lumenfuchs-dummy.purity matches 8 if predicate dummy_lib:random/10 \
+execute if score @s lumenfuchs-dummy.purity matches 16 if predicate dummy_lib:random/10 \
         run tag @s[tag=!lumenfuchs-dummy.player.purity] add lumenfuchs-dummy.player.purity
 
-execute as @p[tag=lumenfuchs-dummy.dummy.tweak_purity, distance=..8] \
-        if score @s lumenfuchs-dummy.purity matches 9 if predicate dummy_lib:random/50 \
+execute if score @s lumenfuchs-dummy.purity matches 18 if predicate dummy_lib:random/50 \
         run tag @s[tag=!lumenfuchs-dummy.player.purity] add lumenfuchs-dummy.player.purity
 
-execute as @p[tag=lumenfuchs-dummy.dummy.tweak_purity, distance=..8] \
-        if score @s lumenfuchs-dummy.purity matches 10.. \
+execute if score @s lumenfuchs-dummy.purity matches 20.. \
         run tag @s[tag=!lumenfuchs-dummy.player.purity] add lumenfuchs-dummy.player.purity
+
 
 # Grant advancement
-advancement grant @p[tag=lumenfuchs-dummy.dummy.tweak_purity, distance=..8, scores={ lumenfuchs-dummy.purity=12.. }] only lumenfuchs-dummy:purity
+advancement grant @s[scores={ lumenfuchs-dummy.purity=12.. }] only lumenfuchs-dummy:purity
 
-
-# Remove targeting tag
-$tag @p[nbt={ UUID: $(player) }, distance=..8] remove lumenfuchs-dummy.dummy.tweak_purity
+# Apply purity changes
+function lumenfuchs-dummy:dummy/utils/purity/__update

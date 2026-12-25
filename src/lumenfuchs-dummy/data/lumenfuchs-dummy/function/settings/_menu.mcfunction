@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-15 .. 2025-04-01
+## * AydenTFoxx @ 2025-01-15 .. 2026-12-24
 ## * 
 ## * Display the main settings panel.
 
@@ -13,13 +13,21 @@ tellraw @s [ "", \
 	{ "translate": "lumenfuchs-dummy.settings.menu_title", "fallback": "Settings: ", "color": "gray" }, \
 	{ "text": "Dummy", "color": "gold" }, \
 	{ "text": " }+----", "color": "dark_gray" }, "\n\n", \
+	\
 	{ "text": "* ", "color": "dark_purple" }, \
 	{ "translate": "lumenfuchs-dummy.settings.category_appearance.title", "fallback": "Appearance...", "color": "blue", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.category_appearance.description", "fallback": "Change how the Dummy is rendered." } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 2" } }, "\n\n", \
+	\
 	{ "text": "* ", "color": "dark_purple" }, \
 	{ "translate": "lumenfuchs-dummy.settings.category_ambience.title", "fallback": "Ambience...", "color": "blue", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.category_ambience.description", "fallback": "Change the Dummy's ambient effects." } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 3" } }, "\n", \
+	\
 	{ "text": "* ", "color": "dark_purple" }, \
-	{ "translate": "lumenfuchs-dummy.settings.category_behavior.title", "fallback": "Behavior...", "color": "blue", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.category_behavior.description", "fallback": "Change the Dummy's behaviors." } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 4" } }, "\n\n", \
+	{ "translate": "lumenfuchs-dummy.settings.category_behavior.title", "fallback": "Behavior...", "color": "blue", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.category_behavior.description", "fallback": "Change the Dummy's behaviors." } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 4" } }, "\n", \
+	\
+	{ "text": "* ", "color": "dark_purple" }, \
+	{ "translate": "lumenfuchs-dummy.settings.category_spawning.title", "fallback": "Spawning...", "color": "blue", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.category_behavior.description", "fallback": "Change the Dummy's spawning rules." } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 6" } }, "\n\n", \
+	\
 	{ "text": "* ", "color": "dark_purple" }, \
 	{ "translate": "lumenfuchs-dummy.settings.category_misc.title", "fallback": "Misc...", "color": "blue", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.category_misc.description", "fallback": "Extra settings and storage management." } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 5" } }, "\n\n", \
+	\
 	{ "text": "--------------------------", "color": "dark_gray" } \
 ]

@@ -5,7 +5,7 @@
     "advancements.lumenfuchs-dummy.the_seeker.title": "O Seeker",
     "advancements.lumenfuchs-dummy.the_seeker.description": "Talvez até Dummies possam ser rebeldes.",
 
-    "advancements.lumenfuchs-dummy.get_cleanser.title": "Intervenção Divina",
+    "advancements.lumenfuchs-dummy.get_cleanser.title": "Justiça Divina",
     "advancements.lumenfuchs-dummy.get_cleanser.description": "Obtenha o Alvejante.",
 
     "advancements.lumenfuchs-dummy.get_void_shard.title": "Malícia Cristalizada",
@@ -16,6 +16,12 @@
 
     "advancements.lumenfuchs-dummy.damnation.title": "Putrefato",
     "advancements.lumenfuchs-dummy.damnation.description": "Você é um com os poderes corruptos deste mundo.",
+
+    "advancements.lumenfuchs-dummy.find_altar.title": "Tributo ao Sombrio",
+    "advancements.lumenfuchs-dummy.find_altar.description": "Encontre um Altar das Sombras. Como poderia ativá-lo?",
+
+    "advancements.lumenfuchs-dummy.activate_altar.title": "Ativação Maligna",
+    "advancements.lumenfuchs-dummy.activate_altar.description": "Veja um Altar das Sombras vir à vida sacrificando sua própria essência vital.",
 
 
     "item.lumenfuchs-dummy.dummy_spawn_egg": "Ovo Gerador de Dummy",
@@ -66,6 +72,9 @@
 
     "lumenfuchs-dummy.settings.category_behavior.title": "Comportamento...",
     "lumenfuchs-dummy.settings.category_behavior.description": "Altere os comportamentos do Dummy.",
+
+    "lumenfuchs-dummy.settings.category_spawning.title": "Spawning...",
+    "lumenfuchs-dummy.settings.category_spawning.description": "Altere as regras de geração do Dummy.",
 
     "lumenfuchs-dummy.settings.category_misc.title": "Outros...",
     "lumenfuchs-dummy.settings.category_misc.description": "Configurações extras e gerência de armazenamento.",
@@ -209,12 +218,22 @@
     "lumenfuchs-dummy.setting.spawn_under_skylight.additions": "Requer \"Aparição Natural\" ativo para ter efeito.",
 
     "lumenfuchs-dummy.setting.spawn_with_player_under_skylight.title": "Aparição com Jogador ao Ar Livre: ",
-    "lumenfuchs-dummy.setting.spawn_with_player_under_skylight.description": "Se habilitado, o Dummy pode aparecer em blocos com visão direta ao céu.",
+    "lumenfuchs-dummy.setting.spawn_with_player_under_skylight.description": "Se habilitado, o Dummy pode aparecer próximo a um jogador exposto ao céu.",
     "lumenfuchs-dummy.setting.spawn_with_player_under_skylight.additions": "Requer \"Aparição Natural\" ativo para ter efeito.",
+
+    "lumenfuchs-dummy.setting.despawn_under_sunlight.title": "Desaparição à Luz do Dia: ",
+    "lumenfuchs-dummy.setting.despawn_under_sunlight.description": "Se habilitado, Dummies naturalmente gerados desaparecem imediatamente quando expostos à luz do dia.",
 
     "lumenfuchs-dummy.setting.griefing.title": "Dummy Griefing: ",
     "lumenfuchs-dummy.setting.griefing.description": "Se habilitado, o Dummy pode colocar e quebrar blocos no mundo.",
     "lumenfuchs-dummy.setting.griefing.additions": "Não afeta a \"explosão\" inicial ao ativar um Dummy Totem.",
+
+    "lumenfuchs-dummy.setting.purity.title": "Habilitar Pureza: ",
+    "lumenfuchs-dummy.setting.purity.description": "Se habilitado, interações com o Dummy determinam o quão agressivamente ele pode aparecer próximo ao jogador.",
+    "lumenfuchs-dummy.setting.purity.additions": "Pureza é definida por jogador, e não pode ser redefinida exceto por comandos.",
+
+    "lumenfuchs-dummy.setting.lock_purity.title": "Travar Pureza: ",
+    "lumenfuchs-dummy.setting.lock_purity.description": "Se habilitado, Pureza não pode ser obtida ou perdida exceto por comandos.",
 
 
     "lumenfuchs-dummy.toggle_setting.attack_player.enable": "# Violência foi habilitada.",
@@ -248,5 +267,14 @@
     "lumenfuchs-dummy.toggle_setting.stalk_player.disable": "# Stalking foi desabilitado.",
 
     "lumenfuchs-dummy.toggle_setting.stare_player.enable": "# Encaração foi habilitada.",
-    "lumenfuchs-dummy.toggle_setting.stare_player.disable": "# Encaração foi desabilitada."
+    "lumenfuchs-dummy.toggle_setting.stare_player.disable": "# Encaração foi desabilitada.",
+
+    "lumenfuchs-dummy.toggle_setting.purity.enable": "# Pureza foi habilitada.",
+    "lumenfuchs-dummy.toggle_setting.purity.disable": "# Pureza foi desabilitada.",
+
+    "lumenfuchs-dummy.toggle_setting.lock_purity.enable": "# Pureza foi travada.",
+    "lumenfuchs-dummy.toggle_setting.lock_purity.disable": "# Pureza foi destravada.",
+
+    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.enable": "# Desaparição à Luz do Dia foi habilitada.",
+    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.disable": "# Desaparição à Luz do Dia foi desabilitada."
 }

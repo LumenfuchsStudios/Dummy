@@ -7,7 +7,7 @@
 
 # Display notice
 execute if data storage lumenfuchs-dummy:flags { dummy: { spawn_under_skylight: true } } \
-		run tellraw @s { "translate": "lumenfuchs-dummy.toggle_setting.spawn_under_skylight.disable", "fallback": "# Moonlight Spawning has been disabled.", "color": "red", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.option_revert", "fallback": "Revert?" } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 316" } }
+		run tellraw @s { "translate": "lumenfuchs-dummy.toggle_setting.spawn_under_skylight.disable", "fallback": "# Moonlit Spawning has been disabled.", "color": "red", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.option_revert", "fallback": "Revert?" } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 316" } }
 
 # Disable setting
 execute if data storage lumenfuchs-dummy:flags { dummy: { spawn_under_skylight: true } } run return run data modify storage lumenfuchs-dummy:flags dummy.spawn_under_skylight set value false
@@ -16,7 +16,7 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { spawn_under_skylight: 
 ## Reset
 
 # Display notice
-tellraw @s { "translate": "lumenfuchs-dummy.toggle_setting.spawn_under_skylight.enable", "fallback": "# Moonlight Spawning has been enabled.", "color": "green", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.option_revert", "fallback": "Revert?" } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 316" } }
+tellraw @s { "translate": "lumenfuchs-dummy.toggle_setting.spawn_under_skylight.enable", "fallback": "# Moonlit Spawning has been enabled.", "color": "green", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.settings.option_revert", "fallback": "Revert?" } }, "click_event": { "action": "run_command", "command": "/trigger lumenfuchs-dummy.settings set 316" } }
 
 # Enable setting
 data modify storage lumenfuchs-dummy:flags dummy.spawn_under_skylight set value true

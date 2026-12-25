@@ -6,6 +6,9 @@
 		"black_glazed_terracotta",
 		"black_terracotta",
 		"black_stained_glass",
-		"tinted_glass"
+		"tinted_glass",
+		"obsidian",
+		"crying_obsidian",
+		"coal_block"
 	]
 }

@@ -23,8 +23,8 @@ execute if score @s lumenfuchs-dummy.settings matches 3600.. run return run func
 ## # AUDIO-VISUAL
 
 # Turn to player
-$execute if data storage lumenfuchs-dummy:flags { dummy: { stare_player: true } } if entity @p[gamemode=!spectator, distance=0.5..$(stare_player_distance)] run function lumenfuchs-dummy:dummy/utils/turn_towards_player
-$execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } } unless entity @p[gamemode=!spectator, distance=..$(stare_player_distance)] if entity @s[tag=dummy_lib.dummy.is_walking] anchored eyes run function lumenfuchs-dummy:dummy/utils/turn_towards_player
+$execute if data storage lumenfuchs-dummy:flags { dummy: { stare_player: true } } if entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=0.5..$(stare_player_distance)] run function lumenfuchs-dummy:dummy/utils/turn_towards_player
+$execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } } unless entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..$(stare_player_distance)] if entity @s[tag=dummy_lib.dummy.is_walking] anchored eyes run function lumenfuchs-dummy:dummy/utils/turn_towards_player
 
 
 # Wave limbs
@@ -34,14 +34,21 @@ execute if entity @s[tag=dummy_lib.dummy.is_hurt] as @e[type=item_display, tag=d
 
 # Play ambience (presence)
 $execute if predicate dummy_lib:random/1 as @a[distance=..$(stare_player_distance)] \
-		run playsound $(ambience_presence) hostile @s ^ ^ ^ 2 0.5 0.1
+		run playsound $(ambience_presence) hostile @s ^ ^ ^ $(ambience_presence_volume) $(ambience_presence_pitch) 0.1
 
 # Play ambience (target)
-$execute if predicate dummy_lib:random/5 as @p[gamemode=!spectator, distance=..$(stalk_player_distance)] \
-		run playsound $(ambience_target) hostile @s ^ ^ ^4 1 1.5 0.2
+$execute if predicate dummy_lib:random/5 as @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..$(stalk_player_distance)] \
+		run playsound $(ambience_target) hostile @s ^ ^ ^4 $(ambience_target_volume) $(ambience_target_pitch) 0.2
 
 
 ## # BEHAVIOR
+
+## Despawn
+
+# Despawn if despawn_under_sunlight is enabled and the Dummy is under sunlight
+execute if data storage lumenfuchs-dummy:flags { dummy: { despawn_under_sunlight: true } } if predicate dummy_lib:block/is_under_sunlight \
+		if entity @s[tag=lumenfuchs-dummy.dummy.is_natural] run return run function dummy_lib:events/remove
+
 
 ## Move
 
@@ -54,12 +61,12 @@ execute if entity @s[tag=lumenfuchs-dummy.dummy.looked_at] at @p positioned ^ ^ 
 
 # Start walking
 $execute unless entity @s[tag=dummy_lib.dummy.is_walking] unless score @s dummy_lib.clock matches 1.. \
-		if entity @p[gamemode=!spectator, distance=$(stalk_player_threshold)..$(stalk_player_distance)] if predicate dummy_lib:random/5 \
+		if entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=$(stalk_player_threshold)..$(stalk_player_distance)] if predicate dummy_lib:random/5 \
 		run tag @s add dummy_lib.dummy.is_walking
 
 # Stop walking
-$execute if entity @s[tag=dummy_lib.dummy.is_walking] unless entity @p[gamemode=!spectator, distance=$(stalk_player_threshold)..$(stalk_player_distance)] run function dummy_lib:physics/reset_limbs
-$execute if entity @s[tag=dummy_lib.dummy.is_walking] unless entity @p[gamemode=!spectator, distance=$(stalk_player_threshold)..$(stalk_player_distance)] run tag @s remove dummy_lib.dummy.is_walking
+$execute if entity @s[tag=dummy_lib.dummy.is_walking] unless entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=$(stalk_player_threshold)..$(stalk_player_distance)] run function dummy_lib:physics/reset_limbs
+$execute if entity @s[tag=dummy_lib.dummy.is_walking] unless entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=$(stalk_player_threshold)..$(stalk_player_distance)] run tag @s remove dummy_lib.dummy.is_walking
 
 execute if entity @s[tag=dummy_lib.dummy.is_walking] if entity @p[gamemode=!spectator, distance=..32] \
 		positioned ^ ^ ^0.2 if predicate dummy_lib:block/dummy_avoid \
@@ -91,13 +98,13 @@ execute if score @s dummy_lib.dummy matches 20.. if entity @p[distance=0..] run 
 ## Attack
 
 # Harm non-player entities (ignored by Purity)
-execute if data storage lumenfuchs-dummy:flags { dummy: { harm_on_touch: true } } as @e[type=!#dummy_lib:technical, distance=..1] \
-		unless score @s lumenfuchs-dummy.purity matches 12.. run damage @s 2 thorns by @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..2]
+execute if data storage lumenfuchs-dummy:flags { dummy: { harm_on_touch: true } } as @e[type=!#dummy_lib:technical, tag=!lumenfuchs-dummy.player.purity, distance=..1] \
+		run damage @s 2 thorns by @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..2]
 
 
 # Prepare attack
 $execute if data storage lumenfuchs-dummy:flags { dummy: { attack_player: true } } unless entity @s[tag=dummy_lib.dummy.is_walking] \
-		if entity @p[gamemode=!spectator, distance=..$(attack_player_distance)] \
+		if entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..$(attack_player_distance)] \
 		run function lumenfuchs-dummy:dummy/utils/attack_prepare
 
 execute if data storage lumenfuchs-dummy:flags { dummy: { attack_player: true } } if score @s[tag=!dummy_lib.dummy.is_walking] dummy_lib.clock matches 120.. \
@@ -109,7 +116,7 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { attack_player: true } 
 
 
 # Revert attack prep
-$execute unless entity @p[gamemode=!spectator, distance=..$(attack_player_distance)] if score @s[tag=!dummy_lib.dummy.is_walking] dummy_lib.clock matches 1..119 run function lumenfuchs-dummy:dummy/utils/attack_revert
+$execute unless entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..$(attack_player_distance)] if score @s[tag=!dummy_lib.dummy.is_walking] dummy_lib.clock matches 1..119 run function lumenfuchs-dummy:dummy/utils/attack_revert
 
 # Remove floating tag
 execute if entity @s[tag=dummy_lib.dummy.is_floating] unless score @s dummy_lib.clock matches 1.. run tag @s remove dummy_lib.dummy.is_floating

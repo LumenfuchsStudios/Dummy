@@ -1,0 +1,36 @@
+{
+    "parent": "lumenfuchs-dummy:the_dummy",
+    "display": {
+        "icon": {
+            "id": "respawn_anchor"
+        },
+        "title": {
+            "translate": "advancements.lumenfuchs-dummy.find_altar.title",
+            "fallback": "Ode to The Fallen"
+        },
+        "description": {
+            "translate": "advancements.lumenfuchs-dummy.find_altar.description",
+            "fallback": "Find a Dummy Altar. How might it be activated?"
+        },
+        "frame": "task",
+        "hidden": true
+    },
+    "criteria": {
+        "found_altar": {
+            "trigger": "location",
+            "conditions": {
+                "player": {
+                    "type": "location_check",
+                    "predicate": {
+                        "structures": [
+                            "lumenfuchs-dummy:dummy_altar"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "experience": 10
+    }
+}

@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-15 .. 2025-04-06
+## * AydenTFoxx @ 2025-01-15 .. 2025-12-24
 ## * 
 ## * Ticks all code from this datapack at a custom rate.
 
@@ -28,28 +28,8 @@ execute if score #lumenfuchs_tick_b dummy_lib.dummy >= #dummy_lib_tick_rate_b du
 
 ## SETTINGS TRIGGER
 
-# Display settings messages
-execute as @a[scores={ lumenfuchs-dummy.settings=1 }] run function lumenfuchs-dummy:settings/_menu
-execute as @a[scores={ lumenfuchs-dummy.settings=2 }] run function lumenfuchs-dummy:settings/_menu/appearance with storage lumenfuchs-dummy:flags dummy
-
-execute as @a[scores={ lumenfuchs-dummy.settings=21 }] run function lumenfuchs-dummy:settings/_menu/appearance_i with storage lumenfuchs-dummy:flags dummy.material
-execute as @a[scores={ lumenfuchs-dummy.settings=22 }] run function lumenfuchs-dummy:settings/_menu/appearance_ii with storage lumenfuchs-dummy:flags dummy.material_hurt
-
-execute as @a[scores={ lumenfuchs-dummy.settings=3 }] run function lumenfuchs-dummy:settings/_menu/ambience with storage lumenfuchs-dummy:flags dummy
-execute as @a[scores={ lumenfuchs-dummy.settings=4 }] run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
-execute as @a[scores={ lumenfuchs-dummy.settings=5 }] run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
-
-# Display help message
-execute as @a[scores={ lumenfuchs-dummy.settings=200 }] run function lumenfuchs-dummy:help
-
-
-# Modify settings...
-execute as @a[scores={ lumenfuchs-dummy.settings=200.. }] run function lumenfuchs-dummy:settings/_actions
-
-
-# Reset trigger
-scoreboard players enable @a[scores={ lumenfuchs-dummy.settings=1.. }] lumenfuchs-dummy.settings
-scoreboard players set @a[scores={ lumenfuchs-dummy.settings=1.. }] lumenfuchs-dummy.settings 0
+# Evaluate settings trigger
+execute as @a[scores={ lumenfuchs-dummy.settings=1.. }] run function lumenfuchs-dummy:settings/_trigger
 
 
 ## DUMMY SPAWNING
@@ -57,7 +37,7 @@ scoreboard players set @a[scores={ lumenfuchs-dummy.settings=1.. }] lumenfuchs-d
 # Tick spawning timer when in poorly lit areas
 execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true } } \
 		unless entity @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=0..] \
-		as @a[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity] at @s \
+		as @a[gamemode=!spectator] at @s \
 		if predicate dummy_lib:block/light/low \
 		run function lumenfuchs-dummy:dummy/events/spawn/tick_spawning
 

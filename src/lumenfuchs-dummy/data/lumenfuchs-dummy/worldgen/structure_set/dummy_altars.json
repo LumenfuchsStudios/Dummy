@@ -10,12 +10,12 @@
         "frequency_reduction_method": "legacy_type_2",
         "frequency": 1.0,
         "exclusion_zone": {
-            "chunk_count": 6,
+            "chunk_count": 4,
             "other_set": "villages"
         },
         "locate_offset": [ -3, 0, -3 ],
         "type": "concentric_rings",
-        "distance": 32,
+        "distance": 16,
         "count": 128,
         "preferred_biomes": "#lumenfuchs-dummy:dummy_altar_biased_to",
         "spread": 3

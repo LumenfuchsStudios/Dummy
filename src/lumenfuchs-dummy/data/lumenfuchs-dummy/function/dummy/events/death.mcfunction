@@ -14,7 +14,7 @@ execute if score @s dummy_lib.clock matches 2 run playsound block.glass.break ne
 execute if score @s dummy_lib.clock matches 2 run playsound block.portal.trigger neutral @a[distance=..32] ~ ~ ~ 2 1.2 0.1
 
 # Inflict Darkness
-effect give @a[distance=..16] darkness 4 0
+effect give @a[distance=..16, tag=!lumenfuchs-dummy.player.purity] darkness 4 0
 
 
 ## LOOP
@@ -38,4 +38,4 @@ execute if score @s dummy_lib.clock matches 59.. if data storage lumenfuchs-dumm
 
 ## Increase Purity score
 execute if score @s dummy_lib.clock matches 59.. if entity @s[tag=lumenfuchs-dummy.entity.dummy] \
-        run function lumenfuchs-dummy:dummy/utils/add_purity with entity @s attack
+        run function lumenfuchs-dummy:dummy/utils/add_purity_player with entity @s attack

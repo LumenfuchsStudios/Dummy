@@ -8,7 +8,7 @@
     "advancements.lumenfuchs-dummy.purity.title": "Ascended Being",
     "advancements.lumenfuchs-dummy.purity.description": "The shadows hold no power unto thyself.",
 
-    "advancements.lumenfuchs-dummy.get_cleanser.title": "Divine Intervention",
+    "advancements.lumenfuchs-dummy.get_cleanser.title": "Divine Justice",
     "advancements.lumenfuchs-dummy.get_cleanser.description": "Obtain the Cleanser.",
 
     "advancements.lumenfuchs-dummy.get_void_shard.title": "Crystallized Malice",
@@ -16,6 +16,12 @@
 
     "advancements.lumenfuchs-dummy.damnation.title": "Rotten Within",
     "advancements.lumenfuchs-dummy.damnation.description": "You are one with the corrupt forces of this world.",
+
+    "advancements.lumenfuchs-dummy.find_altar.title": "Ode to The Fallen",
+    "advancements.lumenfuchs-dummy.find_altar.description": "Find a Dummy Altar. How might it be activated?",
+
+    "advancements.lumenfuchs-dummy.activate_altar.title": "Unholy Awakening",
+    "advancements.lumenfuchs-dummy.activate_altar.description": "Watch a Dummy Altar come to life by feeding it your own life essence.",
 
 
     "item.lumenfuchs-dummy.dummy_spawn_egg": "Dummy Spawn Egg",
@@ -37,6 +43,11 @@
     "item.lumenfuchs-dummy.dummy_altar.lore": "A powerful aura emanates from within.",
 
     "item.lumenfuchs-dummy.dummy_map": "Dummy Altar Map",
+
+
+    "lumenfuchs-dummy.dummy_altar.get_purity": "Your Purity is %s.",
+    "lumenfuchs-dummy.dummy_altar.get_purity.locked": "Your Purity is %s to %s.",
+    "lumenfuchs-dummy.dummy_altar.locked": "locked",
 
 
     "lumenfuchs-dummy.help.1": "Hello! Welcome to %s,\n a datapack whose main feature is the titular %s,",
@@ -66,6 +77,9 @@
 
     "lumenfuchs-dummy.settings.category_behavior.title": "Behavior...",
     "lumenfuchs-dummy.settings.category_behavior.description": "Change the Dummy's behaviors.",
+
+    "lumenfuchs-dummy.settings.category_spawning.title": "Spawning...",
+    "lumenfuchs-dummy.settings.category_spawning.description": "Change the Dummy's spawning rules.",
 
     "lumenfuchs-dummy.settings.category_misc.title": "Misc...",
     "lumenfuchs-dummy.settings.category_misc.description": "Extra settings and storage management.",
@@ -212,9 +226,19 @@
     "lumenfuchs-dummy.setting.spawn_with_player_under_skylight.description": "If enabled, the Dummy can spawn around a player who is exposed to the sky.",
     "lumenfuchs-dummy.setting.spawn_with_player_under_skylight.additions": "Requires \"Natural Spawning\" to be enabled to work.",
 
+    "lumenfuchs-dummy.setting.despawn_under_sunlight.title": "Despawn Under Sunlight: ",
+    "lumenfuchs-dummy.setting.despawn_under_sunlight.description": "If enabled, naturally-spawned Dummies will immediately despawn upon exposure to daylight.",
+
     "lumenfuchs-dummy.setting.griefing.title": "Dummy Griefing: ",
     "lumenfuchs-dummy.setting.griefing.description": "If enabled, the Dummy can place and break blocks in your world.",
     "lumenfuchs-dummy.setting.griefing.additions": "Does not affect the initial \"blast\" of an activated Dummy Totem.",
+
+    "lumenfuchs-dummy.setting.purity.title": "Enable Purity: ",
+    "lumenfuchs-dummy.setting.purity.description": "If enabled, interactions with the Dummy determine how aggressively it can spawn around the player.",
+    "lumenfuchs-dummy.setting.purity.additions": "Purity is defined per player, and cannot be reset except via commands.",
+
+    "lumenfuchs-dummy.setting.lock_purity.title": "Lock Purity: ",
+    "lumenfuchs-dummy.setting.lock_purity.description": "If enabled, Purity cannot be gained or lost except via commands.",
 
 
     "lumenfuchs-dummy.toggle_setting.attack_player.enable": "# Violence has been enabled.",
@@ -248,5 +272,14 @@
     "lumenfuchs-dummy.toggle_setting.stalk_player.disable": "# Stalking has been disabled.",
 
     "lumenfuchs-dummy.toggle_setting.stare_player.enable": "# Staring has been enabled.",
-    "lumenfuchs-dummy.toggle_setting.stare_player.disable": "# Staring has been disabled."
+    "lumenfuchs-dummy.toggle_setting.stare_player.disable": "# Staring has been disabled.",
+
+    "lumenfuchs-dummy.toggle_setting.purity.enable": "# Purity has been enabled.",
+    "lumenfuchs-dummy.toggle_setting.purity.disable": "# Purity has been disabled.",
+
+    "lumenfuchs-dummy.toggle_setting.lock_purity.enable": "# Purity has been locked.",
+    "lumenfuchs-dummy.toggle_setting.lock_purity.disable": "# Purity has been unlocked.",
+
+    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.enable": "# Sunlit Despawning has been enabled.",
+    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.disable": "# Sunlit Despawning has been disabled."
 }

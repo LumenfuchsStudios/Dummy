@@ -3,6 +3,28 @@
 ## * Executes all actions from the settings panel.
 
 
+##? Legend:
+#? - 1..9 -> OPEN (Page #N(1..9))
+#? - 11..99 -> OPEN (Sub-page #N(1..9)) OF (Page #N(1..9))
+#?
+#? - 201..299 -> RESET (Any)
+#? - 301..399 -> SET/EDIT (Any)
+#?
+#? - 300 -> CONFIRM EDIT (Any)
+#?
+#? - 2001..2999 -> RESET (Appearance)
+#? - 3001..3999 -> EDIT (Appearance)
+#?
+#? - 400 -> RESET (First Load)
+#? - 500 -> RESET ALL
+
+#? Multiples of 100 from 100 to 500 are RESERVED action codes (see above)
+#? Multiples of 10 from 0 to 90 are RESERVED for future usage
+
+
+##? Latest non-Appearance SET/RESET: 319/219 (spawn_with_player_under_skylight)
+
+
 ## Display error if allow_edit_settings is disabled
 execute if data storage lumenfuchs-dummy:flags { allow_edit_settings: false } \
 		run return run tellraw @s { "translate": "lumenfuchs-dummy.settings.read_only", "fallback": "Settings are read-only in this world.", "color": "red", "hover_event": { "action": "show_text", "value": [ { "translate": "lumenfuchs-dummy.settings.option_revert", "fallback": "Revert? ", "color": "yellow" }, { "translate": "lumenfuchs-dummy.settings.operator_only", "fallback": "(Requires OP)", "color": "red" } ] }, "click_event": { "action": "suggest_command", "command": "/data modify storage lumenfuchs-dummy:flags allow_edit_settings set value true" } }
@@ -29,14 +51,20 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=2024 }] run data modify 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=2025 }] run data modify storage lumenfuchs-dummy:flags dummy.material_hurt.left_leg set value red_concrete
 execute if entity @s[scores={ lumenfuchs-dummy.settings=2026 }] run data modify storage lumenfuchs-dummy:flags dummy.material_hurt.right_leg set value red_concrete
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=2010..2016 }] run function lumenfuchs-dummy:settings/_menu/appearance_i with storage lumenfuchs-dummy:flags dummy.material
-execute if entity @s[scores={ lumenfuchs-dummy.settings=2020..2026 }] run function lumenfuchs-dummy:settings/_menu/appearance_ii with storage lumenfuchs-dummy:flags dummy.material_hurt
+execute if entity @s[scores={ lumenfuchs-dummy.settings=2010..2016 }] run return run function lumenfuchs-dummy:settings/_menu/appearance_i with storage lumenfuchs-dummy:flags dummy.material
+execute if entity @s[scores={ lumenfuchs-dummy.settings=2020..2026 }] run return run function lumenfuchs-dummy:settings/_menu/appearance_ii with storage lumenfuchs-dummy:flags dummy.material_hurt
 
 # Ambience
 execute if entity @s[scores={ lumenfuchs-dummy.settings=203 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence set value block.stone.break
-execute if entity @s[scores={ lumenfuchs-dummy.settings=204 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_target set value ambient.soul_sand_valley.additions
+execute if entity @s[scores={ lumenfuchs-dummy.settings=222 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence_volume set value 2.0
+execute if entity @s[scores={ lumenfuchs-dummy.settings=223 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_presence_pitch set value 0.5
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=203..204 }] run function lumenfuchs-dummy:settings/_menu/ambience with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=204 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_target set value ambient.soul_sand_valley.additions
+execute if entity @s[scores={ lumenfuchs-dummy.settings=224 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_target_volume set value 1.0
+execute if entity @s[scores={ lumenfuchs-dummy.settings=225 }] run data modify storage lumenfuchs-dummy:flags dummy.ambience_target_pitch set value 1.5
+
+execute if entity @s[scores={ lumenfuchs-dummy.settings=203..204 }] run return run function lumenfuchs-dummy:settings/_menu/ambience with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=222..225 }] run return run function lumenfuchs-dummy:settings/_menu/ambience with storage lumenfuchs-dummy:flags dummy
 
 # Behavior
 execute if entity @s[scores={ lumenfuchs-dummy.settings=205 }] run data modify storage lumenfuchs-dummy:flags dummy.stare_player set value true
@@ -54,18 +82,29 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=212 }] run data modify s
 execute if entity @s[scores={ lumenfuchs-dummy.settings=213 }] run data modify storage lumenfuchs-dummy:flags dummy.freeze_when_stared set value true
 execute if entity @s[scores={ lumenfuchs-dummy.settings=217 }] run data modify storage lumenfuchs-dummy:flags dummy.drop_loot set value true
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=205..213 }] run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=217 }] run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=205..213 }] run return run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=217 }] run return run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+
+# Spawning
+execute if entity @s[scores={ lumenfuchs-dummy.settings=215 }] run data modify storage lumenfuchs-dummy:flags dummy.natural_spawning set value true
+execute if entity @s[scores={ lumenfuchs-dummy.settings=216 }] run data modify storage lumenfuchs-dummy:flags dummy.spawn_under_skylight set value true
+execute if entity @s[scores={ lumenfuchs-dummy.settings=219 }] run data modify storage lumenfuchs-dummy:flags dummy.spawn_with_player_under_skylight set value true
+execute if entity @s[scores={ lumenfuchs-dummy.settings=226 }] run data modify storage lumenfuchs-dummy:flags dummy.despawn_under_sunlight set value true
+
+execute if entity @s[scores={ lumenfuchs-dummy.settings=215..216 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=219 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=226 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
 
 # Misc
 execute if entity @s[scores={ lumenfuchs-dummy.settings=214 }] run data modify storage lumenfuchs-dummy:flags dummy.forceload_chunks set value true
-execute if entity @s[scores={ lumenfuchs-dummy.settings=215 }] run data modify storage lumenfuchs-dummy:flags dummy.natural_spawning set value true
-
-execute if entity @s[scores={ lumenfuchs-dummy.settings=216 }] run data modify storage lumenfuchs-dummy:flags dummy.spawn_under_skylight set value true
 execute if entity @s[scores={ lumenfuchs-dummy.settings=218 }] run data modify storage lumenfuchs-dummy:flags dummy.griefing set value true
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=214..216 }] run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=218 }] run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=220 }] run data modify storage lumenfuchs-dummy:flags dummy.purity set value true
+execute if entity @s[scores={ lumenfuchs-dummy.settings=221 }] run data modify storage lumenfuchs-dummy:flags dummy.lock_purity set value false
+
+execute if entity @s[scores={ lumenfuchs-dummy.settings=214 }] run return run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=218 }] run return run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=220..221 }] run return run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=400 }] run data remove storage lumenfuchs-dummy:flags first_load
 
@@ -74,7 +113,7 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove s
 execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage lumenfuchs-dummy:flags first_load_true
 execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage lumenfuchs-dummy:flags first_load_settings
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=400..500 }] run schedule function lumenfuchs-dummy:core/load 20t
+execute if entity @s[scores={ lumenfuchs-dummy.settings=400..500 }] run return run schedule function lumenfuchs-dummy:core/load 20t
 
 
 ## * SET
@@ -88,54 +127,69 @@ execute as @s[scores={ lumenfuchs-dummy.settings=304 }] run function lumenfuchs-
 execute as @s[scores={ lumenfuchs-dummy.settings=307 }] run function lumenfuchs-dummy:settings/freeze_when_stared
 execute as @s[scores={ lumenfuchs-dummy.settings=317 }] run function lumenfuchs-dummy:settings/drop_loot
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=301..304 }] run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=307 }] run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=317 }] run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=301..304 }] run return run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=307 }] run return run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=317 }] run return run function lumenfuchs-dummy:settings/_menu/behavior with storage lumenfuchs-dummy:flags dummy
+
+# Spawning
+execute as @s[scores={ lumenfuchs-dummy.settings=306 }] run function lumenfuchs-dummy:settings/natural_spawning
+execute as @s[scores={ lumenfuchs-dummy.settings=316 }] run function lumenfuchs-dummy:settings/spawn_under_skylight
+execute as @s[scores={ lumenfuchs-dummy.settings=319 }] run function lumenfuchs-dummy:settings/spawn_with_player_under_skylight
+execute as @s[scores={ lumenfuchs-dummy.settings=326 }] run function lumenfuchs-dummy:settings/despawn_under_sunlight
+
+execute if entity @s[scores={ lumenfuchs-dummy.settings=306 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=316 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=319 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=326 }] run return run function lumenfuchs-dummy:settings/_menu/spawning with storage lumenfuchs-dummy:flags dummy
 
 # Misc
 execute as @s[scores={ lumenfuchs-dummy.settings=305 }] run function lumenfuchs-dummy:settings/forceload
-execute as @s[scores={ lumenfuchs-dummy.settings=306 }] run function lumenfuchs-dummy:settings/natural_spawning
-
-execute as @s[scores={ lumenfuchs-dummy.settings=316 }] run function lumenfuchs-dummy:settings/spawn_under_skylight
 execute as @s[scores={ lumenfuchs-dummy.settings=318 }] run function lumenfuchs-dummy:settings/griefing
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=305..306 }] run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=316 }] run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=318 }] run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
+execute as @s[scores={ lumenfuchs-dummy.settings=320 }] run function lumenfuchs-dummy:settings/purity
+execute as @s[scores={ lumenfuchs-dummy.settings=321 }] run function lumenfuchs-dummy:settings/lock_purity
+
+execute if entity @s[scores={ lumenfuchs-dummy.settings=305 }] run return run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=318 }] run return run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=320..321 }] run return run function lumenfuchs-dummy:settings/_menu/misc with storage lumenfuchs-dummy:flags dummy
 
 
 ## * EDIT
 
 # Appearance
-execute as @s[scores={ lumenfuchs-dummy.settings=3080 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_all" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3080 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_all" }
 
-execute as @s[scores={ lumenfuchs-dummy.settings=3081 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.head" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3082 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.torso" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3083 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.left_arm" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3084 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.right_arm" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3085 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.left_leg" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3086 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.right_leg" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3081 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.head" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3082 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.torso" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3083 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.left_arm" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3084 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.right_arm" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3085 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.left_leg" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3086 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material.right_leg" }
 
-execute as @s[scores={ lumenfuchs-dummy.settings=3090 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt_all" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3090 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt_all" }
 
-execute as @s[scores={ lumenfuchs-dummy.settings=3091 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.head" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3092 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.torso" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3093 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.left_arm" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3094 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.right_arm" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3095 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.left_leg" }
-execute as @s[scores={ lumenfuchs-dummy.settings=3096 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.right_leg" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3091 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.head" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3092 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.torso" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3093 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.left_arm" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3094 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.right_arm" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3095 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.left_leg" }
+execute as @s[scores={ lumenfuchs-dummy.settings=3096 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "material_hurt.right_leg" }
 
 # Ambience
-execute as @s[scores={ lumenfuchs-dummy.settings=310 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_presence" }
-execute as @s[scores={ lumenfuchs-dummy.settings=311 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_target" }
+execute as @s[scores={ lumenfuchs-dummy.settings=310 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_presence" }
+execute as @s[scores={ lumenfuchs-dummy.settings=322 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_presence_volume" }
+execute as @s[scores={ lumenfuchs-dummy.settings=323 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_presence_pitch" }
+execute as @s[scores={ lumenfuchs-dummy.settings=311 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_target" }
+execute as @s[scores={ lumenfuchs-dummy.settings=324 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_target_volume" }
+execute as @s[scores={ lumenfuchs-dummy.settings=325 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "ambience_target_pitch" }
 
 # Behavior
-execute as @s[scores={ lumenfuchs-dummy.settings=312 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "stare_player_distance" }
+execute as @s[scores={ lumenfuchs-dummy.settings=312 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "stare_player_distance" }
 
-execute as @s[scores={ lumenfuchs-dummy.settings=313 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "stalk_player_distance" }
-execute as @s[scores={ lumenfuchs-dummy.settings=314 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "stalk_player_threshold" }
+execute as @s[scores={ lumenfuchs-dummy.settings=313 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "stalk_player_distance" }
+execute as @s[scores={ lumenfuchs-dummy.settings=314 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "stalk_player_threshold" }
 
-execute as @s[scores={ lumenfuchs-dummy.settings=315 }] run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "attack_player_distance" }
+execute as @s[scores={ lumenfuchs-dummy.settings=315 }] run return run function lumenfuchs-dummy:settings/_utils/give_edit_book { setting: "attack_player_distance" }
 
 ## (Confirm Setting)
 

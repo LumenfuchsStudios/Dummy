@@ -36,6 +36,10 @@ particle end_rod ~ ~1.5 ~ 0.1 0.2 0.1 0.02 4 force
 
 ## END
 
+# Ignore until end
+execute unless score @s dummy_lib.clock matches 80.. run return 0
+
+
 # Trigger "death" to all DummyLib creatures
 execute as @e[type=interaction, tag=dummy_lib.entity, distance=..512] at @s run function dummy_lib:events/death
 

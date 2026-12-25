@@ -52,7 +52,8 @@ execute anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:tran
 		unless entity @s[distance=..1] run summon evoker_fangs ~0.5 ~ ~-0.5
 
 # Spawn Lightning (low Purity)
-execute anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
+		anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
 		if entity @s[distance=2.., scores={ lumenfuchs-dummy.purity=..-14 }] run summon lightning_bolt ~ ~ ~
 
 

@@ -1,7 +1,11 @@
-## * AydenTFoxx @ 2025-04-08 .. 2025-04-09
+## * AydenTFoxx @ 2025-04-08 .. 2026-12-24
 ## * 
 ## * Performs a long ritual for a Dummy Altar's activation.
 ## * A standard showcase of Yannah/Ayden's flashy tastes.
+
+
+## Ignore if not interacted with
+execute unless data entity @s interaction run return fail
 
 
 ## Revert "possession" if event is interrupted
@@ -28,6 +32,10 @@ particle soul_fire_flame ^ ^0.5 ^-1 0.01 0.01 0.01 0.01 2 force
 
 particle smoke ~ ~1 ~ 0.2 0.1 0.2 0.02 4
 
+# Prepare vessels
+effect give @a[distance=..4] weakness 1 4
+effect give @a[distance=..4] slowness 1 3
+
 
 ## Await clock
 execute if score @s dummy_lib.clock matches ..120 run return 0
@@ -41,6 +49,10 @@ weather thunder 20t
 execute as @e[type=!#dummy_lib:technical, type=!player, tag=!lumenfuchs-dummy.dummy_altar.possess, distance=..32] unless data entity @s { NoAI: 1b } run data merge entity @s { NoAI: 1b, Tags: [ lumenfuchs-dummy.dummy_altar.possess ] }
 
 effect give @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..32] invisibility 1 0 true
+
+
+# Demand LIFE
+effect give @a[distance=..4, nbt=!{ active_effects: [ { id: "minecraft:wither" } ] }] wither 2 1
 
 
 # Display visual feedback
@@ -84,6 +96,9 @@ particle gust_emitter_large ~ ~0.5 ~ 0.0 0.0 0.0 1 1
 
 playsound entity.wither.death master @a[distance=..64] ~ ~0.5 ~ 4 0.5 0.5
 
+
+# Grant advancement
+advancement grant @a[distance=..4] only lumenfuchs-dummy:activate_altar
 
 # Return creatures
 execute as @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..64] run data remove entity @s NoAI

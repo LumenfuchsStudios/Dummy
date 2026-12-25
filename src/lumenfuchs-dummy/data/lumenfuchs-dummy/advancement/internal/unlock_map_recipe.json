@@ -1,0 +1,44 @@
+{
+    "criteria": {
+        "obtain_item": {
+            "trigger": "inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "#coals",
+                        "components": {
+                            "custom_data": {
+                                "lumenfuchs-dummy.items.dummy_map": true
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "materials_found": {
+            "trigger": "inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "echo_shard",
+                            "redstone",
+                            "glowstone_dust"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "obtain_item",
+            "materials_found"
+        ]
+    ],
+    "rewards": {
+        "recipes": [
+            "lumenfuchs-dummy:dummy_map"
+        ]
+    }
+}

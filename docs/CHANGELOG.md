@@ -8,6 +8,23 @@ Legend:
 > 🔺 Enhancement  
 > 🔧 Technical
 
+## v2.0.1 - 2026-12-25
+
+### Codename: `Hotfix: Unholy Krismas` 🎄
+
+Caused by v2.0:
+
+* 🐛 Fixed Purity evolution messages not having proper translations in either supported languages.
+* 🐛 Fixed Portuguese translation not having strings for Purity's state at all.
+* 🐛 Fixed Glowstone Dust not reducing a Dummy Altar's cooldown while still being consumed by it. (Altar got hungry)
+
+Prior to v2.0:
+
+* 🐛 Fixed Seeker twitching when stared by a player while targeting another mob. (No more dancing Seekers!)
+* 🔧 Reduced DummyLib's forceload anchor's lifespan from `2400` ticks to `200` ticks, as both the Dummy and Seeker simply remove and readd them every tick while forceloading their own chunks. (Not ideal, but 'tis the way of the code)
+
+Anyway, Merry Krism🐛 (bug ate changelog)
+
 ## v2.0.0 - 2026-12-24
 
 ### Codename: `Unholy Awakening`

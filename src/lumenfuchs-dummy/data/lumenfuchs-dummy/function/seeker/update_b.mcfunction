@@ -1,6 +1,8 @@
-## * AydenTFoxx @ 2025-01-27 .. 2025-04-07
+## * AydenTFoxx @ 2025-01-27 .. 2026-12-25
 ## * 
 ## * Updates the Seeker with entity-like and custom behavior.
+
+# GET FIXED BOI,  KRISMAS MAGIC IT IS
 
 
 ## Ignore if current block is a Redstone Torch or Block.
@@ -22,10 +24,10 @@ execute if score @s lumenfuchs-dummy.settings matches 1200.. run return run func
 ## # AUDIO-VISUAL
 
 # Turn to mob
-$execute if data storage lumenfuchs-dummy:flags { dummy: { stare_player: true } } if entity @n[type=!#dummy_lib:technical, type=!player, distance=0.5..$(stare_player_distance)] run function lumenfuchs-dummy:seeker/utils/turn_towards_mob
-$execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } } unless entity @n[type=!#dummy_lib:technical, type=!player, distance=0.5..$(stare_player_distance)] if entity @s[tag=dummy_lib.dummy.is_walking] anchored eyes run function lumenfuchs-dummy:seeker/utils/turn_towards_mob
+$execute if data storage lumenfuchs-dummy:flags { dummy: { stare_player: true } } unless entity @s[tag=lumenfuchs-dummy.dummy.looked_at] if entity @n[type=!#dummy_lib:technical, type=!player, distance=0.5..$(stare_player_distance)] run function lumenfuchs-dummy:seeker/utils/turn_towards_mob
+$execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } } unless entity @s[tag=lumenfuchs-dummy.dummy.looked_at] unless entity @n[type=!#dummy_lib:technical, type=!player, distance=0.5..$(stare_player_distance)] if entity @s[tag=dummy_lib.dummy.is_walking] anchored eyes run function lumenfuchs-dummy:seeker/utils/turn_towards_mob
 
-$execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } } unless entity @n[type=!#dummy_lib:technical, type=!player, distance=0.5..$(stare_player_distance)] as @n[type=item_display, tag=dummy_lib.dummy_limb.head, distance=..3] if function dummy_lib:utils/is_matching_guid run data modify entity @s Rotation set from entity @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] Rotation
+$execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } } unless entity @s[tag=lumenfuchs-dummy.dummy.looked_at] unless entity @n[type=!#dummy_lib:technical, type=!player, distance=0.5..$(stare_player_distance)] as @n[type=item_display, tag=dummy_lib.dummy_limb.head, distance=..3] if function dummy_lib:utils/is_matching_guid run data modify entity @s Rotation set from entity @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] Rotation
 
 
 # Wave limbs
@@ -67,7 +69,7 @@ tag @s[tag=dummy_lib.dummy.is_walking, tag=lumenfuchs-dummy.dummy.looked_at] rem
 execute if entity @s[tag=lumenfuchs-dummy.dummy.looked_at] if data storage lumenfuchs-dummy:flags { dummy: { stare_player: true } } run return run function lumenfuchs-dummy:dummy/utils/turn_towards_player
 
 # Move towards nearest mob
-execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=!lumenfuchs-dummy.dummy.looked_at] positioned ^ ^ ^0.2 unless predicate dummy_lib:block/dummy_avoid positioned ^ ^ ^-0.2 run function dummy_lib:physics/move { direction: "^ ^ ^0.25" }
+execute if entity @s[tag=dummy_lib.dummy.is_walking] positioned ^ ^ ^0.2 unless predicate dummy_lib:block/dummy_avoid positioned ^ ^ ^-0.2 run function dummy_lib:physics/move { direction: "^ ^ ^0.25" }
 
 
 ## Attack

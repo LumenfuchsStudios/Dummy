@@ -50,6 +50,16 @@
     "lumenfuchs-dummy.dummy_altar.locked": "locked",
 
 
+    "lumenfuchs-dummy.purity.6": "You feel the darkness recede around you...",
+    "lumenfuchs-dummy.purity.20": "The shadows can no longer hurt you.",
+
+    "lumenfuchs-dummy.purity.m3": "You feel a chill down your spine...",
+    "lumenfuchs-dummy.purity.m6": "Unholy voices echo around you...",
+    "lumenfuchs-dummy.purity.m9": "You feel your sins crawling on your back.",
+    "lumenfuchs-dummy.purity.m16": "The Gods do not approve your choices.",
+    "lumenfuchs-dummy.purity.m20": "You are one with the darkness of this world.",
+
+
     "lumenfuchs-dummy.help.1": "Hello! Welcome to %s,\n a datapack whose main feature is the titular %s,",
     "lumenfuchs-dummy.help.2": "an \"entity\" whose main hobby is to stalk you around,\n no matter how, no matter where.",
     "lumenfuchs-dummy.help.3_a": "To test the creature on your own, click %s.",

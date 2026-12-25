@@ -1,6 +1,8 @@
-## * AydenTFoxx @ 2025-01-30 .. 2025-04-08
+## * AydenTFoxx @ 2025-01-30 .. 2026-12-25
 ## * 
 ## * Updates the forceloading entity's behavior.
+
+# It be Krismas.
 
 
 ## DEBUG: Display position
@@ -15,4 +17,4 @@ execute unless loaded ~ ~ ~ if data storage dummy_lib:flags { debug_mode: true }
 scoreboard players operation @s dummy_lib.clock += #dummy_lib_tick_rate_a dummy_lib.dummy
 
 # Remove entity
-execute if score @s dummy_lib.clock matches 2400.. run function dummy_lib:utils/forceload/remove
+execute if score @s dummy_lib.clock matches 200.. run function dummy_lib:utils/forceload/remove

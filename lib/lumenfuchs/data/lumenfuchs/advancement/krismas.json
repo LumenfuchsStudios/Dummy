@@ -1,0 +1,28 @@
+{
+	"parent": "lumenfuchs:root",
+	"display": {
+		"icon": {
+			"id": "chest"
+		},
+		"title": {
+			"translate": "advancements.lumenfuchs.krismas.title",
+			"fallback": "Merry Krismas!",
+			"bold": true,
+			"color": "red"
+		},
+		"description": {
+			"translate": "advancements.lumenfuchs.krismas.description",
+			"fallback": "Merry Christmas!    Happy Christmas.    Merry crisis...        Merry Krismas :)",
+			"color": "green",
+			"bold": false
+		},
+		"frame": "goal",
+		"announce_to_chat": true,
+		"show_toast": true
+	},
+	"criteria": {
+		"krismas": {
+			"trigger": "tick"
+		}
+	}
+}

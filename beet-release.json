@@ -4,11 +4,13 @@
     ],
     "output": "build/release",
     "name": "Lumenfuchs' Dummy",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "data_pack": {
-        "zipped": true
+        "zipped": true,
+        "name": "lumenfuchs_dummy_v2.0.1-26.3+"
     },
     "resource_pack": {
-        "zipped": true
+        "zipped": true,
+        "name": "RESOURCES_lumenfuchs_dummy_v2.0.1-26.3+"
     }
 }

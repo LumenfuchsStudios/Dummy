@@ -45,6 +45,21 @@
     "item.lumenfuchs-dummy.dummy_map": "Mapa do Altar das Sombras",
 
 
+    "lumenfuchs-dummy.dummy_altar.get_purity": "Sua Pureza é %s.",
+    "lumenfuchs-dummy.dummy_altar.get_purity.locked": "Sua Pureza está %s em %s.",
+    "lumenfuchs-dummy.dummy_altar.locked": "travada",
+
+
+    "lumenfuchs-dummy.purity.6": "Você sente as sombras recuarem ao seu redor...",
+    "lumenfuchs-dummy.purity.20": "As sombras não podem mais lhe ferir.",
+
+    "lumenfuchs-dummy.purity.m3": "Você sente um frio na espinha...",
+    "lumenfuchs-dummy.purity.m6": "Vozes malignas ecoam ao seu redor...",
+    "lumenfuchs-dummy.purity.m9": "Você sente os seus pecados rastejando nas suas costas.",
+    "lumenfuchs-dummy.purity.m16": "Os Deuses não aprovam suas escolhas.",
+    "lumenfuchs-dummy.purity.m20": "Você é um com a escuridão deste mundo.",
+
+
     "lumenfuchs-dummy.help.1": "Olá! Bem-vindo a %s,\n um datapack cujo item principal é o %s,",
     "lumenfuchs-dummy.help.2": "uma \"entidade\" cujo passatempo principal é te observar e perseguir,\n não importa como, não importa onde.",
     "lumenfuchs-dummy.help.3_a": "Para testar a criatura por conta própria, clique %s.",

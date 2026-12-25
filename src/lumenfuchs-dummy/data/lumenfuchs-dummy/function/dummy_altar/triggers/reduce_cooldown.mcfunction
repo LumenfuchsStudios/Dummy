@@ -1,8 +1,10 @@
-## * AydenTFoxx @ 2025-04-05 .. 2026-12-24
+## * AydenTFoxx @ 2025-04-05 .. 2026-12-25
 ## * 
 ## * Lowers the Dummy Altar's ability cooldown.
 
 # Does not impact one's usual rate of birthdays (or Krismas)
+
+# KRISMAS HOTFIX
 
 
 # Revoke trigger
@@ -24,7 +26,7 @@ execute if items entity @s weapon.mainhand glowstone \
         as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] \
         run scoreboard players remove @s dummy_lib.dummy 200
 
-execute if items entity @s weapon.mainhand glowstone \
+execute if items entity @s weapon.mainhand glowstone_dust \
         as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] \
         run scoreboard players remove @s dummy_lib.dummy 50
 

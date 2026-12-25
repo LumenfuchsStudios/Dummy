@@ -8,20 +8,57 @@ Legend:
 > 🔺 Enhancement  
 > 🔧 Technical
 
-## v2.0.0 - UNRELEASED
+## v2.0.0 - 2026-12-24
 
-### Codename: `...`[^nocode]
+### Codename: `Unholy Awakening`
+
+Merry Christmas!
 
 * ⚠️ BREAKING: Renamed several features from the shared `lumenfuchs` namespace to `lumenfuchs-dummy`.
   * Affected entries include: advancements (v1.6.0 ones will be revoked), recipes, items, entities, plus any cross-mod feature relying on the old namespace.
   * Existing Dummies/Seekers and Dummy Altars will be automatically updated, but advancements, recipes and items (spawn eggs, Void Shards, The Cleanser, etc.) will not; You will need to re-obtain those if upgrading from v1.6.0 or below.
 
-* ✳️ Updated datapack to Minecraft 26.1 and above; Support for earlier versions will be dropped.
+* ✳️ Updated datapack to Minecraft 26.3 and above; Support for earlier versions will be dropped.
 * 🐛 Fixed Dummy Altar's activation being triggered by players in Spectator mode.
 * 🐛 Fixed Seeker's advancement being unobtainable without cheats (since v1.6.0).
+* 🐛 Fixed Seeker playing the Dummy's targeting sound for nearby players.
+* 🐛 Fixed items not being consumed by the Dummy Altar when used in Survival mode.
+  * Paper and Redstone Blocks are intentionally not consumed upon use.
+* 🐛 Fixed Dummy Altar not using translation strings for displaying the user's Purity.
+* 🐛 Fixed Dummy Totem activating the wrong blocks in certain conditions.
+* 🐛 Fixed dummy entities being able to be hurt when already dead.
+* ⭐ Added several new advancements:
+  * "Divine Justice" - Unlocked by obtaining the Cleanser
+  * "Crystallized Malice" - Unlocked by obtaining a Void Shard
+  * "Ode to The Fallen" - Unlocked by finding a Dummy Altar
+  * "Unholy Awakening" - Unlocked by activating a natural Dummy Altar
+* ⭐ Added new settings:
+  * "Ambient Presence Volume/Pitch": Allows setting the individual volume/pitch of the Dummy's ambient sound.
+  * "Ambient Target Volume/Pitch": Allows setting the individual volume/pitch of the Dummy's targetingg sound.
+  * "Spawn With Player Under Skylight": Allows the Dummy to spawn near a player exposed to the sky.
+  * "Enable Purity": Allows toggling the hidden Purity mechanic on or off.
+  * "Lock Purity": Allows "locking" the player's Purity level to its current value, preventing it from changing from interactions with the Dummy. Could make for a fun challenge if you were to lock it at -20...
+  * "Despawn Under Sunlight": Allows the Dummy to disappear when day breaks; Keeps the horrors and constant stalking to night-time only.
+* 🔺 Moved all spawning-related settings to a dedicated page (instead of crowding "Misc."...)
+* 🔺 Changed Purity evolution to be a little more obvious to the player.
+* 🔺 Changed several behaviors of the Dummy and Seeker to ignore players with high levels of Purity.
 * 🔺 Changed Void Shard to no longer be consumed when failing to hit a target.
 * 🔺 Changed Void Shard's alternate mode to be triggered by sneaking, instead of by using the item in your offhand.
-* 🔧 Removed `#minecraft:load` and `#minecraft:tick` function tags from 1.21.4 overlay.
+* 🔺 Changed some items' spawn rates to be a bit easier on the player.
+* 🔺 Changed Dummy Altar's cooldown reduction to actually *care* about which items you use; More expensive items will reduce cooldown faster, instead of all following a fixed rate.
+  * The following items may be used, in order of effectiveness:
+    * Glowstone Block
+    * Glowstone Dust
+    * Sugar
+* 🔺 Changed Dummy Altar's spawning rules to make it a bit less rare to find.
+* 🔺 Dummy Altar now requires an interaction before starting its activation ritual.
+* 🔺 Activating a Dummy Altar now costs some of the player's life in return. It's not that lethal, but can kill if the player is already injured enough.
+* 🔧 Added block tag: `#dummy_lib:glass` (because the game somehow didn't have one)
+* 🔧 Added predicate: `#dummy_lib:is_under_sunlight`
+  * Differs a bit in behavior from Golden Arcane's predicate of the same name; Made primarily for the new "Despawn Under Sunlight" setting.
+* 🔧 Simplified settings trigger evaluation to not run its commands until necessary (makes `tick.mcfunction` a lil bit smaller!)
+* 🔧 Lumenfuchs' Dummy now uses [Beet](https://mcbeet.dev/) for packing its dependencies in one singular file for distribution, meaning DummyLib can now finally be developed as its own individual project!
+  * Lumenfuchs' root advancement ("Lumenfuchs Studios") is now also a separate overlay applied on top of Lumenfuchs' Dummy.
 
 ## v1.6.0 - 2025-05-10
 
@@ -247,4 +284,4 @@ And for the truly technical and of little relevance to gameplay purposes...
   * Both are borrowed from *Golden Arcane*'s "breathable" and "magic immune" tags, respectively.
 * 🔧 Added "dummy material" block tag for all valid materials for the Dummy totem.
 
-[^nocode]: This update is in very early stages and thus has no official name yet.
+<!-- [^nocode]: This update is in very early stages and thus has no official name yet. -->

@@ -1,0 +1,65 @@
+{
+	"criteria": {
+		"requirement": {
+			"trigger": "consume_item",
+			"conditions": {
+				"item": {
+					"items": "enchanted_book",
+					"components": {
+						"custom_data": {
+							"lumenfuchs-dummy.items.dummy_attack": true
+						}
+					}
+				},
+				"player": {
+					"type": "any_of",
+					"terms": [
+						{
+							"type": "entity_properties",
+							"entity": "this",
+							"predicate": {
+								"equipment": {
+									"mainhand": {
+										"components": {
+											"custom_data": {
+												"lumenfuchs-dummy.items.dummy_attack": true
+											}
+										}
+									}
+								},
+								"type_specific/player": {
+									"input": {
+										"sneak": false
+									}
+								}
+							}
+						},
+						{
+							"type": "entity_properties",
+							"entity": "this",
+							"predicate": {
+								"equipment": {
+									"offhand": {
+										"components": {
+											"custom_data": {
+												"lumenfuchs-dummy.items.dummy_attack": true
+											}
+										}
+									}
+								},
+								"type_specific/player": {
+									"input": {
+										"sneak": false
+									}
+								}
+							}
+						}
+					]
+				}
+			}
+		}
+	},
+	"rewards": {
+		"function": "lumenfuchs-dummy:items/dummy_attack/release_a"
+	}
+}

@@ -1,0 +1,38 @@
+{
+    "criteria": {
+        "interact_ingredient": {
+            "trigger": "player_interacted_with_entity",
+            "conditions": {
+                "entity": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_type": "interaction",
+                        "entity_tags": {
+                            "any_of": [
+                                "lumenfuchs-dummy.entity.dummy_altar"
+                            ]
+                        }
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "equipment": {
+                            "mainhand": {
+                                "items": [
+                                    "paper",
+                                    "quartz"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "lumenfuchs-dummy:dummy_altar/triggers/get_purity"
+    }
+}

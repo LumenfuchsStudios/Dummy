@@ -1,0 +1,83 @@
+{
+	"type": "all_of",
+	"terms": [
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": [
+						"glowstone"
+					]
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "#lumenfuchs-dummy:dummy_material"
+				}
+			},
+			"offsetY": -2
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "#lumenfuchs-dummy:dummy_material"
+				}
+			},
+			"offsetY": -1
+		},
+		{
+			"type": "any_of",
+			"terms": [
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#lumenfuchs-dummy:dummy_material"
+						}
+					},
+					"offsetX": 1,
+					"offsetY": -1
+				},
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#lumenfuchs-dummy:dummy_material"
+						}
+					},
+					"offsetZ": 1,
+					"offsetY": -1
+				}
+			]
+		},
+		{
+			"type": "any_of",
+			"terms": [
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#lumenfuchs-dummy:dummy_material"
+						}
+					},
+					"offsetX": -1,
+					"offsetY": -1
+				},
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#lumenfuchs-dummy:dummy_material"
+						}
+					},
+					"offsetZ": -1,
+					"offsetY": -1
+				}
+			]
+		}
+	]
+}

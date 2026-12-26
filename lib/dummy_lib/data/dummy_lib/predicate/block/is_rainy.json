@@ -1,0 +1,19 @@
+{
+	"type": "all_of",
+	"terms": [
+		"dummy_lib:block/is_under_skylight",
+		{
+			"type": "any_of",
+			"terms": [
+				{
+					"type": "weather_check",
+					"raining": true
+				},
+				{
+					"type": "weather_check",
+					"thundering": true
+				}
+			]
+		}
+	]
+}

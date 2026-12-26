@@ -1,0 +1,10 @@
+{
+	"type": "location_check",
+	"predicate": {
+		"light": {
+			"light": {
+				"min": 12
+			}
+		}
+	}
+}

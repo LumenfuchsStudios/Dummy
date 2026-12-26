@@ -1,0 +1,171 @@
+{
+	"type": "any_of",
+	"terms": [
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "#dummy_lib:redstone_source"
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "#dummy_lib:redstone_source"
+				}
+			},
+			"offsetY": 1
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "#dummy_lib:redstone_source"
+				}
+			},
+			"offsetY": -1
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": [
+						"redstone_wire"
+					],
+					"state": {
+						"power": "15"
+					}
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "redstone_wire",
+					"state": {
+						"power": "14"
+					}
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "redstone_wire",
+					"state": {
+						"power": "13"
+					}
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "redstone_wire",
+					"state": {
+						"power": "12"
+					}
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "redstone_wire",
+					"state": {
+						"power": "11"
+					}
+				}
+			}
+		},
+		{
+			"type": "location_check",
+			"predicate": {
+				"block": {
+					"blocks": "redstone_wire",
+					"state": {
+						"power": "10"
+					}
+				}
+			}
+		},
+		{
+			"type": "all_of",
+			"terms": [
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#dummy_lib:transparent"
+						}
+					},
+					"offsetY": -1
+				},
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#dummy_lib:transparent"
+						}
+					},
+					"offsetY": -2
+				},
+				{
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#dummy_lib:transparent"
+						}
+					},
+					"offsetY": -3
+				}
+			]
+		},
+		{
+			"type": "all_of",
+			"terms": [
+				{
+					"type": "inverted",
+					"term": {
+						"type": "location_check",
+						"predicate": {
+							"block": {
+								"blocks": "#dummy_lib:transparent"
+							}
+						}
+					}
+				},
+				{
+					"type": "inverted",
+					"term": {
+						"type": "location_check",
+						"predicate": {
+							"block": {
+								"blocks": "#dummy_lib:transparent"
+							}
+						},
+						"offsetY": 1
+					}
+				},
+				{
+					"type": "inverted",
+					"term": {
+						"type": "location_check",
+						"predicate": {
+							"block": {
+								"blocks": "#dummy_lib:transparent"
+							}
+						},
+						"offsetY": 2
+					}
+				}
+			]
+		}
+	]
+}

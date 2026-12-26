@@ -1,0 +1,31 @@
+{
+    "type": "any_of",
+    "terms": [
+        {
+            "type": "location_check",
+            "predicate": {
+                "block": {
+                    "blocks": "#dummy_lib:redstone_source"
+                }
+            }
+        },
+        {
+            "type": "location_check",
+            "predicate": {
+                "block": {
+                    "blocks": "#dummy_lib:redstone_source"
+                }
+            },
+            "offsetY": 1
+        },
+        {
+            "type": "location_check",
+            "predicate": {
+                "block": {
+                    "blocks": "#dummy_lib:redstone_source"
+                }
+            },
+            "offsetY": -1
+        }
+    ]
+}

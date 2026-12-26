@@ -90,7 +90,7 @@ Merry Christmas!
 * 🔧 Lumenfuchs' Dummy now uses [Beet](https://mcbeet.dev/) for packing its dependencies in one singular file for distribution, meaning DummyLib can now finally be developed as its own individual project!
   * Lumenfuchs' root advancement ("Lumenfuchs Studios") is now also a separate overlay applied on top of Lumenfuchs' Dummy.
 
-## v1.6.0 - 2025-05-10
+## v1.6.0 - 2025-04-10
 
 ### Codename: `Old Gods`
 

@@ -1,15 +1,16 @@
-## * AydenTFoxx @ 2025-03-04 .. 2025-04-02
+## * AydenTFoxx @ 2025-03-04 .. 2026-12-29
 ## * 
 ## * "Respawns" the Dummy near a random/nearest player, with the same health it had beforehand.
 ## * Used whenever the Dummy is stuck and cannot target any player within its staring range.
 
 
 ## Ignore with a chance if prep hasn't fully begun yet
-execute unless score @s dummy_lib.dummy matches 20.. if predicate dummy_lib:random/50 run return fail
+execute unless score @s dummy_lib.dummy matches 20.. if predicate dummy_lib:random/20 run return fail
 
 
 # Display Warp indicator
-particle soul_fire_flame ~ ~1.2 ~ 0.05 0.05 0.05 0.03 8 force
+execute unless score @s dummy_lib.dummy matches 200.. run particle soul_fire_flame ~ ~1.2 ~ 0.05 0.05 0.05 0.03 6 force
+execute if score @s dummy_lib.dummy matches 200.. run particle portal ~ ~1.2 ~ 0.05 0.25 0.05 0.66 4 force
 
 # Prepare warp
 function lumenfuchs-dummy:dummy/events/teleport/_prepare

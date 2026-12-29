@@ -1,6 +1,6 @@
 ## * AydenTFoxx @ 2025-01-14 .. 2025-02-20
 ## * 
-## * Pauses the dummy entity for a moment then removes it.
+## * Pauses the dummy entity for a moment, then removes it.
 
 
 # Reset clock (from previous wave functions)

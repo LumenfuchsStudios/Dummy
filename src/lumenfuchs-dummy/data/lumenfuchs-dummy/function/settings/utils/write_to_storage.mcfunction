@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-18 .. 2025-02-14
+## * AydenTFoxx @ 2025-01-18 .. 2026-12-29
 ## * 
 ## * Writes a Settings Book's data to its respective setting's value.
 
@@ -23,6 +23,15 @@ $tellraw @s [ \
 		] \
 	} \
 ]
+
+
+# Update DummyLib config
+data modify storage dummy_lib:config dummy set from storage lumenfuchs-dummy:flags dummy
+
+# Reset materials
+execute as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material
+execute as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material
+
 
 # Remove book
 item modify entity @s weapon.mainhand lumenfuchs-dummy:remove_book

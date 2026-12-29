@@ -1,6 +1,6 @@
 {
     "values": [
-        "#arrows",
+        "#impact_projectiles",
         "#boat",
         "cherry_chest_boat",
         "oak_chest_boat",
@@ -12,6 +12,7 @@
         "dark_oak_chest_boat",
         "mangrove_chest_boat",
         "pale_oak_chest_boat",
+        "poplar_boat",
         "minecart",
         "chest_minecart",
         "tnt_minecart",
@@ -39,22 +40,14 @@
         "tnt",
         "eye_of_ender",
         "ender_pearl",
-        "trident",
         "splash_potion",
         "lingering_potion",
         "shulker_bullet",
-        "snowball",
-        "fireball",
-        "small_fireball",
-        "dragon_fireball",
-        "wind_charge",
-        "wither_skull",
-        "breeze_wind_charge",
-        "egg",
         "experience_bottle",
         "firework_rocket",
         "fishing_bobber",
         "llama_spit",
-        "lightning_bolt"
+        "lightning_bolt",
+        "mannequin"
     ]
 }

@@ -12,4 +12,4 @@ execute if score @s lumenfuchs-dummy.settings matches 300.. run return fail
 
 # Edit settings
 execute if data entity @s SelectedItem.components.minecraft:custom_data."lumenfuchs-dummy.settings_dummy" \
-		run function lumenfuchs-dummy:settings/_utils/write_from_book with entity @s SelectedItem.components.minecraft:custom_data."lumenfuchs-dummy.settings_dummy"
+		run function lumenfuchs-dummy:settings/utils/write_from_book with entity @s SelectedItem.components.minecraft:custom_data."lumenfuchs-dummy.settings_dummy"

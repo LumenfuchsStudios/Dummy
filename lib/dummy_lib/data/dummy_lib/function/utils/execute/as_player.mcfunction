@@ -1,0 +1,1 @@
+$execute as @p[nbt={ UUID: $(UUID) }, distance=..32] run return run $(command)

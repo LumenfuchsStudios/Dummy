@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-13 .. 2025-04-01
+## * AydenTFoxx @ 2025-01-13 .. 2026-12-28
 ## * 
 ## * Summons a "fake Player" entity, with an Item Display-based model.
 
@@ -9,7 +9,7 @@ summon interaction ~0.5 ~ ~0.5 { \
 	CustomName: { "text": "YNHZRFXN", "color": "black", "obfuscated": true }, \
 	CustomNameVisible: false, \
 	response: false, \
-	Tags: [ dummy_lib.entity, lumenfuchs-dummy.entity.dummy ], \
+	Tags: [ dummy_lib.entity, dummy_lib.dummy.allow_stunlock, lumenfuchs-dummy.entity.dummy ], \
 	height: 1.8, \
 	width: 0.8 \
 }

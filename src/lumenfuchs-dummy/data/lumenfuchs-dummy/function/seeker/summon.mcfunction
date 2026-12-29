@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-27 .. 2025-04-02
+## * AydenTFoxx @ 2025-01-27 .. 2026-12-28
 ## * 
 ## * Summons a Dummy-like entity with a Carved Pumpkin on its head.
 
@@ -9,7 +9,7 @@ summon interaction ~0.5 ~ ~0.5 { \
 	CustomName: { "text": "LKRLSLPN", "color": "black", "obfuscated": true }, \
 	CustomNameVisible: false, \
 	response: false, \
-	Tags: [ dummy_lib.entity, lumenfuchs-dummy.entity.seeker ], \
+	Tags: [ dummy_lib.entity, dummy_lib.dummy.allow_stunlock, lumenfuchs-dummy.entity.seeker ], \
 	height: 1.8, \
 	width: 0.8 \
 }

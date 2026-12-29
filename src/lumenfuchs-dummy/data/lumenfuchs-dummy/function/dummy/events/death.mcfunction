@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-14 .. 2025-04-07
+## * AydenTFoxx @ 2025-01-14 .. 2026-12-28
 ## * 
 ## * Pauses the Dummy for a moment then removes it.
 
@@ -32,9 +32,13 @@ execute if score @s dummy_lib.clock matches 59.. run particle flash{color:167772
 
 ## END
 
-# Drop loot
+# Drop loot (Dummy)
 execute if score @s dummy_lib.clock matches 59.. if data storage lumenfuchs-dummy:flags { dummy: { drop_loot: true } } \
-        run loot spawn ~ ~ ~ loot lumenfuchs-dummy:entities/dummy
+        if entity @s[tag=lumenfuchs-dummy.entity.dummy, tag=!lumenfuchs-dummy.entity.mimic] run loot spawn ~ ~ ~ loot lumenfuchs-dummy:entities/dummy
+
+# Drop loot (Seeker)
+execute if score @s dummy_lib.clock matches 59.. if data storage lumenfuchs-dummy:flags { dummy: { drop_loot: true } } \
+        if entity @s[tag=lumenfuchs-dummy.entity.seeker] run return run loot spawn ~ ~ ~ loot lumenfuchs-dummy:entities/seeker
 
 ## Increase Purity score
 execute if score @s dummy_lib.clock matches 59.. if entity @s[tag=lumenfuchs-dummy.entity.dummy] \

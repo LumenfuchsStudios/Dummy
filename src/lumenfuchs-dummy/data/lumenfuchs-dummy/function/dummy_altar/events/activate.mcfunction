@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-08 .. 2026-12-24
+## * AydenTFoxx @ 2025-04-08 .. 2026-12-29
 ## * 
 ## * Performs a long ritual for a Dummy Altar's activation.
 ## * A standard showcase of Yannah/Ayden's flashy tastes.
@@ -9,11 +9,11 @@ execute unless data entity @s interaction run return fail
 
 
 ## Revert "possession" if event is interrupted
-execute unless entity @p[gamemode=!spectator,distance=..4] as @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..64] run data remove entity @s NoAI
-execute unless entity @p[gamemode=!spectator,distance=..4] as @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..64] run tag @s remove lumenfuchs-dummy.dummy_altar.possess
+execute unless entity @p[gamemode=!spectator, distance=..8] as @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..64] run data remove entity @s NoAI
+execute unless entity @p[gamemode=!spectator, distance=..8] as @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..64] run tag @s remove lumenfuchs-dummy.dummy_altar.possess
 
 ## Ignore if no player is nearby
-execute unless entity @p[gamemode=!spectator,distance=..4] run return run scoreboard players reset @s[scores={ dummy_lib.clock=..179 }] dummy_lib.clock
+execute unless entity @p[gamemode=!spectator, distance=..8] run return run scoreboard players reset @s[scores={ dummy_lib.clock=..179 }] dummy_lib.clock
 
 
 ## Tick clock
@@ -24,6 +24,9 @@ scoreboard players operation @s dummy_lib.clock += #dummy_lib_tick_rate_b dummy_
 rotate @s ~10 ~
 
 
+# Lock interaction
+execute if score @s dummy_lib.clock matches 1 run data modify entity @s response set value 0b
+
 # Display initial feedback
 execute if score @s dummy_lib.clock matches 20 run playsound block.respawn_anchor.set_spawn neutral @a[distance=..32] ~ ~0.5 ~ 1 0.5 0.1
 
@@ -33,8 +36,8 @@ particle soul_fire_flame ^ ^0.5 ^-1 0.01 0.01 0.01 0.01 2 force
 particle smoke ~ ~1 ~ 0.2 0.1 0.2 0.02 4
 
 # Prepare vessels
-effect give @a[distance=..4] weakness 1 4
-effect give @a[distance=..4] slowness 1 3
+effect give @a[distance=..16] weakness 1 4
+effect give @a[distance=..16] slowness 1 3
 
 
 ## Await clock
@@ -52,7 +55,7 @@ effect give @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.du
 
 
 # Demand LIFE
-effect give @a[distance=..4, nbt=!{ active_effects: [ { id: "minecraft:wither" } ] }] wither 2 1
+effect give @a[distance=..8, nbt=!{ active_effects: [ { id: "minecraft:wither" } ] }] wither 2 1
 
 
 # Display visual feedback
@@ -98,7 +101,7 @@ playsound entity.wither.death master @a[distance=..64] ~ ~0.5 ~ 4 0.5 0.5
 
 
 # Grant advancement
-advancement grant @a[distance=..4] only lumenfuchs-dummy:activate_altar
+advancement grant @a[distance=..8] only lumenfuchs-dummy:activate_altar
 
 # Return creatures
 execute as @e[type=!#dummy_lib:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar.possess, distance=..64] run data remove entity @s NoAI

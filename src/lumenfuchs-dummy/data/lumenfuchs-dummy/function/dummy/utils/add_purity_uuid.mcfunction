@@ -7,4 +7,4 @@
 
 
 # Run command
-$function dummy_lib:utils/execute_as_player { UUID: $(UUID), command: "function lumenfuchs-dummy:dummy/utils/add_purity" }
+$function dummy_lib:utils/execute/as_at_player { UUID: $(UUID), command: "function lumenfuchs-dummy:dummy/utils/add_purity" }

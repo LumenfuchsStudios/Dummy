@@ -16,7 +16,6 @@ execute if entity @s[tag=dummy_lib.dummy.paralysis] run return fail
 scoreboard players operation @s lumenfuchs-dummy.settings += #dummy_lib_tick_rate_b dummy_lib.dummy
 
 # Remove self
-execute if score @s[tag=lumenfuchs-dummy.entity.mimic] lumenfuchs-dummy.settings matches 1300.. run return run function dummy_lib:utils/force_remove
 execute if score @s lumenfuchs-dummy.settings matches 3600.. run return run function dummy_lib:events/remove
 
 
@@ -28,7 +27,9 @@ $execute if data storage lumenfuchs-dummy:flags { dummy: { stalk_player: true } 
 
 
 # Wave limbs
-execute if entity @s[tag=dummy_lib.dummy.is_walking] as @e[type=item_display, tag=dummy_lib.entity.dummy_limb, tag=!dummy_lib.dummy_limb.torso, tag=!dummy_lib.dummy_limb.head, distance=..2, limit=8] if function dummy_lib:utils/is_matching_guid run function dummy_lib:physics/wave_limb
+execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=!lumenfuchs-dummy.entity.mimic] as @e[type=item_display, tag=dummy_lib.entity.dummy_limb, tag=!dummy_lib.dummy_limb.torso, tag=!dummy_lib.dummy_limb.head, distance=..2, limit=8] if function dummy_lib:utils/is_matching_guid run function dummy_lib:physics/wave_limb
+execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=lumenfuchs-dummy.entity.mimic] as @e[type=item_display, tag=dummy_lib.entity.dummy_limb, tag=!dummy_lib.dummy_limb.torso, tag=!dummy_lib.dummy_limb.head, distance=..2, limit=8] if function dummy_lib:utils/is_matching_guid run function dummy_lib:physics/wave_limb_strong
+
 execute if entity @s[tag=dummy_lib.dummy.is_hurt] as @e[type=item_display, tag=dummy_lib.entity.dummy_limb, tag=!dummy_lib.dummy_limb.torso, tag=!dummy_lib.dummy_limb.head, distance=..2, limit=8] if function dummy_lib:utils/is_matching_guid run function dummy_lib:physics/wave_limb_strong
 
 
@@ -53,7 +54,13 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { despawn_under_sunlight
 ## Move
 
 # Detect player looking at dummy
-$execute if data storage lumenfuchs-dummy:flags { dummy: { freeze_when_stared: true } } at @p[gamemode=!spectator, distance=$(stalk_player_threshold)..$(stare_player_distance)] positioned ^ ^ ^1 facing entity @s feet positioned ^ ^ ^-1 if entity @p[gamemode=!spectator, distance=..0.8] run tag @s add lumenfuchs-dummy.dummy.looked_at
+$execute if data storage lumenfuchs-dummy:flags { dummy: { freeze_when_stared: true } } unless entity @s[tag=lumenfuchs-dummy.entity.mimic] \
+		at @p[gamemode=!spectator, distance=$(stalk_player_threshold)..$(stare_player_distance)] \
+		positioned ^ ^ ^1 \
+		facing entity @s feet \
+		positioned ^ ^ ^-1 \
+		if entity @p[gamemode=!spectator, distance=..0.8] \
+		run tag @s add lumenfuchs-dummy.dummy.looked_at
 
 # Remove looking tag
 execute if entity @s[tag=lumenfuchs-dummy.dummy.looked_at] at @p positioned ^ ^ ^1 facing entity @s feet positioned ^ ^ ^-1 unless entity @p[gamemode=!spectator, distance=..0.8] run tag @s remove lumenfuchs-dummy.dummy.looked_at
@@ -77,7 +84,19 @@ tag @s[tag=dummy_lib.dummy.is_walking, tag=lumenfuchs-dummy.dummy.looked_at] rem
 
 # Move towards nearest player
 execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=!lumenfuchs-dummy.dummy.looked_at, tag=!lumenfuchs-dummy.entity.mimic] run function dummy_lib:physics/move { direction: "^ ^ ^0.1" }
-execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=!lumenfuchs-dummy.dummy.looked_at, tag=lumenfuchs-dummy.entity.mimic] run function dummy_lib:physics/move { direction: "^ ^ ^0.25" }
+execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=!lumenfuchs-dummy.dummy.looked_at, tag=lumenfuchs-dummy.entity.mimic] run function dummy_lib:physics/move { direction: "^ ^ ^0.5" }
+
+
+## Mimic
+
+## Apply damage
+execute if entity @s[tag=lumenfuchs-dummy.entity.mimic] \
+		if data storage lumenfuchs-dummy:flags { dummy: { harm_on_touch: true } } \
+		as @e[type=!#dummy_lib:technical, tag=!lumenfuchs-dummy.player.purity, distance=..1] \
+		run damage @s 3 thorns by @n[type=interaction, tag=lumenfuchs-dummy.entity.mimic, distance=..2]
+
+## Ignore if mimic
+execute if entity @s[tag=lumenfuchs-dummy.entity.mimic] run return fail
 
 
 ## Warp

@@ -1,13 +1,13 @@
-## * AydenTFoxx @ 2025-02-15 .. 2025-02-20
+## * AydenTFoxx @ 2025-02-15 .. 2026-12-27
 ## * 
-## * Compatibility feature for Golden Arcane's Remover Stick item.
+## * Forcefully removes a dummy entity from the world.
 
-
-# Smite thy foe
-summon lightning_bolt
 
 # Set DeathTime
 scoreboard players set @s dummy_lib.clock 80
 
 # Mark as dead
 tag @s add dummy_lib.dummy.is_dead
+
+# Run remove event
+return run function dummy_lib:events/remove

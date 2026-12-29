@@ -20,8 +20,8 @@ execute if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 r
 execute if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 run data remove storage lumenfuchs-dummy:flags dummy.material_hurt
 
 # Set new flags to former value
-execute if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 run function lumenfuchs-dummy:settings/_utils/bulk_replace_material { setting: "material" }
-execute if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 run function lumenfuchs-dummy:settings/_utils/bulk_replace_material { setting: "material_hurt" }
+execute if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 run function lumenfuchs-dummy:settings/utils/bulk_replace_material { setting: "material" }
+execute if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 run function lumenfuchs-dummy:settings/utils/bulk_replace_material { setting: "material_hurt" }
 
 # DEBUG: Notify users
 execute if data storage lumenfuchs-dummy:flags { debug_mode: true } if score #lumenfuchs_dummy.current_version dummy_lib.dummy matches ..5 run tellraw @a [{ "text": "[" }, { "text": "The Dummy", "color": "gray", "bold": true, "hover_event": { "action": "show_text", "value": [{ "text": "Datapack: " }, { "text": "lumenfuchs-dummy", "color": "black", "obfuscated": true }] } }, { "text": "] Migrated " }, { "text": "dummy.material", "color": "gray" }, { "text": " and " }, { "text": "dummy.material_hurt", "color": "gray" }, { "text": " to new " }, { "text": "v1.3+", "color": "yellow" }, { "text": " format." } ]

@@ -1,0 +1,1 @@
+$execute if items entity @p[nbt={ UUID: $(UUID) }, distance=..32] weapon.mainhand $(item) run return run $(command)

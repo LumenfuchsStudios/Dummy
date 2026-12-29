@@ -1,0 +1,91 @@
+{
+    "type": "entity",
+    "pools": [
+        {
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "endermite_spawn_egg",
+                    "modifier": [
+                        {
+                            "type": "set_components",
+                            "components": {
+                                "item_name": {
+                                    "translate": "item.lumenfuchs-dummy.seeker_spawn_egg",
+                                    "fallback": "Seeker Spawn Egg"
+                                },
+                                "lore": [
+                                    {
+                                        "translate": "item.lumenfuchs-dummy.seeker_spawn_egg.lore",
+                                        "fallback": "A pumpkin lies inside.",
+                                        "color": "gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "rarity": "rare",
+                                "enchantment_glint_override": true,
+                                "entity_data": {
+                                    "id": "marker",
+                                    "Tags": [
+                                        "lumenfuchs-dummy.seeker.vessel"
+                                    ]
+                                }
+                            }
+                        }
+                    ],
+                    "quality": 5,
+                    "weight": 10
+                }
+            ],
+            "rolls": 1
+        },
+        {
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "stick",
+                    "modifier": [
+                        {
+                            "type": "set_components",
+                            "components": {
+                                "item_name": {
+                                    "translate": "item.lumenfuchs-dummy.cleanser",
+                                    "fallback": "The Cleanser"
+                                },
+                                "lore": [
+                                    {
+                                        "translate": "item.lumenfuchs-dummy.cleanser.lore",
+                                        "fallback": "\"The banishment of all shadowy creatures.\"",
+                                        "color": "gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "rarity": "uncommon",
+                                "enchantment_glint_override": true,
+                                "custom_data": {
+                                    "dummy_lib.items.dummy_remover": true
+                                }
+                            }
+                        }
+                    ],
+                    "quality": 5,
+                    "weight": 1
+                },
+                {
+                    "type": "tag",
+                    "items": "#lumenfuchs-dummy:dummy_material",
+                    "expand": true,
+                    "quality": -1,
+                    "weight": 3
+                }
+            ],
+            "rolls": 1,
+            "bonus_rolls": {
+                "type": "uniform",
+                "min": 0.0,
+                "max": 1.0
+            }
+        }
+    ],
+    "random_sequence": "lumenfuchs-dummy:dummy_eg"
+}

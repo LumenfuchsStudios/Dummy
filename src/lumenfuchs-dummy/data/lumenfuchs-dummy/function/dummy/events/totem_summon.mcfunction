@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-15 .. 2025-04-01
+## * AydenTFoxx @ 2025-01-15 .. 2026-12-27
 ## * 
 ## * Summons the Dummy if the totem is detected.
 
@@ -19,4 +19,4 @@ particle explosion ~ ~-1 ~ 0.0 0.0 0.0 1.0 1
 execute positioned ~ ~-1 ~ run function lumenfuchs-dummy:dummy/summon
 
 # Decrease Purity
-function lumenfuchs-dummy:dummy/utils/revoke_purity with entity @p[distance=..8]
+function lumenfuchs-dummy:dummy/utils/revoke_purity

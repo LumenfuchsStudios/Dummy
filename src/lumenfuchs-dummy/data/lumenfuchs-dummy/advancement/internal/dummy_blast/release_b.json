@@ -60,6 +60,6 @@
 		}
 	},
 	"rewards": {
-		"function": "lumenfuchs-dummy:items/dummy_attack/release_b"
+		"function": "lumenfuchs-dummy:item/dummy_attack/release_b"
 	}
 }

@@ -33,6 +33,6 @@
         }
     },
     "rewards": {
-        "function": "lumenfuchs-dummy:dummy_altar/triggers/get_purity"
+        "function": "lumenfuchs-dummy:block/dummy_altar/triggers/get_purity"
     }
 }

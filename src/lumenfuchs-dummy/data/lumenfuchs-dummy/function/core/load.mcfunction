@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-11 .. 2025-04-07
+## * AydenTFoxx @ 2025-01-11 .. 2026-12-29
 ## * 
 ## * Initializes features required for the proper functioning of the datapack.
 
@@ -12,6 +12,9 @@ execute unless entity @n[type=player] run return run schedule function lumenfuch
 execute unless data storage lumenfuchs-dummy:flags { first_load_true: true } run tellraw @a { "translate": "lumenfuchs-dummy.intro.init", "fallback": "%s has joined the world.", "color": "yellow", "with": [ { "translate": "advancements.lumenfuchs-dummy.the_dummy.title", "fallback": "The Dummy", "color": "black" } ], "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.intro.init.info", "fallback": "First time here? Try running %s for a start!", "with": [ { "text": "/function lumenfuchs-dummy:help", "color": "yellow" } ] } }, "click_event": { "action": "suggest_command", "command": "/trigger lumenfuchs-dummy.settings set 200" } }
 
 execute if data storage lumenfuchs-dummy:flags { first_load_true: true } unless data storage lumenfuchs-dummy:flags { first_load: true } run tellraw @a { "translate": "lumenfuchs-dummy.intro.reload", "fallback": "Hello again.", "color": "yellow", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.intro.reload.info", "fallback": "Your datapack got updated! Click here for a list of latest changes." } }, "click_event": { "action": "open_url", "url": "https://github.com/LumenfuchsStudios/Dummy/blob/main/CHANGELOG.md" } }
+
+# Initialize tick schedule
+schedule function lumenfuchs-dummy:core/tick_2t 2t replace
 
 
 ## # SCOREBOARDS
@@ -44,7 +47,8 @@ scoreboard players enable @a lumenfuchs-dummy.settings
 # 7 | 1.4.0
 # 8 | 1.5.0 - 1.5.1
 # 9 | 1.6.0
-# 10 | 2.0.0
+# 10 | 2.0.0 - 2.0.1
+# 11 | 2.0.2
 scoreboard players set #lumenfuchs_dummy.target_version dummy_lib.dummy 10
 
 # Set current version to latest

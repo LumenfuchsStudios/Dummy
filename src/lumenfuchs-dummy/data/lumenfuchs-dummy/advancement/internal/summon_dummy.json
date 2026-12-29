@@ -8,6 +8,6 @@
 		}
 	},
 	"rewards": {
-		"function": "lumenfuchs-dummy:dummy/events/totem_built"
+		"function": "lumenfuchs-dummy:entity/dummy/events/totem_built"
 	}
 }

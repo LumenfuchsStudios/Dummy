@@ -15,6 +15,6 @@
 		}
 	},
 	"rewards": {
-		"function": "lumenfuchs-dummy:items/dummy_map/display_distance"
+		"function": "lumenfuchs-dummy:item/dummy_map/display_distance"
 	}
 }

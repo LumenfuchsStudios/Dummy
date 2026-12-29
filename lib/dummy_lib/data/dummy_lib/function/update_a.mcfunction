@@ -16,7 +16,7 @@ execute if score @s dummy_lib.momentum matches -200..200 unless block ~ ~ ~ wate
 execute if score @s dummy_lib.momentum matches -100..100 if block ~ ~ ~ water run function dummy_lib:physics/accelerate_underwater
 
 # Apply upwards momentum (Slime Block)
-execute if block ~ ~ ~ slime_block if block ~ ~-1 ~ piston[extended=true,facing=up] run scoreboard players set @s dummy_lib.momentum -32
+execute if block ~ ~ ~ slime_block if block ~ ~-1 ~ piston_head[facing=up] run scoreboard players set @s dummy_lib.momentum -32
 
 
 # Raise from ground

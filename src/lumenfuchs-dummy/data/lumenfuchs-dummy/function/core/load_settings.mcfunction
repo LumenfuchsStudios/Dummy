@@ -133,3 +133,9 @@ execute unless data storage lumenfuchs-dummy:flags dummy.ambience_target_volume 
 ## (dummy.ambience_target_pitch) | Default: 1.5
 # The pitch of the ambient sound played by the Dummy to the player it is currently following.
 execute unless data storage lumenfuchs-dummy:flags dummy.ambience_target_pitch run data modify storage lumenfuchs-dummy:flags dummy.ambience_target_pitch set value 1.5
+
+
+## * Sync defaults with DummyLib
+data modify storage dummy_lib:config dummy set from storage lumenfuchs-dummy:flags dummy
+
+execute as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material

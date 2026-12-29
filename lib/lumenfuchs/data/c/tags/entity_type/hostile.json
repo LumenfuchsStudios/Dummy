@@ -1,0 +1,39 @@
+{
+  "values": [
+    "#c:boss",
+    "blaze",
+    "bogged",
+    {
+      "id": "creaking",
+      "required": false
+    },
+    "creeper",
+    "elder_guardian",
+    "endermite",
+    "evoker",
+    "ghast",
+    "guardian",
+    "hoglin",
+    "husk",
+    "magma_cube",
+    "phantom",
+    "piglin_brute",
+    "pillager",
+    "ravager",
+    "shulker",
+    "silverfish",
+    "skeleton",
+    "skeleton_horse",
+    "slime",
+    "stray",
+    "vex",
+    "vindicator",
+    "warden",
+    "witch",
+    "wither_skeleton",
+    "zoglin",
+    "zombie",
+    "zombie_horse",
+    "zombified_piglin"
+  ]
+}

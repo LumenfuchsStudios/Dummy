@@ -34,6 +34,6 @@
         }
     },
     "rewards": {
-        "function": "lumenfuchs-dummy:dummy_altar/triggers/remove_self"
+        "function": "lumenfuchs-dummy:block/dummy_altar/triggers/remove_self"
     }
 }

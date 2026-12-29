@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#c:boats",
+    "#c:minecarts",
+    "#c:projectiles",
+    "area_effect_cloud",
+    "armor_stand",
+    "block_display",
+    "item_display",
+    "text_display",
+    "falling_block",
+    "item",
+    "item_frame",
+    "glow_item_frame",
+    "ominous_item_spawner",
+    "leash_knot",
+    "marker",
+    "interaction",
+    "painting",
+    "end_crystal",
+    "experience_orb",
+    "evoker_fangs",
+    "tnt",
+    "lightning_bolt",
+    {
+      "id": "mannequin",
+      "required": false
+    }
+  ]
+}

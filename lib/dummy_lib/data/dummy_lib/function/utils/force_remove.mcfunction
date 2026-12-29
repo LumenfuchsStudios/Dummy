@@ -4,7 +4,7 @@
 
 
 # Set DeathTime
-scoreboard players set @s dummy_lib.clock 80
+scoreboard players set @s c.clock 80
 
 # Mark as dead
 tag @s add dummy_lib.dummy.is_dead

@@ -119,6 +119,8 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove s
 execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage lumenfuchs-dummy:flags first_load_true
 execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage lumenfuchs-dummy:flags first_load_settings
 
+execute if entity @s[scores={ lumenfuchs-dummy.settings=500 }] run data remove storage dummy_lib:config dummy
+
 execute if entity @s[scores={ lumenfuchs-dummy.settings=400..500 }] run return run schedule function lumenfuchs-dummy:core/load 20t
 
 
@@ -190,7 +192,7 @@ execute as @s[scores={ lumenfuchs-dummy.settings=324 }] run return run function 
 execute as @s[scores={ lumenfuchs-dummy.settings=325 }] run return run function lumenfuchs-dummy:settings/utils/give_edit_book { setting: "ambience_target_pitch" }
 
 # Behavior
-#execute as @s[scores={ lumenfuchs-dummy.settings=312 }] run return run function lumenfuchs-dummy:settings/utils/give_edit_book { setting: "stare_player_distance" }
+execute as @s[scores={ lumenfuchs-dummy.settings=312 }] run return run function lumenfuchs-dummy:settings/utils/give_edit_book { setting: "stare_player_distance" }
 
 execute as @s[scores={ lumenfuchs-dummy.settings=313 }] run return run function lumenfuchs-dummy:settings/utils/give_edit_book { setting: "stalk_player_distance" }
 execute as @s[scores={ lumenfuchs-dummy.settings=314 }] run return run function lumenfuchs-dummy:settings/utils/give_edit_book { setting: "stalk_player_threshold" }

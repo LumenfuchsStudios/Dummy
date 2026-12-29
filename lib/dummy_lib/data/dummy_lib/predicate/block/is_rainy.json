@@ -1,7 +1,7 @@
 {
 	"type": "all_of",
 	"terms": [
-		"dummy_lib:block/is_under_skylight",
+		"c:location/can_see_sky",
 		{
 			"type": "any_of",
 			"terms": [

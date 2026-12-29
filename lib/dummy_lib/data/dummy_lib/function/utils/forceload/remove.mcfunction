@@ -7,4 +7,4 @@
 forceload remove ~ ~ ~ ~
 
 # Remove self
-kill @s[type=#dummy_lib:technical]
+kill @s[type=#c:technical]

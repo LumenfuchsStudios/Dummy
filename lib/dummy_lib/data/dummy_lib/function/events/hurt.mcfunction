@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-14 .. 2026-12-25
+## * AydenTFoxx @ 2025-01-14 .. 2026-12-29
 ## * 
 ## * Simulates the dummy entity taking damage.
 
@@ -15,31 +15,50 @@ execute if entity @s[tag=dummy_lib.dummy.is_hurt] run return run data remove ent
 execute if entity @s[tag=dummy_lib.dummy.is_dead] run return fail
 
 
-# If harming item was Golden Arcane's Remover Stick, instantly perish.
-execute if items entity @p weapon.mainhand stick[custom_data~{ goldark.items.remover_stick: true }] run return run function dummy_lib:utils/force_remove
-execute if items entity @p weapon.mainhand debug_stick[custom_data~{ goldark.items.remover_stick: true }] run return run function dummy_lib:utils/force_remove
-
-# If harming item was The Cleanser, deal extra damage
-execute if items entity @p weapon.mainhand stick[custom_data~{ dummy_lib.items.dummy_remover: true }] run function dummy_lib:events/hit_by_cleanser
-execute if items entity @p weapon.mainhand stick[custom_data~{ lumenfuchs-dummy.items.dummy_remover: true }] run function dummy_lib:events/hit_by_cleanser
-
-
 # Display audiovisual feedback
 execute unless entity @s[tag=dummy_lib.dummy.is_dead] run playsound entity.generic.hurt neutral @a[distance=..16] ~ ~ ~
 $execute unless entity @s[tag=dummy_lib.dummy.is_dead] run particle block{ block_state: { id: $(torso) } } ~ ~1 ~ 0.0 0.0 0.0 1.0 12
 
 
+# Prepare data
+data modify storage dummy_lib:temp hurt.UUID set from entity @s attack.player
+
+# If harming item was Golden Arcane's Remover Stick, instantly perish.
+data modify storage dummy_lib:temp hurt.item set from storage dummy_lib:data items.goldark.remover_stick
+data modify storage dummy_lib:temp hurt.command set value "function dummy_lib:events/on_hit/hit_by_remover_stick"
+
+function dummy_lib:utils/execute/if_items_player with storage dummy_lib:temp hurt
+
+# If harming item was The Cleanser, deal extra damage
+data modify storage dummy_lib:temp hurt.item set from storage dummy_lib:data items.dummy_lib.dummy_remover
+data modify storage dummy_lib:temp hurt.command set value "function dummy_lib:events/on_hit/hit_by_cleanser"
+
+function dummy_lib:utils/execute/if_items_player with storage dummy_lib:temp hurt
+
+# Remove data
+data remove storage dummy_lib:temp hurt
+
+
 # Remove health
 scoreboard players remove @s dummy_lib.health 1
 
+# Ignore if now dead
 execute if score @s dummy_lib.health matches ..0 run return run function dummy_lib:events/death
 
 
 # Stop walking
 tag @s[tag=dummy_lib.dummy.is_walking] remove dummy_lib.dummy.is_walking
 
+
+# Prepare data
+data modify storage dummy_lib:temp hurt.UUID set from entity @s attack.player
+data modify storage dummy_lib:temp hurt.command set value "function dummy_lib:physics/move { direction: \"^ ^1 ^-0.5\" }"
+
 # Apply knockback
-execute facing entity @p eyes run function dummy_lib:physics/move { direction: "^ ^1 ^-0.5" }
+function dummy_lib:utils/execute/facing_player with storage dummy_lib:temp hurt
+
+# Remove data
+data remove storage dummy_lib:temp hurt
 
 
 # Add tag

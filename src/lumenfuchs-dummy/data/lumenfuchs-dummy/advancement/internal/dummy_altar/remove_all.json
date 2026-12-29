@@ -40,6 +40,6 @@
         }
     },
     "rewards": {
-        "function": "lumenfuchs-dummy:dummy_altar/triggers/remove_all"
+        "function": "lumenfuchs-dummy:block/dummy_altar/triggers/remove_all"
     }
 }

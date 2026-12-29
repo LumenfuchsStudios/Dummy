@@ -6,7 +6,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v1",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v1",
                 "processors": {
                     "processors": [
                         {
@@ -65,7 +65,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v2",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v2",
                 "processors": {
                     "processors": [
                         {
@@ -124,7 +124,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v3",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v3",
                 "processors": {
                     "processors": [
                         {
@@ -183,7 +183,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v4",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v4",
                 "processors": {
                     "processors": [
                         {
@@ -242,7 +242,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v5",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v5",
                 "processors": {
                     "processors": [
                         {
@@ -301,7 +301,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v6",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v6",
                 "processors": {
                     "processors": [
                         {
@@ -360,7 +360,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v7",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v7",
                 "processors": {
                     "processors": [
                         {
@@ -419,7 +419,7 @@
             "element": {
                 "element_type": "single_pool_element",
                 "projection": "rigid",
-                "location": "lumenfuchs-dummy:dummy_altar/v8",
+                "location": "lumenfuchs-dummy:block/dummy_altar/v8",
                 "processors": {
                     "processors": [
                         {

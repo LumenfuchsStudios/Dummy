@@ -9,15 +9,15 @@
     "goat",
     "iron_golem",
     "llama",
+    "nautilus",
     "panda",
     "piglin",
     "polar_bear",
+    "pufferfish",
     "spider",
     "trader_llama",
     "wolf",
-    {
-      "id": "nautilus",
-      "required": false
-    }
+    "zombie_nautilus",
+    "zombified_piglin"
   ]
 }

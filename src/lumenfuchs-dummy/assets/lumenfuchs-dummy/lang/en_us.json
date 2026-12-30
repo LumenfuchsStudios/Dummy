@@ -292,5 +292,7 @@
     "lumenfuchs-dummy.toggle_setting.lock_purity.disable": "# Purity has been unlocked.",
 
     "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.enable": "# Sunlit Despawning has been enabled.",
-    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.disable": "# Sunlit Despawning has been disabled."
+    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.disable": "# Sunlit Despawning has been disabled.",
+
+    "tag.item.lumenfuchs-dummy.dummy_material": "Dummy Material"
 }

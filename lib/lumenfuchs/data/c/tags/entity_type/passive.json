@@ -5,24 +5,22 @@
     "axolotl",
     "bat",
     "camel",
+    "camel_husk",
     "cat",
     "chicken",
     "cod",
+    "copper_golem",
     "cow",
     "donkey",
     "frog",
     "glow_squid",
-    {
-      "id": "happy_ghast",
-      "required": false
-    },
+    "happy_ghast",
     "horse",
     "mooshroom",
     "mule",
     "ocelot",
     "parrot",
     "pig",
-    "pufferfish",
     "rabbit",
     "salmon",
     "sheep",
@@ -31,10 +29,15 @@
     "snow_golem",
     "squid",
     "strider",
+    {
+      "id": "sulfur_cube",
+      "required": false
+    },
     "tadpole",
     "tropical_fish",
     "turtle",
     "villager",
-    "wandering_trader"
+    "wandering_trader",
+    "zombie_horse"
   ]
 }

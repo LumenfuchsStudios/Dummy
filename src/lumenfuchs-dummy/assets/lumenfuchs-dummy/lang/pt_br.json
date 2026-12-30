@@ -292,5 +292,7 @@
     "lumenfuchs-dummy.toggle_setting.lock_purity.disable": "# Pureza foi destravada.",
 
     "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.enable": "# Desaparição à Luz do Dia foi habilitada.",
-    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.disable": "# Desaparição à Luz do Dia foi desabilitada."
+    "lumenfuchs-dummy.toggle_setting.despawn_under_sunlight.disable": "# Desaparição à Luz do Dia foi desabilitada.",
+
+    "tag.item.lumenfuchs-dummy.dummy_material": "Material de Dummy"
 }

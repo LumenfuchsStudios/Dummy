@@ -1,24 +1,18 @@
 {
-  "type": "all_of",
+  "type": "any_of",
   "terms": [
+    {
+      "type": "inverted",
+      "term": "c:entity/is_hostile"
+    },
     {
       "type": "entity_properties",
       "entity": "this",
       "predicate": {
-        "entity_type": "#c:player_allies"
-      }
-    },
-    {
-      "type": "inverted",
-      "term": {
-        "type": "entity_properties",
-        "entity": "this",
-        "predicate": {
-          "entity_tags": {
-            "all_of": [
-              "c.is_hostile"
-            ]
-          }
+        "entity_tags": {
+          "any_of": [
+            "c.is_friendly"
+          ]
         }
       }
     }

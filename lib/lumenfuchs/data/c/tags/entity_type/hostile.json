@@ -3,19 +3,23 @@
     "#c:boss",
     "blaze",
     "bogged",
-    {
-      "id": "creaking",
-      "required": false
-    },
+    "creaking",
     "creeper",
     "elder_guardian",
     "endermite",
     "evoker",
+    {
+      "id": "frostbite",
+      "required": false
+    },
     "ghast",
+    "giant",
     "guardian",
     "hoglin",
     "husk",
+    "illusioner",
     "magma_cube",
+    "parched",
     "phantom",
     "piglin_brute",
     "pillager",
@@ -23,7 +27,6 @@
     "shulker",
     "silverfish",
     "skeleton",
-    "skeleton_horse",
     "slime",
     "stray",
     "vex",
@@ -33,7 +36,6 @@
     "wither_skeleton",
     "zoglin",
     "zombie",
-    "zombie_horse",
-    "zombified_piglin"
+    "zombie_villager"
   ]
 }

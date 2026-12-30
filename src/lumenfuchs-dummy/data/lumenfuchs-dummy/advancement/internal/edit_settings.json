@@ -17,6 +17,6 @@
 		}
 	},
 	"rewards": {
-		"function": "lumenfuchs-dummy:settings/utils/_edit_settings"
+		"function": "lumenfuchs-dummy:settings/_trigger_edit"
 	}
 }

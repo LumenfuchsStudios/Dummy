@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-16 .. 2025-03-02
+## * AydenTFoxx @ 2025-01-16 .. 2026-12-29
 ## * 
 ## * Updates the Dummy with entity-like physics and behavior.
 
@@ -31,8 +31,8 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { griefing: true } } if 
 
 ## MISC
 
-# Prevent players from sleeping
-execute as @a[tag=!lumenfuchs-dummy.player.purity] at @s if block ~ ~ ~ #beds if data entity @s { SleepTimer: 60s } run damage @s 1 mob_attack_no_aggro at ~ ~ ~
+# Reflect projectiles
+execute as @e[type=#c:projectiles, distance=..2] at @s run function lumenfuchs-dummy:entity/dummy/utils/deflect_projectile
 
 #? Inherit dummy_lib's update_a function
 function dummy_lib:update_a

@@ -74,10 +74,10 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=222..225 }] run return r
 
 # Behavior
 execute if entity @s[scores={ lumenfuchs-dummy.settings=205 }] run data modify storage lumenfuchs-dummy:flags dummy.stare_player set value true
-execute if entity @s[scores={ lumenfuchs-dummy.settings=206 }] run data modify storage lumenfuchs-dummy:flags dummy.stare_player_distance set value 128
+execute if entity @s[scores={ lumenfuchs-dummy.settings=206 }] run data modify storage lumenfuchs-dummy:flags dummy.stare_player_distance set value 32
 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=207 }] run data modify storage lumenfuchs-dummy:flags dummy.stalk_player set value true
-execute if entity @s[scores={ lumenfuchs-dummy.settings=208 }] run data modify storage lumenfuchs-dummy:flags dummy.stalk_player_distance set value 512
+execute if entity @s[scores={ lumenfuchs-dummy.settings=208 }] run data modify storage lumenfuchs-dummy:flags dummy.stalk_player_distance set value 64
 execute if entity @s[scores={ lumenfuchs-dummy.settings=209 }] run data modify storage lumenfuchs-dummy:flags dummy.stalk_player_threshold set value 8
 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=210 }] run data modify storage lumenfuchs-dummy:flags dummy.harm_on_touch set value true

@@ -68,18 +68,18 @@ execute unless data storage lumenfuchs-dummy:flags dummy.despawn_under_sunlight 
 # The Dummy will always stare the nearest player, or look forwards if the player is too far away. Does not influence the Dummy's stalking range.
 execute unless data storage lumenfuchs-dummy:flags dummy.stare_player run data modify storage lumenfuchs-dummy:flags dummy.stare_player set value true
 
-## (dummy.stare_player_distance) | Default: 128 (8 chunks)
+## (dummy.stare_player_distance) | Default: 32 (8 chunks)
 # The distance at which the Dummy will stare the nearest player, in blocks.
-execute unless data storage lumenfuchs-dummy:flags dummy.stare_player_distance run data modify storage lumenfuchs-dummy:flags dummy.stare_player_distance set value 128
+execute unless data storage lumenfuchs-dummy:flags dummy.stare_player_distance run data modify storage lumenfuchs-dummy:flags dummy.stare_player_distance set value 32
 
 
 ## (dummy.stalk_player) | Default: ON
 # The Dummy will constantly walk towards the nearest player's position.
 execute unless data storage lumenfuchs-dummy:flags dummy.stalk_player run data modify storage lumenfuchs-dummy:flags dummy.stalk_player set value true
 
-## (dummy.stalk_player_distance) | Default: 128 (8 chunks)
+## (dummy.stalk_player_distance) | Default: 64 (8 chunks)
 # The distance at which the Dummy will follow nearby players, in blocks. Distances past this threshold will cause the Dummy to respawn around the nearest player.
-execute unless data storage lumenfuchs-dummy:flags dummy.stalk_player_distance run data modify storage lumenfuchs-dummy:flags dummy.stalk_player_distance set value 128
+execute unless data storage lumenfuchs-dummy:flags dummy.stalk_player_distance run data modify storage lumenfuchs-dummy:flags dummy.stalk_player_distance set value 64
 
 ## (dummy.stalk_player_threshold) | Default: 8
 # The distance at which the Dummy will stop approaching a player, in blocks. If lower than or equal to its attack distance, the Dummy immediately follows up with its near-range attack.

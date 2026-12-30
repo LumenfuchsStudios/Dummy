@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-14 .. 2026-12-28
+## * AydenTFoxx @ 2025-01-14 .. 2026-12-29
 ## * 
 ## * Pauses the Dummy for a moment then removes it.
 
@@ -11,10 +11,16 @@ function dummy_lib:events/death
 
 # Play audio feedback
 execute if score @s c.clock matches 2 run playsound block.glass.break neutral @a[distance=..16] ~ ~ ~
-execute if score @s c.clock matches 2 run playsound block.portal.trigger neutral @a[distance=..32] ~ ~ ~ 2 1.2 0.1
+
+execute unless entity @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dummy.false_mimic] if score @s c.clock matches 2 run playsound block.portal.trigger neutral @a[distance=..32] ~ ~ ~ 2 1.2 0.1
+execute if entity @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dummy.false_mimic] if score @s c.clock matches 2 run playsound entity.vex.death neutral @a[distance=..32] ~ ~ ~ 2 0.5 0.1
 
 # Inflict Darkness
 effect give @a[distance=..16, tag=!lumenfuchs-dummy.player.purity] darkness 4 0
+
+# Summon lightning (Mimic)
+execute if score @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dummy.false_mimic] c.clock matches 2 run summon lightning_bolt ~ ~ ~
+execute if score @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dummy.false_mimic] c.clock matches 2 run return run function dummy_lib:utils/force_remove
 
 
 ## LOOP
@@ -38,7 +44,9 @@ execute if score @s c.clock matches 59.. run particle small_gust ~ ~1 ~
 
 # Drop loot (Dummy)
 execute if score @s c.clock matches 59.. if data storage lumenfuchs-dummy:flags { dummy: { drop_loot: true } } \
-        if entity @s[tag=lumenfuchs-dummy.entity.dummy, tag=!lumenfuchs-dummy.entity.mimic] run loot spawn ~ ~ ~ loot lumenfuchs-dummy:entity/dummy
+        if entity @s[tag=lumenfuchs-dummy.entity.dummy] \
+        unless entity @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dummy.false_mimic] \
+        run loot spawn ~ ~ ~ loot lumenfuchs-dummy:entity/dummy
 
 # Drop loot (Seeker)
 execute if score @s c.clock matches 59.. if data storage lumenfuchs-dummy:flags { dummy: { drop_loot: true } } \

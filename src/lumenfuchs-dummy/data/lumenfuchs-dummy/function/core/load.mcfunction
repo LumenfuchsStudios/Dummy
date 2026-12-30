@@ -48,7 +48,7 @@ scoreboard players enable @a lumenfuchs-dummy.settings
 # 8 | 1.5.0 - 1.5.1
 # 9 | 1.6.0
 # 10 | 2.0.0 - 2.0.1
-# 11 | 2.0.2
+# 11 | 2.1.0
 scoreboard players set #lumenfuchs_dummy.target_version c.dummy 10
 
 # Set current version to latest

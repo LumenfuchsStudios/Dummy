@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-13 .. 2026-12-28
+## * AydenTFoxx @ 2025-01-13 .. 2026-12-29
 ## * 
 ## * Summons a "fake Player" entity, with an Item Display-based model.
 
@@ -112,10 +112,6 @@ summon item_display ~0.5 ~1.64 ~0.5 { \
 }
 
 
-## Make Mimic
-execute as @e[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..1] if predicate c:random/10 run tag @s add lumenfuchs-dummy.entity.mimic
-
-
 ## Set Health
 execute as @e[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..1] unless score @s c.guid matches 1.. run scoreboard players set @s dummy_lib.health 8
 
@@ -141,6 +137,11 @@ execute positioned ~0.5 ~1 ~0.5 as @n[type=item_display, tag=dummy_lib.dummy_lim
 
 execute positioned ~0.5 ~1 ~0.5 as @n[type=item_display, tag=dummy_lib.dummy_limb.r_leg, distance=..2] \
 		unless score @s c.guid matches 1.. run data modify entity @s item.id set string storage lumenfuchs-dummy:flags dummy.material.right_leg
+
+
+## Make Mimic
+execute as @e[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..1] unless score @s c.guid matches 1.. if predicate c:random/10 run tag @s add lumenfuchs-dummy.entity.mimic
+execute as @e[type=interaction, tag=lumenfuchs-dummy.entity.mimic, distance=..1] unless score @s c.guid matches 1.. run scoreboard players set @s dummy_lib.health 3
 
 
 ## Grant Advancement

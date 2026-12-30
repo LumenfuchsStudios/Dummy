@@ -3,11 +3,36 @@
 ## * Updates the Dummy with its unique behavior.
 
 
+## Break free of stunlock at a chance
+execute if predicate dummy_lib:block/dummy_stunlock unless block ~ ~ ~ redstone_block if data storage lumenfuchs-dummy:flags { dummy: { griefing: 1b } } if predicate c:random/1 run return run setblock ~ ~ ~ fire destroy
+
 ## Ignore if current block is a Redstone Torch or Block.
 execute if predicate dummy_lib:block/dummy_stunlock run return fail
 
 ## Ignore if on paralysis
 execute if entity @s[tag=dummy_lib.dummy.paralysis] run return fail
+
+
+## # MISC
+
+# Prevent players from sleeping
+execute as @a[tag=!lumenfuchs-dummy.player.purity, distance=..64] at @s if block ~ ~ ~ #beds if data entity @s { SleepTimer: 60s } \
+        as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy, distance=..64] \
+        run function lumenfuchs-dummy:entity/dummy/events/special/warp_to_player
+
+# Teleport if stared at
+scoreboard players add @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity 1
+
+execute if score @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity matches 120..600 \
+        if predicate c:random/50 \
+        at @p[tag=!lumenfuchs-dummy.player.purity, distance=..128] \
+        run function lumenfuchs-dummy:entity/dummy/events/special/warp_behind_player
+
+execute if score @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity matches 800.. \
+        at @p[tag=!lumenfuchs-dummy.player.purity, distance=..128] \
+        run function lumenfuchs-dummy:entity/dummy/events/special/warp_behind_player
+
+scoreboard players reset @s[tag=!lumenfuchs-dummy.dummy.looked_at, scores={ lumenfuchs-dummy.purity=1.. }] lumenfuchs-dummy.purity
 
 
 ## # TIMER
@@ -94,10 +119,10 @@ execute if entity @s[tag=dummy_lib.dummy.is_walking, tag=!lumenfuchs-dummy.dummy
 execute if entity @s[tag=lumenfuchs-dummy.entity.mimic] \
 		if data storage lumenfuchs-dummy:flags { dummy: { harm_on_touch: true } } \
 		as @e[type=!#c:technical, tag=!lumenfuchs-dummy.player.purity, distance=..1] \
-		run damage @s 3 thorns by @n[type=interaction, tag=lumenfuchs-dummy.entity.mimic, distance=..2]
+		run damage @s 6 thorns by @n[type=interaction, tag=lumenfuchs-dummy.entity.mimic, distance=..2]
 
-## Ignore if mimic
-execute if entity @s[tag=lumenfuchs-dummy.entity.mimic] run return fail
+## Ignore if Mimic
+execute if entity @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dummy.false_mimic] run return fail
 
 
 ## Warp
@@ -113,6 +138,9 @@ $execute unless entity @p[gamemode=!spectator, distance=0..$(stare_player_distan
 
 # Reset warp trigger
 execute if score @s c.dummy matches 20.. if entity @p[distance=0..] run scoreboard players reset @s c.dummy
+
+## Ignore if False Mimic
+execute if entity @s[tag=lumenfuchs-dummy.dummy.false_mimic] run return fail
 
 
 ## Attack

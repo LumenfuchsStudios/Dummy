@@ -17,7 +17,7 @@ execute unless entity @p[gamemode=!spectator, distance=..8] run return run score
 
 
 ## Tick clock
-scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b c.dummy
 
 
 # Ro ta te
@@ -109,7 +109,7 @@ execute as @e[type=!#c:technical, type=!player, tag=lumenfuchs-dummy.dummy_altar
 
 
 # Re(set) scores
-scoreboard players set @s dummy_lib.dummy 0
+scoreboard players set @s c.dummy 0
 scoreboard players reset @s c.clock
 
 # Remove tag

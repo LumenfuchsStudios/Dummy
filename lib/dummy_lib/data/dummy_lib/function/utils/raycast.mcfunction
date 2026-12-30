@@ -8,7 +8,7 @@ execute if data storage dummy_lib:flags { debug_mode: true } run particle electr
 
 
 # Raycast to player
-execute if block ~ ~ ~ #dummy_lib:transparent unless entity @p[gamemode=!spectator, distance=..1] positioned ^ ^ ^1 \
+execute unless block ~ ~ ~ #blocks_motion unless entity @p[gamemode=!spectator, distance=..1] positioned ^ ^ ^1 \
 		if entity @s[distance=..16] run return run function dummy_lib:utils/raycast
 
 

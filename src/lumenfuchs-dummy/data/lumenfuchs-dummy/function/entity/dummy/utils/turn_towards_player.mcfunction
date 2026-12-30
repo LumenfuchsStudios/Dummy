@@ -13,16 +13,16 @@ execute if entity @p[gamemode=!spectator, distance=1..] as @n[type=item_display,
 
 
 # Add score
-scoreboard players add @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] dummy_lib.dummy 1
+scoreboard players add @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] c.dummy 1
 
 # Ignore if not in attack mode until delay is ready
 # If stare_player is disabled, this is ignored entirely.
 execute if data storage lumenfuchs-dummy:flags { dummy: { stare_player: true } } unless entity @s[tag=lumenfuchs-dummy.dummy.is_attacking] \
-		unless score @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] dummy_lib.dummy matches 10.. run return fail
+		unless score @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] c.dummy matches 10.. run return fail
 
 
 # Play audio if walking
-execute if entity @s[tag=dummy_lib.dummy.is_walking] if score @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] dummy_lib.dummy matches 10.. \
+execute if entity @s[tag=dummy_lib.dummy.is_walking] if score @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] c.dummy matches 10.. \
 		run function dummy_lib:events/utils/play_step_noise
 
 
@@ -50,4 +50,4 @@ execute as @e[type=item_display, tag=dummy_lib.entity.dummy_limb, tag=!dummy_lib
 		run data modify entity @s interpolation_duration set value 20
 
 # Reset score
-scoreboard players reset @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] dummy_lib.dummy
+scoreboard players reset @n[type=item_display, tag=dummy_lib.dummy_limb.torso, distance=..3] c.dummy

@@ -22,12 +22,12 @@ execute unless score #dummy_lib_guid c.guid matches 1.. \
 
 # Initialize custom tick rate
 #! DEPRECATED (since: v2.0.2)
-execute unless score #dummy_lib_tick_rate_a dummy_lib.dummy matches 1.. \
-	run scoreboard players set #dummy_lib_tick_rate_a dummy_lib.dummy 1
+execute unless score #dummy_lib_tick_rate_a c.dummy matches 1.. \
+	run scoreboard players set #dummy_lib_tick_rate_a c.dummy 1
 
 #! DEPRECATED (since: v2.0.2)
-execute unless score #dummy_lib_tick_rate_b dummy_lib.dummy matches 1.. \
-	run scoreboard players set #dummy_lib_tick_rate_b dummy_lib.dummy 2
+execute unless score #dummy_lib_tick_rate_b c.dummy matches 1.. \
+	run scoreboard players set #dummy_lib_tick_rate_b c.dummy 2
 
 
 # Init 2t function

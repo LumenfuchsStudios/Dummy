@@ -9,7 +9,7 @@
 execute as @e[type=item_display, tag=dummy_lib.entity.dummy_limb] \
         at @s \
         if loaded ~ ~ ~ \
-        unless entity @n[type=interaction, tag=dummy_lib.entity, distance=..3] \
+        unless entity @n[type=interaction, tag=dummy_lib.entity, distance=..1.5] \
         run function dummy_lib:events/stray_remove
 
 # Update constant dummy entities' behavior

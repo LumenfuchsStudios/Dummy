@@ -1,0 +1,4 @@
+{
+    "type": "inverted",
+    "term": "dummy_lib:block/is_solid"
+}

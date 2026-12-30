@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-17 .. 2025-12-24
+## * AydenTFoxx @ 2025-01-17 .. 2026-12-29
 ## * 
 ## * Periodically attempts to spawn the Dummy while the player is in dark areas.
 
@@ -15,16 +15,16 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
 
 
 # Tick clock
-scoreboard players operation @s dummy_lib.dummy += #dummy_lib_tick_rate_a dummy_lib.dummy
+scoreboard players operation @s c.dummy += #dummy_lib_tick_rate_a c.dummy
 
 # Double clock
 execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
-		run scoreboard players operation @s[scores={ lumenfuchs-dummy.purity=..-10 }] dummy_lib.dummy += #dummy_lib_tick_rate_a dummy_lib.dummy
+		run scoreboard players operation @s[scores={ lumenfuchs-dummy.purity=..-10 }] c.dummy += #dummy_lib_tick_rate_a c.dummy
 
 
 # Roll for spawning
-execute if score @s dummy_lib.dummy matches 4000..8000 if predicate c:random/10 \
+execute if score @s c.dummy matches 4000..8000 if predicate c:random/10 \
 		run function lumenfuchs-dummy:entity/dummy/events/spawn/try_spawning
 
 # Reset clock
-scoreboard players reset @s[scores={ c.dummy=8000.. }] dummy_lib.dummy
+scoreboard players reset @s[scores={ c.dummy=8000.. }] c.dummy

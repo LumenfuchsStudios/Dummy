@@ -26,7 +26,7 @@ execute unless score @s c.clock matches 1.. run particle explosion ~ ~0.5 ~ 0.0 
 ## TICK
 
 # Tick clock
-scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b c.dummy
 
 # Display visual feedback
 execute unless score @s c.clock matches 60.. run particle enchant ~ ~1.5 ~ 0.1 0.2 0.1 1 12
@@ -61,7 +61,7 @@ particle large_smoke ~ ~0.5 ~ 0.05 0.05 0.05 0.1 20
 
 
 # Set cooldown
-scoreboard players set @s dummy_lib.dummy 480
+scoreboard players set @s c.dummy 480
 
 # Disable feedback
 data modify entity @s response set value false

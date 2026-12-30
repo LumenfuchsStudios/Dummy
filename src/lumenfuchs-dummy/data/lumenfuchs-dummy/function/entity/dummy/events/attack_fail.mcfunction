@@ -17,7 +17,7 @@ scoreboard players remove @s dummy_lib.health 1
 
 
 # Prepare data
-data modify storage dummy_lib:temp hurt.UUID set from entity @s attack
+data modify storage dummy_lib:temp hurt.UUID set from entity @s attack.player
 data modify storage dummy_lib:temp hurt.item set string storage dummy_lib:data items.dummy_lib.dummy_remover
 data modify storage dummy_lib:temp hurt.command set value "scoreboard players remove @s dummy_lib.health 3"
 

@@ -49,15 +49,15 @@ scoreboard players enable @a lumenfuchs-dummy.settings
 # 9 | 1.6.0
 # 10 | 2.0.0 - 2.0.1
 # 11 | 2.0.2
-scoreboard players set #lumenfuchs_dummy.target_version dummy_lib.dummy 10
+scoreboard players set #lumenfuchs_dummy.target_version c.dummy 10
 
 # Set current version to latest
-execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy matches 1.. unless data storage lumenfuchs-dummy:flags { first_load: true } \
-        run scoreboard players operation #lumenfuchs_dummy.current_version dummy_lib.dummy = #lumenfuchs_dummy.target_version dummy_lib.dummy
+execute unless score #lumenfuchs_dummy.current_version c.dummy matches 1.. unless data storage lumenfuchs-dummy:flags { first_load: true } \
+        run scoreboard players operation #lumenfuchs_dummy.current_version c.dummy = #lumenfuchs_dummy.target_version c.dummy
 
 
 # Update to latest version
-execute unless score #lumenfuchs_dummy.current_version dummy_lib.dummy = #lumenfuchs_dummy.target_version dummy_lib.dummy \
+execute unless score #lumenfuchs_dummy.current_version c.dummy = #lumenfuchs_dummy.target_version c.dummy \
         run return run function lumenfuchs-dummy:core/utils/upgrade_version
 
 

@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-01
+## * AydenTFoxx @ 2025-04-01 .. 2026-12-29
 ## * 
 ## * Plays a calm tune and resets the player's natural spawning clock.
 
@@ -11,4 +11,4 @@ particle enchant ~ ~1 ~ 0.1 0.1 0.1 1 16 force
 
 
 # Reset score
-scoreboard players reset @s dummy_lib.dummy
+scoreboard players reset @s c.dummy

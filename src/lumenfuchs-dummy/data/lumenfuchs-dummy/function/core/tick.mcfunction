@@ -32,9 +32,9 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true
 
 # Remove score when outside valid areas
 execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true } } unless entity @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy] \
-		as @a[gamemode=!spectator, scores={ c.dummy=1.. }, predicate=!dummy_lib:block/light/low] at @s run scoreboard players remove @s dummy_lib.dummy 1
+		as @a[gamemode=!spectator, scores={ c.dummy=1.. }, predicate=!dummy_lib:block/light/low] at @s run scoreboard players remove @s c.dummy 1
 
-execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true } } run scoreboard players reset @a[gamemode=!spectator, scores={ c.dummy=..0 }] dummy_lib.dummy
+execute if data storage lumenfuchs-dummy:flags { dummy: { natural_spawning: true } } run scoreboard players reset @a[gamemode=!spectator, scores={ c.dummy=..0 }] c.dummy
 
 
 ## DUMMY SUMMONING (EGG)

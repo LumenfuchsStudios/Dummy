@@ -11,7 +11,7 @@
 advancement revoke @s only lumenfuchs-dummy:internal/dummy_altar/reduce_cooldown
 
 # Ignore if not on cooldown
-execute as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] at @s unless score @s dummy_lib.dummy matches 1.. run return fail
+execute as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] at @s unless score @s c.dummy matches 1.. run return fail
 
 
 # Display audiovisual feedback
@@ -24,15 +24,15 @@ execute as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distanc
 # Reduce cooldown
 execute if items entity @s weapon.mainhand glowstone \
         as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] \
-        run scoreboard players remove @s dummy_lib.dummy 200
+        run scoreboard players remove @s c.dummy 200
 
 execute if items entity @s weapon.mainhand glowstone_dust \
         as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] \
-        run scoreboard players remove @s dummy_lib.dummy 50
+        run scoreboard players remove @s c.dummy 50
 
 execute if items entity @s weapon.mainhand sugar \
         as @n[type=interaction, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..8] \
-        run scoreboard players remove @s dummy_lib.dummy 25
+        run scoreboard players remove @s c.dummy 25
 
 
 # Swing player's arm

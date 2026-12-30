@@ -15,7 +15,7 @@ execute if data storage dummy_lib:flags { debug_mode: true } unless loaded ~ ~ ~
 
 
 # Tick clock
-scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b c.dummy
 
 # Remove entity
 execute if score @s c.clock matches 100.. run function dummy_lib:utils/forceload/remove

@@ -15,7 +15,7 @@ execute if entity @s[tag=dummy_lib.dummy.paralysis] run return fail
 ## # TIMER
 
 # Add score
-scoreboard players operation @s lumenfuchs-dummy.settings += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s lumenfuchs-dummy.settings += #dummy_lib_tick_rate_b c.dummy
 
 # Remove self
 execute if score @s lumenfuchs-dummy.settings matches 1200.. run return run function dummy_lib:events/remove

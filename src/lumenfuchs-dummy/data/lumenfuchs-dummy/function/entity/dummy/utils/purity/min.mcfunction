@@ -11,4 +11,4 @@ particle portal ~ ~1 ~ 0.1 0.3 0.1 0.5 24 force
 
 
 # Set score
-scoreboard players set @s dummy_lib.dummy 3600
+scoreboard players set @s c.dummy 3600

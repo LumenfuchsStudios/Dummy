@@ -55,7 +55,7 @@ execute anchored eyes positioned ^ ^-1 ^4 at @n[type=interaction, tag=dummy_lib.
 
 # Inflict debuff (low Purity)
 execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
-		anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+		anchored eyes positioned ^ ^-1 ^4 align y unless block ~ ~ ~ #blocks_motion \
 		if entity @s[distance=1.., scores={ lumenfuchs-dummy.purity=..-12 }] run effect give @n[type=!#c:technical, tag=!lumenfuchs-dummy.player.dummy_attack, tag=!lumenfuchs-dummy.player.purity, distance=..4.5, limit=3] wither 4 2
 
 

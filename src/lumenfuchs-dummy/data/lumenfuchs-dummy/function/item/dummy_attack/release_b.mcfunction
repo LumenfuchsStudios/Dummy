@@ -41,21 +41,21 @@ playsound ambient.crimson_forest.additions master @a[distance=..32] ~ ~ ~ 0.5 1 
 
 
 # Spawn Evoker Fangs
-execute anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+execute anchored eyes positioned ^ ^-1 ^4 align y unless block ~ ~ ~ #blocks_motion \
 		unless entity @s[distance=..1] run summon evoker_fangs ~0.5 ~ ~0.5
 
-execute anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+execute anchored eyes positioned ^ ^-1 ^4 align y unless block ~ ~ ~ #blocks_motion \
 		unless entity @s[distance=..1] run summon evoker_fangs ~-0.5 ~ ~0.5
 
-execute anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+execute anchored eyes positioned ^ ^-1 ^4 align y unless block ~ ~ ~ #blocks_motion \
 		unless entity @s[distance=..1] run summon evoker_fangs ~-0.5 ~ ~-0.5
 
-execute anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+execute anchored eyes positioned ^ ^-1 ^4 align y unless block ~ ~ ~ #blocks_motion \
 		unless entity @s[distance=..1] run summon evoker_fangs ~0.5 ~ ~-0.5
 
 # Spawn Lightning (low Purity)
 execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
-		anchored eyes positioned ^ ^-1 ^4 align y if block ~ ~ ~ #dummy_lib:transparent \
+		anchored eyes positioned ^ ^-1 ^4 align y unless block ~ ~ ~ #blocks_motion \
 		if entity @s[distance=2.., scores={ lumenfuchs-dummy.purity=..-14 }] run summon lightning_bolt ~ ~ ~
 
 

@@ -34,7 +34,7 @@ execute unless score @s c.clock matches 1.. run particle flash{color:16777215} ~
 ## TICK
 
 # Tick clock
-scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b c.dummy
 
 # Display visual feedback
 particle soul_fire_flame ~ ~1.5 ~ 0.05 0.05 0.05 0.02 4
@@ -42,7 +42,7 @@ particle portal ~ ~0.5 ~ 0.05 0.05 0.05 1.2 8 force
 
 
 # Tick alt clock
-scoreboard players operation @s dummy_lib.momentum += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s dummy_lib.momentum += #dummy_lib_tick_rate_b c.dummy
 
 # Play ambience
 execute if score @s dummy_lib.momentum matches 160 run playsound block.portal.ambient block @a[distance=..32] ~ ~1 ~ 1 0.8 0.1
@@ -69,7 +69,7 @@ execute if score @s c.clock matches 400.. run particle explosion ~ ~0.5 ~ 0.0 0.
 
 
 # Set cooldown
-scoreboard players add @s[scores={ c.clock=400.. }] dummy_lib.dummy 160
+scoreboard players add @s[scores={ c.clock=400.. }] c.dummy 160
 
 # Display "deactivated" state
 execute if score @s c.clock matches 400.. run data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "0" } }

@@ -20,13 +20,13 @@ execute unless data storage lumenfuchs-dummy:flags { dummy: { spawn_under_skylig
 
 # Check if position is valid
 execute if predicate dummy_lib:block/light/low unless entity @p[gamemode=!spectator, distance=..8] \
-		unless block ~ ~-1 ~ #dummy_lib:transparent if block ~ ~ ~ #dummy_lib:transparent if block ~ ~1 ~ #dummy_lib:transparent \
+		if block ~ ~-1 ~ #blocks_motion unless block ~ ~ ~ #blocks_motion unless block ~ ~1 ~ #blocks_motion \
 		run tag @s add lumenfuchs-dummy.dummy_spawn.summon_dummy
 
 # Allow spawning closer to the player (force spawn)
 execute unless entity @s[tag=lumenfuchs-dummy.dummy_spawn.summon_dummy] \
 		if predicate dummy_lib:block/light/low unless entity @p[gamemode=!spectator, distance=..4] \
-		unless block ~ ~-1 ~ #dummy_lib:transparent if block ~ ~ ~ #dummy_lib:transparent if block ~ ~1 ~ #dummy_lib:transparent \
+		if block ~ ~-1 ~ #blocks_motion unless block ~ ~ ~ #blocks_motion unless block ~ ~1 ~ #blocks_motion \
 		run tag @s add lumenfuchs-dummy.dummy_spawn.summon_dummy
 
 # Ignore if failed
@@ -39,7 +39,7 @@ execute if entity @s[tag=!lumenfuchs-dummy.dummy_spawn.summon_dummy, tag=!lumenf
 execute if data storage lumenfuchs-dummy:flags { debug_mode: 1b } run say Summoned new Dummy.
 
 # Reset players' spawning timer
-scoreboard players reset @a[scores={ c.dummy=1.. }, distance=..128] dummy_lib.dummy
+scoreboard players reset @a[scores={ c.dummy=1.. }, distance=..128] c.dummy
 
 
 # Apply Darkness

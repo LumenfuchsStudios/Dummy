@@ -13,7 +13,7 @@ execute if entity @s[tag=dummy_lib.dummy.paralysis] run return fail
 ## # TIMER
 
 # Add score
-scoreboard players operation @s lumenfuchs-dummy.settings += #dummy_lib_tick_rate_b dummy_lib.dummy
+scoreboard players operation @s lumenfuchs-dummy.settings += #dummy_lib_tick_rate_b c.dummy
 
 # Remove self
 $execute if entity @s[tag=lumenfuchs-dummy.entity.mimic] unless entity @p[gamemode=!spectator, tag=!lumenfuchs-dummy.player.purity, distance=..$(stalk_player_distance)] run return run function dummy_lib:events/on_hit/hit_by_remover_stick
@@ -48,7 +48,7 @@ $execute if predicate c:random/5 as @p[gamemode=!spectator, tag=!lumenfuchs-dumm
 ## Despawn
 
 # Despawn if despawn_under_sunlight is enabled and the Dummy is under sunlight
-execute if data storage lumenfuchs-dummy:flags { dummy: { despawn_under_sunlight: true } } if predicate dummy_lib:block/is_under_sunlight \
+execute if data storage lumenfuchs-dummy:flags { dummy: { despawn_under_sunlight: true } } if predicate c:location/is_under_sunlight \
 		if entity @s[tag=lumenfuchs-dummy.dummy.is_natural] run return run function dummy_lib:events/remove
 
 
@@ -112,7 +112,7 @@ $execute unless entity @p[gamemode=!spectator, distance=0..$(stare_player_distan
 
 
 # Reset warp trigger
-execute if score @s dummy_lib.dummy matches 20.. if entity @p[distance=0..] run scoreboard players reset @s dummy_lib.dummy
+execute if score @s c.dummy matches 20.. if entity @p[distance=0..] run scoreboard players reset @s c.dummy
 
 
 ## Attack

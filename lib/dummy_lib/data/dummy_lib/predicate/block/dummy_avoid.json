@@ -99,31 +99,40 @@
 			"type": "all_of",
 			"terms": [
 				{
-					"type": "location_check",
-					"predicate": {
-						"block": {
-							"blocks": "#dummy_lib:transparent"
-						}
-					},
-					"offsetY": -1
+					"type": "inverted",
+					"term": {
+						"type": "location_check",
+						"predicate": {
+							"block": {
+								"blocks": "#blocks_motion"
+							}
+						},
+						"offsetY": -1
+					}
 				},
 				{
-					"type": "location_check",
-					"predicate": {
-						"block": {
-							"blocks": "#dummy_lib:transparent"
-						}
-					},
-					"offsetY": -2
+					"type": "inverted",
+					"term": {
+						"type": "location_check",
+						"predicate": {
+							"block": {
+								"blocks": "#blocks_motion"
+							}
+						},
+						"offsetY": -2
+					}
 				},
 				{
-					"type": "location_check",
-					"predicate": {
-						"block": {
-							"blocks": "#dummy_lib:transparent"
-						}
-					},
-					"offsetY": -3
+					"type": "inverted",
+					"term": {
+						"type": "location_check",
+						"predicate": {
+							"block": {
+								"blocks": "#blocks_motion"
+							}
+						},
+						"offsetY": -3
+					}
 				}
 			]
 		},
@@ -131,39 +140,30 @@
 			"type": "all_of",
 			"terms": [
 				{
-					"type": "inverted",
-					"term": {
-						"type": "location_check",
-						"predicate": {
-							"block": {
-								"blocks": "#dummy_lib:transparent"
-							}
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#blocks_motion"
 						}
 					}
 				},
 				{
-					"type": "inverted",
-					"term": {
-						"type": "location_check",
-						"predicate": {
-							"block": {
-								"blocks": "#dummy_lib:transparent"
-							}
-						},
-						"offsetY": 1
-					}
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#blocks_motion"
+						}
+					},
+					"offsetY": 1
 				},
 				{
-					"type": "inverted",
-					"term": {
-						"type": "location_check",
-						"predicate": {
-							"block": {
-								"blocks": "#dummy_lib:transparent"
-							}
-						},
-						"offsetY": 2
-					}
+					"type": "location_check",
+					"predicate": {
+						"block": {
+							"blocks": "#blocks_motion"
+						}
+					},
+					"offsetY": 2
 				}
 			]
 		}

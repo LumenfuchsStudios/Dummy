@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-08
+## * AydenTFoxx @ 2025-04-08 .. 2026-12-29
 ## * 
 ## * Applies upwards and downwards motion to the dummy entity while underwater.
 
@@ -11,7 +11,7 @@ execute if entity @s[tag=dummy_lib.dummy.paralysis] run return fail
 
 
 ## Add momentum
-execute unless score @s dummy_lib.momentum matches 100.. run scoreboard players operation @s dummy_lib.momentum += #dummy_lib_tick_rate_a dummy_lib.dummy
+execute unless score @s dummy_lib.momentum matches 100.. run scoreboard players operation @s dummy_lib.momentum += #dummy_lib_tick_rate_a c.dummy
 
 
 ## Apply momentum

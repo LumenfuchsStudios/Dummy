@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2026-12-11 .. 2026-12-24
+## * AydenTFoxx @ 2026-12-11 .. 2026-12-29
 ## * 
 ## * Applies effects to the user when increasing or decreasing Purity.
 
@@ -22,9 +22,9 @@ execute if score @s lumenfuchs-dummy.purity matches -16 run return run title @s 
 execute if score @s lumenfuchs-dummy.purity matches -20 run title @s actionbar { "translate": "lumenfuchs-dummy.purity.m20", "fallback": "You are one with the darkness of this world.", color: "gold" }
 
 effect give @s[scores={ lumenfuchs-dummy.purity=-16 }] blindness 8
-effect give @s[scores={ lumenfuchs-dummy.purity=-16 }] slowness 12
+effect give @s[scores={ lumenfuchs-dummy.purity=-16 }] nausea 8
 
-effect give @s[scores={ lumenfuchs-dummy.purity=-20 }] darkness 20
-effect give @s[scores={ lumenfuchs-dummy.purity=-20 }] nausea 12
+effect give @s[scores={ lumenfuchs-dummy.purity=-20 }] darkness 12
+effect give @s[scores={ lumenfuchs-dummy.purity=-20 }] unluck 20
 
 execute if score @s lumenfuchs-dummy.purity matches -20 run return run function lumenfuchs-dummy:entity/dummy/utils/purity/min

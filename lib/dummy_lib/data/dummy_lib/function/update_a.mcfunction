@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-16 .. 2026-12-27
+## * AydenTFoxx @ 2025-01-16 .. 2026-12-29
 ## * 
 ## * Updates the dummy with entity-like physics and behavior.
 
@@ -9,8 +9,8 @@
 ## # PHYSICS
 
 # Apply gravity
-execute if block ~ ~-0.1 ~ #dummy_lib:transparent unless block ~ ~ ~ water run function dummy_lib:physics/accelerate
-execute if block ~ ~-0.1 ~ #dummy_lib:transparent if block ~ ~ ~ water run function dummy_lib:physics/accelerate_underwater
+execute unless block ~ ~-0.1 ~ #blocks_motion unless block ~ ~ ~ water run function dummy_lib:physics/accelerate
+execute unless block ~ ~-0.1 ~ #blocks_motion if block ~ ~ ~ water run function dummy_lib:physics/accelerate_underwater
 
 execute if score @s dummy_lib.momentum matches -200..200 unless block ~ ~ ~ water run function dummy_lib:physics/accelerate
 execute if score @s dummy_lib.momentum matches -100..100 if block ~ ~ ~ water run function dummy_lib:physics/accelerate_underwater
@@ -20,12 +20,15 @@ execute if block ~ ~ ~ slime_block if block ~ ~-1 ~ piston_head[facing=up] run s
 
 
 # Raise from ground
-execute unless block ~ ~ ~ #dummy_lib:transparent unless block ~ ~ ~ #dummy_lib:cannot_raise_from_ground run function dummy_lib:physics/move { direction: "~ ~0.1 ~" }
+execute if block ~ ~ ~ #blocks_motion \
+        unless block ~ ~ ~ #dummy_lib:cannot_raise_from_ground \
+        run function dummy_lib:physics/move { direction: "~ ~0.1 ~" }
 
 # Reset gravity
-execute unless block ~ ~-0.1 ~ #dummy_lib:transparent \
+execute if block ~ ~-0.1 ~ #blocks_motion \
         unless block ~ ~ ~ #dummy_lib:cannot_raise_from_ground \
         run scoreboard players reset @s dummy_lib.momentum
+
 
 ## Ignore if dead
 execute if entity @s[tag=dummy_lib.dummy.is_dead] run return run function dummy_lib:events/death

@@ -22,7 +22,7 @@
 #? Multiples of 10 from 0 to 90 are RESERVED for future usage
 
 
-##? Latest non-Appearance SET/RESET: 319/219 (spawn_with_player_under_skylight)
+##? Latest non-Appearance SET/RESET: 326/226 (despawn_under_sunlight)
 
 
 ## Display error if allow_edit_settings is disabled
@@ -151,8 +151,8 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=319 }] run return run fu
 execute if entity @s[scores={ lumenfuchs-dummy.settings=326 }] run return run function lumenfuchs-dummy:settings/menu/spawning with storage lumenfuchs-dummy:flags dummy
 
 # Misc
-execute as @s[scores={ lumenfuchs-dummy.settings=305 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "forceload", value: 305, name: "Force-loading" }
-execute as @s[scores={ lumenfuchs-dummy.settings=318 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "griefind", value: 318, name: "Vandalism" }
+execute as @s[scores={ lumenfuchs-dummy.settings=305 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "forceload_chunks", value: 305, name: "Force-loading" }
+execute as @s[scores={ lumenfuchs-dummy.settings=318 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "griefing", value: 318, name: "Vandalism" }
 
 execute as @s[scores={ lumenfuchs-dummy.settings=320 }] run function lumenfuchs-dummy:settings/purity
 execute as @s[scores={ lumenfuchs-dummy.settings=321 }] run function lumenfuchs-dummy:settings/lock_purity

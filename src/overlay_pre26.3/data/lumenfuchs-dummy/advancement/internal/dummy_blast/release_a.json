@@ -1,0 +1,28 @@
+{
+	"criteria": {
+		"requirement": {
+			"trigger": "consume_item",
+			"conditions": {
+				"item": {
+					"items": "enchanted_book",
+					"components": {
+						"custom_data": {
+							"lumenfuchs-dummy.items.dummy_attack": true
+						}
+					}
+				},
+				"player": {
+					"type_specific": {
+						"type": "player",
+						"input": {
+							"sneak": false
+						}
+					}
+				}
+			}
+		}
+	},
+	"rewards": {
+		"function": "lumenfuchs-dummy:item/dummy_attack/release_a"
+	}
+}

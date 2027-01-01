@@ -17,13 +17,13 @@
         {
             "data_pack": {
                 "load": [
-                    "src/lumenfuchs-dummy",
+                    "src",
                     "assets/data_pack"
                 ]
             },
             "resource_pack": {
                 "load": [
-                    "src/lumenfuchs-dummy",
+                    "src",
                     "assets/resource_pack"
                 ]
             }

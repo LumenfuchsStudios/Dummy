@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-15 .. 2026-12-29
+## * AydenTFoxx @ 2025-01-15 .. 2027-01-01
 ## * 
 ## * Executes all actions from the settings panel.
 
@@ -10,24 +10,25 @@
 #? - 201..299 -> RESET (Any)
 #? - 301..399 -> SET/EDIT (Any)
 #?
-#? - 300 -> CONFIRM EDIT (Any)
-#?
 #? - 2001..2999 -> RESET (Appearance)
 #? - 3001..3999 -> EDIT (Appearance)
 #?
+#? - 200 -> SHOW HELP
+#? - 300 -> CONFIRM EDIT (Any)
 #? - 400 -> RESET (First Load)
 #? - 500 -> RESET ALL
 
-#? Multiples of 100 from 100 to 500 are RESERVED action codes (see above)
+#? Multiples of 100 from 100 to 900 are RESERVED action codes (see above)
 #? Multiples of 10 from 0 to 90 are RESERVED for future usage
 
 
 ##? Latest non-Appearance SET/RESET: 326/226 (despawn_under_sunlight)
+##? Latest Appearance SET/RESET: 3096/2026 (material_hurt.right_leg)
 
 
 ## Display error if allow_edit_settings is disabled
 execute if data storage lumenfuchs-dummy:flags { allow_edit_settings: false } \
-		run return run tellraw @s { "translate": "lumenfuchs-dummy.settings.read_only", "fallback": "Settings are read-only in this world.", "color": "red", "hover_event": { "action": "show_text", "value": [ { "translate": "lumenfuchs-dummy.settings.option_revert", "fallback": "Revert? ", "color": "yellow" }, { "translate": "lumenfuchs-dummy.settings.operator_only", "fallback": "(Requires OP)", "color": "red" } ] }, "click_event": { "action": "suggest_command", "command": "/data modify storage lumenfuchs-dummy:flags allow_edit_settings set value true" } }
+		run return run function lumenfuchs-dummy:settings/utils/warn_read_only
 
 
 ## * RESET

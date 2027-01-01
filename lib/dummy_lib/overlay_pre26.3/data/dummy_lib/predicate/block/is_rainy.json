@@ -1,0 +1,22 @@
+{
+	"condition": "all_of",
+	"terms": [
+		{
+			"condition": "reference",
+			"name": "c:location/can_see_sky"
+		},
+		{
+			"condition": "any_of",
+			"terms": [
+				{
+					"condition": "weather_check",
+					"raining": true
+				},
+				{
+					"condition": "weather_check",
+					"thundering": true
+				}
+			]
+		}
+	]
+}

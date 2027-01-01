@@ -19,7 +19,10 @@
     "husk",
     "illusioner",
     "magma_cube",
-    "parched",
+    {
+      "id": "parched",
+      "required": false
+    },
     "phantom",
     "piglin_brute",
     "pillager",

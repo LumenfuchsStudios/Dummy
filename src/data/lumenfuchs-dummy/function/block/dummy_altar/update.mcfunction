@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-05 .. 2025-04-08
+## * AydenTFoxx @ 2025-04-05 .. 2027-01-01
 ## * 
 ## * Updates the Dummy Altar block entity with its behaviors and abilities.
 
@@ -72,7 +72,7 @@ scoreboard players operation @s[scores={ c.dummy=1.. }] c.dummy -= #dummy_lib_ti
 data modify entity @s[scores={ c.dummy=..0 }] response set value true
 
 # Display "active" state
-execute if score @s c.dummy matches ..0 run data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "2" } }
+execute if score @s c.dummy matches ..0 run function lumenfuchs-dummy:block/dummy_altar/utils/set_idle
 
 # Play audio feedback
 execute if score @s c.dummy matches ..0 run playsound block.beacon.activate block @a[distance=..16] ~ ~0.5 ~ 1 0.8

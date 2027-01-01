@@ -2,7 +2,10 @@
     "values": [
         "#chains",
         "#copper",
-        "#copper_chests",
+        {
+            "id": "#copper_chests",
+            "required": false
+        },
         "hopper",
         "lantern",
         "soul_lantern",

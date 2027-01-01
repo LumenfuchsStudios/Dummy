@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-05 .. 2025-04-07
+## * AydenTFoxx @ 2025-04-05 .. 2027-01-01
 ## * 
 ## * Locks all Dummy-like creatures in a paralysis state;
 ## * This paralysis is separate and superseded by Redstone-based paralysis.
@@ -23,7 +23,7 @@ execute unless score @s c.clock matches 1.. run scoreboard players set @s dummy_
 execute unless score @s c.clock matches 1.. run data modify entity @s response set value false
 
 # Display "running" state
-execute unless score @s c.clock matches 1.. run data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "4" } }
+execute unless score @s c.clock matches 1.. run function lumenfuchs-dummy:block/dummy_altar/utils/set_running
 
 
 # Display initial feedback
@@ -72,7 +72,7 @@ execute if score @s c.clock matches 400.. run particle explosion ~ ~0.5 ~ 0.0 0.
 scoreboard players add @s[scores={ c.clock=400.. }] c.dummy 160
 
 # Display "deactivated" state
-execute if score @s c.clock matches 400.. run data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "0" } }
+function lumenfuchs-dummy:block/dummy_altar/utils/set_inactive
 
 
 # Reset clocks

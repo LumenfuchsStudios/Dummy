@@ -5,16 +5,25 @@
     "axolotl",
     "bat",
     "camel",
-    "camel_husk",
+    {
+      "id": "camel_husk",
+      "required": false
+    },
     "cat",
     "chicken",
     "cod",
-    "copper_golem",
+    {
+      "id": "copper_golem",
+      "required": false
+    },
     "cow",
     "donkey",
     "frog",
     "glow_squid",
-    "happy_ghast",
+    {
+      "id": "happy_ghast",
+      "required": false
+    },
     "horse",
     "mooshroom",
     "mule",

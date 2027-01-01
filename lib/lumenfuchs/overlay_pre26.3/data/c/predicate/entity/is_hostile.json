@@ -1,0 +1,28 @@
+{
+  "condition": "any_of",
+  "terms": [
+    {
+      "condition": "entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "#c:hostile"
+      }
+    },
+    {
+      "condition": "entity_properties",
+      "entity": "this",
+      "predicate": {
+        "targeted_entity": {
+          "type": "#c:player_allies"
+        }
+      }
+    },
+    {
+      "condition": "entity_properties",
+      "entity": "this",
+      "predicate": {
+        "nbt": "{ Tags: [ c.is_hostile ] }"
+      }
+    }
+  ]
+}

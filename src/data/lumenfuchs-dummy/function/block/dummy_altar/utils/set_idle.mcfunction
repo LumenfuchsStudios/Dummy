@@ -1,0 +1,1 @@
+data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "2" } }

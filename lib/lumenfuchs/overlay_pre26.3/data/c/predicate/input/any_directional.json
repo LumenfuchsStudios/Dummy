@@ -1,0 +1,21 @@
+{
+  "condition": "any_of",
+  "terms": [
+    {
+      "condition": "reference",
+      "name": "c:input/forward"
+    },
+    {
+      "condition": "reference",
+      "name": "c:input/backward"
+    },
+    {
+      "condition": "reference",
+      "name": "c:input/left"
+    },
+    {
+      "condition": "reference",
+      "name": "c:input/right"
+    }
+  ]
+}

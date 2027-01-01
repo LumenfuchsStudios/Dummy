@@ -1,30 +1,36 @@
 {
 	"pack": {
 		"description": "A mysterious stalker from a foreign realm.",
-		"pack_format": 129,
-		"supported_formats": [57, 129],
-		"min_format": 57,
+		"pack_format": 121,
+		"supported_formats": [56, 129],
+		"min_format": 56,
 		"max_format": 129
 	},
 	"overlays": {
 		"entries": [
 			{
 				"directory": "overlay_pre1.21.5",
-				"formats": [57, 94],
-				"min_format": 57,
-				"max_format": [94, 1]
+				"formats": [56, 61],
+				"min_format": 56,
+				"max_format": 61
+			},
+			{
+				"directory": "overlay_pre1.21.9",
+				"formats": [56, 82],
+				"min_format": 56,
+				"max_format": 82
 			},
 			{
 				"directory": "overlay_pre26.1",
-				"formats": [57, 94],
-				"min_format": 57,
+				"formats": [56, 94],
+				"min_format": 56,
 				"max_format": [94, 1]
 			},
 			{
 				"directory": "overlay_pre26.3",
-				"formats": [57, 121],
-				"min_format": 57,
-				"max_format": 121,
+				"formats": [56, 110],
+				"min_format": 56,
+				"max_format": 110
 			}
 		]
 	}

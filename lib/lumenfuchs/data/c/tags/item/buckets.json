@@ -11,6 +11,9 @@
     "tropical_fish_bucket",
     "axolotl_bucket",
     "tadpole_bucket",
-    "sulfur_cube_bucket"
+    {
+      "id": "sulfur_cube_bucket",
+      "required": false
+    }
   ]
 }

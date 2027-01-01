@@ -12,7 +12,10 @@
     "item",
     "lightning_bolt",
     "ominous_item_spawner",
-    "mannequin",
+    {
+      "id": "mannequin",
+      "required": false
+    },
     "block_display",
     "item_display",
     "text_display",

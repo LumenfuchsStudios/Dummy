@@ -9,7 +9,10 @@
     "goat",
     "iron_golem",
     "llama",
-    "nautilus",
+    {
+      "id": "nautilus",
+      "required": false
+    },
     "panda",
     "piglin",
     "polar_bear",
@@ -17,7 +20,10 @@
     "spider",
     "trader_llama",
     "wolf",
-    "zombie_nautilus",
+    {
+      "id": "zombie_nautilus",
+      "required": false
+    },
     "zombified_piglin"
   ]
 }

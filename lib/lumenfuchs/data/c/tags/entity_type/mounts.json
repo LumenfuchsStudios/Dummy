@@ -1,15 +1,24 @@
 {
     "values": [
         "camel",
-        "camel_husk",
+        {
+            "id": "camel_husk",
+            "required": false
+        },
         "donkey",
         "horse",
         "skeleton_horse",
         "zombie_horse",
         "mule",
         "strider",
-        "nautilus",
-        "zombie_nautilus",
+        {
+            "id": "nautilus",
+            "required": false
+        },
+        {
+            "id": "zombie_nautilus",
+            "required": false
+        },
         "pig",
         "llama",
         "trader_llama"

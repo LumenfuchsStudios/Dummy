@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-05 .. 2025-04-09
+## * AydenTFoxx @ 2025-04-05 .. 2027-01-01
 ## * 
 ## * Deals a large amount of damage to all creatures near the Dummy Altar itself.
 
@@ -8,7 +8,7 @@
 ## INIT
 
 # Display "running" state
-execute unless score @s c.clock matches 1.. run data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "4" } }
+execute unless score @s c.clock matches 1.. run function lumenfuchs-dummy:block/dummy_altar/utils/set_running
 
 # Set light
 execute unless score @s c.clock matches 1.. if block ~ ~1 ~ #air run tag @s add lumenfuchs-dummy.dummy_altar.spawn_light
@@ -67,7 +67,7 @@ scoreboard players set @s c.dummy 720
 data modify entity @s response set value false
 
 # Display "deactivated" state
-data modify entity @n[type=block_display, tag=lumenfuchs-dummy.entity.dummy_altar, distance=..1.1] block_state set value { id: "respawn_anchor", properties: { charges: "0" } }
+function lumenfuchs-dummy:block/dummy_altar/utils/set_inactive
 
 
 # Remove trigger

@@ -5,12 +5,18 @@
         "horse",
         "llama",
         "mule",
-        "nautilus",
+        {
+            "id": "nautilus",
+            "required": false
+        },
         "parrot",
         "skeleton_horse",
         "trader_llama",
         "wolf",
         "zombie_horse",
-        "zombie_nautilus"
+        {
+            "id": "zombie_nautilus",
+            "required": false
+        }
     ]
 }

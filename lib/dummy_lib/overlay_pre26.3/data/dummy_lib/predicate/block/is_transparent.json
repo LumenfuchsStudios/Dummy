@@ -1,0 +1,7 @@
+{
+    "condition": "inverted",
+    "term": {
+        "condition": "reference",
+        "name": "dummy_lib:block/is_solid"
+    }
+}

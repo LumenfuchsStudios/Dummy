@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-11 .. 2026-12-30
+## * AydenTFoxx @ 2025-01-11 .. 2027-01-01
 ## * 
 ## * Initializes features required for the proper functioning of the datapack.
 
@@ -9,9 +9,7 @@
 execute unless entity @n[type=player] run return run schedule function lumenfuchs-dummy:core/load 20t
 
 # Display join message
-execute unless data storage lumenfuchs-dummy:flags { first_load_true: true } run tellraw @a { "translate": "lumenfuchs-dummy.intro.init", "fallback": "%s has joined the world.", "color": "yellow", "with": [ { "translate": "advancements.lumenfuchs-dummy.the_dummy.title", "fallback": "The Dummy", "color": "black" } ], "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.intro.init.info", "fallback": "First time here? Try running %s for a start!", "with": [ { "text": "/function lumenfuchs-dummy:help", "color": "yellow" } ] } }, "click_event": { "action": "suggest_command", "command": "/trigger lumenfuchs-dummy.settings set 200" } }
-
-execute if data storage lumenfuchs-dummy:flags { first_load_true: true } unless data storage lumenfuchs-dummy:flags { first_load: true } run tellraw @a { "translate": "lumenfuchs-dummy.intro.reload", "fallback": "Hello again.", "color": "yellow", "hover_event": { "action": "show_text", "value": { "translate": "lumenfuchs-dummy.intro.reload.info", "fallback": "Your datapack got updated! Click here for a list of latest changes." } }, "click_event": { "action": "open_url", "url": "https://github.com/LumenfuchsStudios/Dummy/blob/main/docs/CHANGELOG.md" } }
+function lumenfuchs-dummy:core/utils/display_intro
 
 # Initialize tick schedule
 schedule function lumenfuchs-dummy:core/tick_2t 2t replace

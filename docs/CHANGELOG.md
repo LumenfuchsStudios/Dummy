@@ -8,7 +8,7 @@ Legend:
 > 🔺 Enhancement  
 > 🔧 Technical
 
-## v2.1.0 - [UNRELEASED]
+## v2.1.0 - 2027-01-02
 
 ### Codename: `Mimickry`
 

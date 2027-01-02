@@ -224,8 +224,9 @@ Purity is typically gained by defeating Dummies (but not Seekers!), and may be l
 
 Purity is capped from -20 (negative max) to 20 (positive max), and cannot be reset except via commands:
 
-> `/scoreboard players reset @s lumenfuchs-dummy.purity` to reset your own Purity score
-> `/scoreboard players reset @a lumenfuchs-dummy.purity` to reset *all* online players' Purity scores
+> `/scoreboard players reset @s lumenfuchs-dummy.purity` to reset your own Purity score;  
+> `/scoreboard players reset @a lumenfuchs-dummy.purity` to reset *all* online players' Purity scores.
+> 
 > See the [Minecraft Wiki page](https://minecraft.wiki/w/Commands/scoreboard#Players_commands) on the `/scoreboard` command for its full syntax and uses.
 
 #### dummy.lock_purity (Default: `false`)

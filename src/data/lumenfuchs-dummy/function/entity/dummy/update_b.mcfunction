@@ -1,13 +1,10 @@
-## * AydenTFoxx @ 2025-01-13 .. 2026-12-29
+## * AydenTFoxx @ 2025-01-13 .. 2027-01-01
 ## * 
 ## * Updates the Dummy with its unique behavior.
 
 
-## Break free of stunlock at a chance
-execute if predicate dummy_lib:block/dummy_stunlock unless block ~ ~ ~ redstone_block if data storage lumenfuchs-dummy:flags { dummy: { griefing: 1b } } if predicate c:random/1 run return run setblock ~ ~ ~ fire destroy
-
 ## Ignore if current block is a Redstone Torch or Block.
-execute if predicate dummy_lib:block/dummy_stunlock run return fail
+execute if predicate dummy_lib:block/dummy_stunlock run return run function lumenfuchs-dummy:entity/dummy/events/stunlock
 
 ## Ignore if on paralysis
 execute if entity @s[tag=dummy_lib.dummy.paralysis] run return fail
@@ -23,13 +20,13 @@ execute as @a[tag=!lumenfuchs-dummy.player.purity, distance=..64] at @s if block
 # Teleport if stared at
 scoreboard players add @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity 1
 
-execute if score @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity matches 120..600 \
+$execute if score @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity matches 120..600 \
         if predicate c:random/50 \
-        at @p[tag=!lumenfuchs-dummy.player.purity, distance=..128] \
+        at @p[tag=!lumenfuchs-dummy.player.purity, distance=..$(stalk_player_distance)] \
         run function lumenfuchs-dummy:entity/dummy/events/special/warp_behind_player
 
-execute if score @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity matches 800.. \
-        at @p[tag=!lumenfuchs-dummy.player.purity, distance=..128] \
+$execute if score @s[tag=lumenfuchs-dummy.dummy.looked_at] lumenfuchs-dummy.purity matches 800.. \
+        at @p[tag=!lumenfuchs-dummy.player.purity, distance=..$(stalk_player_distance)] \
         run function lumenfuchs-dummy:entity/dummy/events/special/warp_behind_player
 
 scoreboard players reset @s[tag=!lumenfuchs-dummy.dummy.looked_at, scores={ lumenfuchs-dummy.purity=1.. }] lumenfuchs-dummy.purity

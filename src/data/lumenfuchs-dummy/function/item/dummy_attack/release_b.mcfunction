@@ -1,9 +1,10 @@
-## * AydenTFoxx @ 2025-03-05 .. 2026-12-25
+## * AydenTFoxx @ 2025-03-05 .. 2027-01-01
 ## * 
 ## * Executes an AoE Dummy blast a few blocks ahead of the player.
 ## ? This variant deals damage to all creatures around the target position.
 
 # Merry Krismas buff!
+# And a New Year buff AND nerf! (attack is weaker but is now only limited by distance)
 
 
 # Revoke trigger
@@ -13,14 +14,14 @@ advancement revoke @s only lumenfuchs-dummy:internal/dummy_blast/release_b
 tag @s add lumenfuchs-dummy.player.dummy_attack
 
 # Ignore if no valid target nearby
-execute anchored eyes positioned ^ ^ ^4 unless entity @n[type=!#c:technical, tag=!lumenfuchs-dummy.player.dummy_attack, tag=!lumenfuchs-dummy.player.purity, distance=..7.5] \
+execute anchored eyes positioned ^ ^ ^4 unless entity @n[type=!#c:technical, tag=!lumenfuchs-dummy.player.dummy_attack, tag=!lumenfuchs-dummy.player.purity, distance=..8] \
 		unless entity @n[type=interaction, tag=dummy_lib.entity, distance=..8] \
 		run return run function lumenfuchs-dummy:item/dummy_attack/__fail
 
 
 # Damage mob
-execute anchored eyes positioned ^ ^ ^4 as @n[type=!#c:technical, type=!player, distance=..7.5, limit=8] \
-		run damage @s 10 sonic_boom by @p
+execute anchored eyes positioned ^ ^ ^4 as @e[type=!#c:technical, type=!player, distance=..8] \
+		run damage @s 8 sonic_boom by @p
 
 # Damage Dummy
 execute anchored eyes positioned ^ ^ ^4 as @n[type=interaction, tag=dummy_lib.entity, distance=..8, limit=4] at @s \
@@ -31,8 +32,8 @@ execute anchored eyes positioned ^ ^ ^4 as @n[type=interaction, tag=dummy_lib.en
 execute anchored eyes positioned ^ ^ ^4 run particle soul_fire_flame ~ ~1.2 ~ 0.3 0.5 0.3 0.06 16 force
 execute anchored eyes positioned ^ ^ ^4 run particle flash{color:16777215} ~ ~ ~ 0.0 0.0 0.0 1 1 force
 
-execute anchored eyes positioned ^ ^ ^4 at @n[type=!#c:technical, type=!player, distance=..7.5, limit=8] run particle large_smoke ~ ~0.8 ~ 0.15 0.3 0.15 0.05 16
-execute anchored eyes positioned ^ ^ ^4 at @n[type=!#c:technical, type=!player, distance=..7.5, limit=8] run particle explosion ~ ~1 ~ 0.0 0.0 0.0 1 1 force
+execute anchored eyes positioned ^ ^ ^4 at @e[type=!#c:technical, type=!player, distance=..8] run particle large_smoke ~ ~0.8 ~ 0.15 0.3 0.15 0.05 16
+execute anchored eyes positioned ^ ^ ^4 at @e[type=!#c:technical, type=!player, distance=..8] run particle explosion ~ ~1 ~ 0.0 0.0 0.0 1 1 force
 
 
 # Play audio feedback
@@ -63,7 +64,7 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
 tag @s remove lumenfuchs-dummy.player.dummy_attack
 
 # Remove Purity
-execute if predicate c:random/20 run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity with entity @s
+execute if predicate c:random/20 run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity
 
 execute anchored eyes positioned ^ ^ ^4 at @e[type=!#c:technical, type=!player, distance=..3, limit=4] at @s if predicate c:random/25 \
-	run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity with entity @s
+	run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity

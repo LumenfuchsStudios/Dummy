@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-08 .. 2026-12-29
+## * AydenTFoxx @ 2025-04-08 .. 2027-01-01
 ## * 
 ## * Performs a long ritual for a Dummy Altar's activation.
 ## * A standard showcase of Yannah/Ayden's flashy tastes.
@@ -21,7 +21,7 @@ scoreboard players operation @s c.clock += #dummy_lib_tick_rate_b c.dummy
 
 
 # Ro ta te
-rotate @s ~10 ~
+tp @s ~ ~ ~ ~10 ~
 
 
 # Lock interaction

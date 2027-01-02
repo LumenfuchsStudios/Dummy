@@ -1,9 +1,12 @@
-## * AydenTFoxx @ 2025-01-28 .. 2026-12-30
+## * AydenTFoxx @ 2025-01-28 .. 2027-01-01
 ## * 
 ## * Upgrades the datapack's version to the latest, then forces a "reload" of its settings.
 
 
 ## # COMPATIBILITY FIXES
+
+# Skipping pre-2.1.0 (v10 and below) fixes as they are unable to be triggered :(
+
 
 ## # UPGRADE
 

@@ -27,6 +27,7 @@
                     "assets/resource_pack"
                 ]
             }
-        }
+        },
+        "beet_plugins.copy_mcmeta"
     ]
 }

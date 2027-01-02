@@ -63,7 +63,7 @@ execute if data storage lumenfuchs-dummy:flags { dummy: { purity: true } } \
 tag @s remove lumenfuchs-dummy.player.dummy_attack
 
 # Remove Purity
-execute if predicate c:random/10 run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity with entity @s
+execute if predicate c:random/10 run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity
 
 execute anchored eyes positioned ^ ^ ^4 if entity @n[type=!#c:technical, tag=!lumenfuchs-dummy.player.dummy_attack, tag=!lumenfuchs-dummy.player.purity, distance=..4.5] if predicate c:random/50 \
-	run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity with entity @s
+	run function lumenfuchs-dummy:entity/dummy/utils/revoke_purity

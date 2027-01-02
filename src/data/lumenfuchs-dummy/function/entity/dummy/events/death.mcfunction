@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-14 .. 2026-12-29
+## * AydenTFoxx @ 2025-01-14 .. 2027-01-01
 ## * 
 ## * Pauses the Dummy for a moment then removes it.
 
@@ -26,7 +26,7 @@ execute if score @s[tag=lumenfuchs-dummy.entity.mimic, tag=!lumenfuchs-dummy.dum
 ## LOOP
 
 # R O T A T E
-rotate @s ~20 ~
+tp @s ~ ~ ~ ~20 ~
 
 # Display visual feedback
 particle large_smoke ^ ^0.5 ^0.5 0.0 0.2 0.0 0.01 4 force

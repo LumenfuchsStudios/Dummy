@@ -3,7 +3,10 @@
     "#c:boss",
     "blaze",
     "bogged",
-    "creaking",
+    {
+      "id": "creaking",
+      "required": false
+    },
     "creeper",
     "elder_guardian",
     "endermite",

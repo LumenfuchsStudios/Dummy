@@ -3,6 +3,8 @@
     "#c:mounts",
     "#c:tameable",
     "#c:golems",
-    "player"
+    "player",
+    "villager",
+    "wandering_trader"
   ]
 }

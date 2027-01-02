@@ -1,0 +1,38 @@
+{
+    "type": "entity",
+    "pools": [
+        {
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "value": "lumenfuchs-dummy:item/seeker_spawn_egg"
+                }
+            ],
+            "rolls": 1
+        },
+        {
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "value": "lumenfuchs-dummy:item/cleanser",
+                    "quality": 5,
+                    "weight": 1
+                },
+                {
+                    "type": "tag",
+                    "name": "lumenfuchs-dummy:dummy_material",
+                    "expand": true,
+                    "quality": -1,
+                    "weight": 2
+                }
+            ],
+            "rolls": 1,
+            "bonus_rolls": {
+                "type": "uniform",
+                "min": 0.0,
+                "max": 1.0
+            }
+        }
+    ],
+    "random_sequence": "lumenfuchs-dummy:seeker_eg"
+}

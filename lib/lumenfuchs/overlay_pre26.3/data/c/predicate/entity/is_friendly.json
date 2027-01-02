@@ -12,7 +12,11 @@
       "condition": "entity_properties",
       "entity": "this",
       "predicate": {
-        "nbt": "{ Tags: [ c.is_friendly ] }"
+        "entity_tags": {
+          "any_of": [
+            "c.is_friendly"
+          ]
+        }
       }
     }
   ]

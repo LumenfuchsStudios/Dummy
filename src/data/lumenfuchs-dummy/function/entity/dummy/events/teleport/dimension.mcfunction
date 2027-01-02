@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-03-02 .. 2026-12-29
+## * AydenTFoxx @ 2025-03-02 .. 2027-01-01
 ## * 
 ## * Tunnels through all non-unbreakable terrain until the Dummy hits the Void.
 ## * Used whenever the Dummy is stuck in a dimension where no other player is present.
@@ -19,7 +19,7 @@ function lumenfuchs-dummy:entity/dummy/events/teleport/_prepare
 
 
 # Rotate self
-rotate @s ~15 ~
+tp @s ~ ~ ~ ~15 ~
 
 
 # Display (initial) audiovisual feedback

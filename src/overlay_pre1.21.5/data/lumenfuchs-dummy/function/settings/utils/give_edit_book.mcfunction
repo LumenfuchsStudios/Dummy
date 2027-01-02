@@ -5,7 +5,7 @@
 
 $give @s writable_book[ \
 	item_name='{ "translate": "item.lumenfuchs-dummy.settings_book", "fallback": "Write me!" }', \
-	lore=[ '{ "translate": "item.lumenfuchs-dummy.settings_book.lore", "fallback": "Editing setting \"%s\"", "italic": false, "color": "gray", "with": [ { "text": "dummy.$(setting)", "italic": false, "color": "white" } ] }' ], \
+	lore=[ '{ "translate": "item.lumenfuchs-dummy.settings_book.lore", "fallback": "Editing setting \\"%s\\"", "italic": false, "color": "gray", "with": [ { "text": "dummy.$(setting)", "italic": false, "color": "white" } ] }' ], \
 	rarity=uncommon, \
 	enchantment_glint_override=true, \
 	custom_data={ \

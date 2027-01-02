@@ -136,6 +136,4 @@ execute unless data storage lumenfuchs-dummy:flags dummy.ambience_target_pitch r
 
 
 ## * Sync defaults with DummyLib
-data modify storage dummy_lib:config dummy set from storage lumenfuchs-dummy:flags dummy
-
-execute as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material
+function lumenfuchs-dummy:core/utils/update_config

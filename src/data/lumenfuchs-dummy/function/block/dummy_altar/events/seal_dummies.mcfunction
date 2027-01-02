@@ -53,28 +53,33 @@ scoreboard players reset @s[scores={ dummy_lib.momentum=160.. }] dummy_lib.momen
 
 ## END
 
-# Remove tags (& trigger)
-execute if score @s c.clock matches 400.. run tag @e[type=interaction, tag=dummy_lib.entity, tag=dummy_lib.dummy.paralysis, distance=..512] remove dummy_lib.dummy.paralysis
+# Ignore until end
+execute unless score @s c.clock matches 400.. run return 0
 
-execute if score @s c.clock matches 400.. run tag @s remove lumenfuchs-dummy.dummy_altar.seal_dummies
+# Remove tags (& trigger)
+tag @e[type=interaction, tag=dummy_lib.entity, tag=dummy_lib.dummy.paralysis, distance=..512] remove dummy_lib.dummy.paralysis
+
+tag @s remove lumenfuchs-dummy.dummy_altar.seal_dummies
 
 
 # Remove light
-execute if score @s[tag=lumenfuchs-dummy.dummy_altar.spawn_light] c.clock matches 400.. if block ~ ~1 ~ light run setblock ~ ~1 ~ air
-execute if score @s[tag=lumenfuchs-dummy.dummy_altar.spawn_light] c.clock matches 400.. run tag @s remove lumenfuchs-dummy.dummy_altar.spawn_light
+execute if entity @s[tag=lumenfuchs-dummy.dummy_altar.spawn_light] if block ~ ~1 ~ light run setblock ~ ~1 ~ air
+
+tag @s[tag=lumenfuchs-dummy.dummy_altar.spawn_light] remove lumenfuchs-dummy.dummy_altar.spawn_light
+
 
 # Display final feedback
-execute if score @s c.clock matches 400.. run playsound block.beacon.deactivate block @a[distance=..16] ~ ~0.5 ~ 1 0.8
-execute if score @s c.clock matches 400.. run particle explosion ~ ~0.5 ~ 0.0 0.0 0.0 1 1 force
+playsound block.beacon.deactivate block @a[distance=..16] ~ ~0.5 ~ 1 0.8
+particle explosion ~ ~0.5 ~ 0.0 0.0 0.0 1 1 force
 
 
 # Set cooldown
-scoreboard players add @s[scores={ c.clock=400.. }] c.dummy 160
+scoreboard players add @s c.dummy 160
 
 # Display "deactivated" state
 function lumenfuchs-dummy:block/dummy_altar/utils/set_inactive
 
 
 # Reset clocks
-scoreboard players reset @s[scores={ c.clock=400.. }] dummy_lib.momentum
-scoreboard players reset @s[scores={ c.clock=400.. }] c.clock
+scoreboard players reset @s dummy_lib.momentum
+scoreboard players reset @s c.clock

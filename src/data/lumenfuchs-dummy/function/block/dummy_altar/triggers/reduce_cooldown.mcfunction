@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-04-05 .. 2026-12-25
+## * AydenTFoxx @ 2025-04-05 .. 2027-01-01
 ## * 
 ## * Lowers the Dummy Altar's ability cooldown.
 
@@ -40,5 +40,5 @@ function lumenfuchs-dummy:block/dummy_altar/triggers/swing_arm
 
 # Remove item
 execute if items entity @s[gamemode=!creative] weapon.mainhand glowstone_dust run return run clear @s glowstone_dust 1
-execute if items entity @s[gamemode=!creative] weapon.mainhand glowstone run return run clear @s glowstone_dust 1
+execute if items entity @s[gamemode=!creative] weapon.mainhand glowstone run return run clear @s glowstone 1
 execute if items entity @s[gamemode=!creative] weapon.mainhand sugar run return run clear @s sugar 1

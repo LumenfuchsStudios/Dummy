@@ -7,10 +7,10 @@
     "version": "2.1.0",
     "data_pack": {
         "zipped": true,
-        "name": "lumenfuchs_dummy_v2.1.0-26.3+"
+        "name": "lumenfuchs_dummy_v2.1.0-1.21+"
     },
     "resource_pack": {
         "zipped": true,
-        "name": "RESOURCES_lumenfuchs_dummy_v2.1.0-26.3+"
+        "name": "lang.lumenfuchs_dummy_v2.1.0"
     }
 }

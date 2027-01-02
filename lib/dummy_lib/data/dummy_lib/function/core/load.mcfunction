@@ -20,8 +20,8 @@ scoreboard objectives add dummy_lib.momentum dummy { "text": "Momentum", "color"
 execute unless score #dummy_lib_guid c.guid matches 1.. \
 	run scoreboard players set #dummy_lib_guid c.guid 1
 
-#! DEPRECATED (since: v2.1.0)
 # Initialize custom tick rate
+#! DEPRECATED since v2.1.0
 scoreboard players set #dummy_lib_tick_rate_a c.dummy 1
 scoreboard players set #dummy_lib_tick_rate_b c.dummy 2
 

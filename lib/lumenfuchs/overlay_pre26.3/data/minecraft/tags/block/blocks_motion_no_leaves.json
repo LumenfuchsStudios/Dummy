@@ -130,7 +130,10 @@
         "cracked_polished_blackstone_bricks",
         "crafter",
         "crafting_table",
-        "creaking_heart",
+        {
+            "id": "creaking_heart",
+            "required": false
+        },
         "crimson_nylium",
         "crying_obsidian",
         "cut_copper",
@@ -255,7 +258,10 @@
         "oxidized_copper_grate",
         "oxidized_cut_copper",
         "packed_mud",
-        "pale_moss_block",
+        {
+            "id": "pale_moss_block",
+            "required": false
+        },
         "pearlescent_froglight",
         "pink_stained_glass",
         "pink_stained_glass_pane",

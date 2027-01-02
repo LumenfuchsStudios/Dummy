@@ -1,0 +1,49 @@
+{
+    "type": "crafting_shaped",
+    "key": {
+        "c": {
+            "item": "crying_obsidian"
+        },
+        "g": {
+            "item": "glowstone"
+        },
+        "d": {
+            "tag": "lumenfuchs-dummy:dummy_material"
+        },
+        "E": [
+            {
+                "item": "nether_star"
+            },
+            {
+                "item": "dragon_breath"
+            },
+            {
+                "item": "echo_shard"
+            }
+        ]
+    },
+    "pattern": [
+        "cdc",
+        "gEg",
+        "cdc"
+    ],
+    "result": {
+        "id": "vex_spawn_egg",
+        "components": {
+            "item_name": "{ \"translate\": \"item.lumenfuchs-dummy.dummy_altar\", \"fallback\": \"Dummy Altar\" }",
+            "rarity": "epic",
+            "lore": [
+                "{ \"translate\": \"item.lumenfuchs-dummy.dummy_altar.lore\", \"fallback\": \"A powerful aura emanates from within.\", \"color\": \"gray\", \"italic\": false }"
+            ],
+            "enchantment_glint_override": true,
+            "entity_data": {
+                "id": "marker",
+                "Tags": [
+                    "lumenfuchs-dummy.dummy_altar.vessel"
+                ]
+            }
+        }
+    },
+    "category": "misc",
+    "group": "lumenfuchs-dummy:dummy_altar"
+}

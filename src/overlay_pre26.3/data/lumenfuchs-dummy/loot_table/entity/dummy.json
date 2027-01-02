@@ -1,0 +1,92 @@
+{
+    "type": "entity",
+    "pools": [
+        {
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "value": "lumenfuchs-dummy:item/cleanser",
+                    "quality": 5,
+                    "weight": 2
+                },
+                {
+                    "type": "loot_table",
+                    "value": "lumenfuchs-dummy:item/seeker_spawn_egg",
+                    "quality": 3,
+                    "weight": 3
+                },
+                {
+                    "type": "loot_table",
+                    "value": "lumenfuchs-dummy:item/dummy_spawn_egg",
+                    "quality": 2,
+                    "weight": 4
+                },
+                {
+                    "type": "tag",
+                    "name": "lumenfuchs-dummy:dummy_material",
+                    "expand": true,
+                    "quality": 0,
+                    "weight": 5
+                },
+                {
+                    "type": "empty",
+                    "quality": -1,
+                    "weight": 8
+                }
+            ],
+            "rolls": 1,
+            "bonus_rolls": {
+                "type": "uniform",
+                "min": 0,
+                "max": 2
+            }
+        },
+        {
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "value": "lumenfuchs-dummy:item/void_shard",
+                    "quality": 5,
+                    "weight": 1
+                },
+                {
+                    "type": "empty",
+                    "quality": -1,
+                    "weight": 5
+                }
+            ],
+            "rolls": {
+                "type": "uniform",
+                "min": 1,
+                "max": 2
+            },
+            "bonus_rolls": {
+                "type": "uniform",
+                "min": 0,
+                "max": 1
+            },
+            "conditions": [
+                {
+                    "condition": "any_of",
+                    "terms": [
+                        {
+                            "condition": "entity_properties",
+                            "entity": "this",
+                            "predicate": {
+                                "nbt": "{ Tags: [ lumenfuchs-dummy.entity.dummy ] }"
+                            }
+                        },
+                        {
+                            "condition": "entity_properties",
+                            "entity": "this",
+                            "predicate": {
+                                "entity_type": "player"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "random_sequence": "lumenfuchs-dummy:dummy_eg"
+}

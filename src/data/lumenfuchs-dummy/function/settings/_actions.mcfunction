@@ -52,8 +52,8 @@ execute if entity @s[scores={ lumenfuchs-dummy.settings=2024 }] run data modify 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=2025 }] run data modify storage lumenfuchs-dummy:flags dummy.material_hurt.left_leg set value red_concrete
 execute if entity @s[scores={ lumenfuchs-dummy.settings=2026 }] run data modify storage lumenfuchs-dummy:flags dummy.material_hurt.right_leg set value red_concrete
 
-execute if entity @s[scores={ lumenfuchs-dummy.settings=2010..2016 }] run data modify storage dummy_lib:config dummy set from storage lumenfuchs-dummy:flags dummy
-execute if entity @s[scores={ lumenfuchs-dummy.settings=2020..2026 }] run data modify storage dummy_lib:config dummy set from storage lumenfuchs-dummy:flags dummy
+execute if entity @s[scores={ lumenfuchs-dummy.settings=2010..2016 }] run function lumenfuchs-dummy:core/utils/update_config
+execute if entity @s[scores={ lumenfuchs-dummy.settings=2020..2026 }] run function lumenfuchs-dummy:core/utils/update_config
 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=2010..2016 }] as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material
 execute if entity @s[scores={ lumenfuchs-dummy.settings=2020..2026 }] as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material
@@ -133,7 +133,7 @@ execute as @s[scores={ lumenfuchs-dummy.settings=302 }] run function lumenfuchs-
 execute as @s[scores={ lumenfuchs-dummy.settings=303 }] run function lumenfuchs-dummy:settings/harm_on_touch
 execute as @s[scores={ lumenfuchs-dummy.settings=304 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "attack_player", value: 304, name: "Violence" }
 
-execute as @s[scores={ lumenfuchs-dummy.settings=307 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "freeze_when_stared", value: 307, name: "Weeping" }
+execute as @s[scores={ lumenfuchs-dummy.settings=307 }] run function lumenfuchs-dummy:settings/weeping
 execute as @s[scores={ lumenfuchs-dummy.settings=317 }] run function lumenfuchs-dummy:settings/utils/toggle_boolean { id: "drop_loot", value: 317, name: "Dummy Loot" }
 
 execute if entity @s[scores={ lumenfuchs-dummy.settings=301..304 }] run return run function lumenfuchs-dummy:settings/menu/behavior with storage lumenfuchs-dummy:flags dummy

@@ -4,8 +4,12 @@
             "trigger": "player_interacted_with_entity",
             "conditions": {
                 "entity": {
-                    "type": "interaction",
-                    "nbt": "{ Tags: [ lumenfuchs-dummy.entity.dummy_altar ] }"
+                    "entity_type": "interaction",
+                    "entity_tags": {
+                        "any_of": [
+                            "lumenfuchs-dummy.entity.dummy_altar"
+                        ]
+                    }
                 },
                 "player": {
                     "equipment": {

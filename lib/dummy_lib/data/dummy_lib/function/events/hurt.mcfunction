@@ -1,4 +1,4 @@
-## * AydenTFoxx @ 2025-01-14 .. 2026-12-29
+## * AydenTFoxx @ 2025-01-14 .. 2027-01-01
 ## * 
 ## * Simulates the dummy entity taking damage.
 
@@ -17,7 +17,7 @@ execute if entity @s[tag=dummy_lib.dummy.is_dead] run return fail
 
 # Display audiovisual feedback
 execute unless entity @s[tag=dummy_lib.dummy.is_dead] run playsound entity.generic.hurt neutral @a[distance=..16] ~ ~ ~
-$execute unless entity @s[tag=dummy_lib.dummy.is_dead] run particle block{ block_state: { id: $(torso) } } ~ ~1 ~ 0.0 0.0 0.0 1.0 12
+$execute unless entity @s[tag=dummy_lib.dummy.is_dead] run particle block{ block_state: { id: $(torso), Name: $(torso) } } ~ ~1 ~ 0.0 0.0 0.0 1.0 12
 
 
 # Prepare data
@@ -63,6 +63,9 @@ data remove storage dummy_lib:temp hurt
 
 # Add tag
 tag @s add dummy_lib.dummy.is_hurt
+
+# Reset limbs
+function dummy_lib:physics/reset_limbs
 
 # Remove trigger
 data remove entity @s attack

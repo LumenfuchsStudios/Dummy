@@ -26,7 +26,7 @@ $tellraw @s [ \
 
 
 # Update DummyLib config
-data modify storage dummy_lib:config dummy set from storage lumenfuchs-dummy:flags dummy
+function lumenfuchs-dummy:core/utils/update_config
 
 # Reset materials
 execute as @e[type=interaction, tag=dummy_lib.entity, tag=!dummy_lib.dummy.is_hurt] at @s run function dummy_lib:utils/reset_material

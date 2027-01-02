@@ -4,7 +4,7 @@
 
 
 # Display visual feedback
-execute if entity @s[type=interaction] run particle poof ~ ~ ~ 0.15 0.3 0.15 0.01 32
+particle poof ~ ~ ~ 0.15 0.3 0.15 0.01 8
 
 
 # Remove limbs

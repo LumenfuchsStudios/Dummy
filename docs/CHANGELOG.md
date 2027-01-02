@@ -12,8 +12,8 @@ Legend:
 
 ### Codename: `Mimickry`
 
-> [!WARN]  
-> This release brings major internal changes, and may break compatibility with existing packs or anything relying on the old function hierarchy.
+> [!WARNING]  
+> This release brings critical internal changes, and may not be compatible with all worlds from v2.0.1 or prior.
 >
 > For more details, see [Upgrading to v2.1.0](./upgrading/v2.1.0.md).
 
@@ -23,33 +23,35 @@ Legend:
 <!-- Totally irrelevant changelog ahead, not much changed this release. ;) -->
 
 * ✳️ Changed license from MIT to Apache 2.0 for all subsequent versions; Earlier releases (v2.0.1 and before) are still licensed under MIT.
-* ✳️ Reintroduced version overlays! *Lumenfuchs' Dummy* is now not only compatible with all of its historical versions (i.e. Minecraft 1.21.2 to 1.21.8), but *all* versions between `1.21` and `26.4.1`!
-  * In practice, this means you can finally play *Lumenfuchs' Dummy* with your favorite 1.21.1 modpack. Enjoy! :D
-  * To be more thorough, the following Minecraft versions received **full** support as of v2.1.0:
+* ✳️ Reintroduced version overlays! *Lumenfuchs' Dummy* now boasts the highest compatibility range in all of its history, being compatible with *all* Minecraft versions between `1.21` and `26.4.1`! :0
+  * In practice, this means you can finally play *Lumenfuchs' Dummy* with your favorite `1.21.1`-era modpack! Enjoy. :D
+  * To be more thorough, the following Minecraft versions have received **full** support as of v2.1.0:
     * Minecraft 1.21.x (1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11)
-    * Minecraft 26.x (26.1, 26.2, 26.3)
-  * That's the largest range of supported Minecraft versions in all of *Lumenfuchs' Dummy*'s history! (and by a large margin!)
-* 🐛 Fixed Dummy taking 9 total damage from being hurt by the Cleanser when about to attack a player, instead of the intended 8 damage.
-  * Not that big of a bug, but hey, we were squashing 'em all in this update!
-* 🐛 Fixed DummyLib entities taking knockback from the wrong player in multiplayer.
-* 🐛 Fixed DummyLib entities reacting to the wrong player's attack when hurt in multiplayer (e.g. by triggering the Cleanser's effect if a closer player was holding it, not the attacker themselves)
-* 🐛 Fixed outdated link to this changelog in the update message. Oops!
+    * Minecraft 26.x (26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1)
+  * Snapshots in-between supported versions have been accounted on a best-effort basis, but are *not* officially supported.
+* 🐛 Fixed Dummy taking 9 total damage from being hurt by the Cleanser when about to attack a player, instead of 8 damage as intended.
+  * Not that big of a bug, but hey, we were squashing 'em all with this update!
+* 🐛 Fixed DummyLib entities taking knockback from the closest player in multiplayer, instead of the actual attacking player.
+* 🐛 Fixed DummyLib entities using the closest player for reacting to attack effects (e.g. triggering the Cleanser's bonus damage), instead of the player who actually attacked them.
+* 🐛 Fixed an outdated link to this changelog file within the in-game update message. Oops!
 * 🐛 Fixed Glowstone block not being consumed when used to reduce a Dummy Altar's cooldown.
 * 🐛 Fixed Echo Shards not being consumed when used to trigger a certain Dummy Altar ability.
-* 🐛 Fixed Dummies and Seekers rotating each other's limbs even if they didn't own it.
+* 🐛 Fixed Dummies and Seekers rotating each other's limbs even if they didn't own that limb.
 * ⭐ "Added" Mimics, aggressive foes with much deadlier damage, but greatly reduced durability.
   * Has a 10% chance to replace any Dummy spawn, natural or otherwise (configuration coming soon:tm:)
   * Is faster than a Seeker, with the largest on-contact damage of all three entities (at a whopping 6 damage per hit).
   * Does not stop when stared at, even when "Weeping Dummy" is enabled.
   * Has very little health, but drops nothing when killed. Beware!
     * A Mimic-exclusive drop is planned, but not yet implemented :(
+  * Those who have been observing the changelogs know Mimics are an old feature given new life. Say hi to them if you ever spot one in the wild! Or... don't, if you'd rather stay in one piece.
 * ⭐ Dummies who are observed for too long can now perform a host of special tricks:
   * Teleport behind the player, typically followed up by charging an attack (if enabled);
-  * Teleport above the player, dealing at least one damage (separately from its usual thorns damage)
+  * Teleport above the player, dealing at least one damage (separately from its usual thorns damage);
   * Convert into a False Mimic, granting the Dummy some of the Mimic's traits while still keeping its usual health and teleporting abilities.
     * Unlike true Mimics, False Mimics still drop Dummy loot as usual.
-* ⭐ Added separate loot tables for all unique items. No longer shall one grind the Dummy hoping for a Cleanser just to playtest the datapack.
-* ⭐ Added separate loot table for the Seeker, with a guaranteed Seeker Spawn Egg and higher odds of dropping a Cleanser.
+* ⭐ Added separate loot tables for (almost) all unique items. No longer shall one grind the Dummy hoping for a Cleanser just to playtest the datapack.
+  * As of v2.1.0, the Dummy Altar Map is the only item to not have its own loot table.
+* ⭐ Added separate loot table for the Seeker, with a guaranteed Seeker Spawn Egg and higher odds of dropping the Cleanser.
 * ⭐ Hurting a Dummy or Mimic now deals a small thorns damage to the attacker. Guess the Dummy's finally realized what Thorns was actually meant for.
   * As with previous on-hit features, this is guaranteed to only trigger for the *actual* attacker in multiplayer, thanks to recent internal changes to the Dummy's engine (DummyLib). Neat!
 * ⭐ Stun-locked Dummies (and Mimics) now have a small chance every tick to "break free", replacing the offending block with fire. As of current, the following requirements must be met for this to occur:
@@ -65,6 +67,7 @@ Legend:
 * 🔺 Reduced default values for certain Dummy settings:
   * "Dummy Staring Distance": 128 -> 32 blocks
   * "Dummy Stalking Distance": 512 -> 64 blocks
+  * Don't worry, the Dummy is still just as capable of stalking you from several chunks afar! Existing worlds will not have these settings changed unless manually reset by the user :)
 * 🔺 Increased distance for the Dummy Altar's activation rite from 4 to 8 blocks.
 * 🔺 The Dummy Altar's structure can now be made of obsidian, in account of recent changes to the `#lumenfuchs-dummy:dummy_material` block tag
   * Despite now being a Dummy Material:tm:, Crying Obsidian is not on the list of possible materials a Dummy Altar can spawn with.
@@ -95,6 +98,8 @@ Legend:
   * Together with the en-masse macro removal and the new tick scheduler, this should make both packs run a fair bit faster on most systems.
 * 🔧 Removed block tag `#dummy_lib:transparent` in favor of using the vanilla `#minecraft:blocks_motion` inversely to how the old tag was used.
 * 🔧 Removed compatibility fixes for v2.0.1 and prior, as these are now unreachable due to v2.1.0 changes to scoreboard objectives.
+* 🔧 Removed unused Dummynomicon book.
+* 🔧 Removed Krismas.
 
 ## v2.0.1 - 2026-12-25
 

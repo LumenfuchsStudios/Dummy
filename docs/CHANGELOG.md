@@ -23,10 +23,20 @@ Legend:
 <!-- Totally irrelevant changelog ahead, not much changed this release. ;) -->
 
 * ✳️ Changed license from MIT to Apache 2.0 for all subsequent versions; Earlier releases (v2.0.1 and before) are still licensed under MIT.
+* ✳️ Reintroduced version overlays! *Lumenfuchs' Dummy* is now not only compatible with all of its historical versions (i.e. Minecraft 1.21.2 to 1.21.8), but *all* versions between `1.21` and `26.4.1`!
+  * In practice, this means you can finally play *Lumenfuchs' Dummy* with your favorite 1.21.1 modpack. Enjoy! :D
+  * To be more thorough, the following Minecraft versions received **full** support as of v2.1.0:
+    * Minecraft 1.21.x (1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11)
+    * Minecraft 26.x (26.1, 26.2, 26.3)
+  * That's the largest range of supported Minecraft versions in all of *Lumenfuchs' Dummy*'s history! (and by a large margin!)
 * 🐛 Fixed Dummy taking 9 total damage from being hurt by the Cleanser when about to attack a player, instead of the intended 8 damage.
   * Not that big of a bug, but hey, we were squashing 'em all in this update!
 * 🐛 Fixed DummyLib entities taking knockback from the wrong player in multiplayer.
 * 🐛 Fixed DummyLib entities reacting to the wrong player's attack when hurt in multiplayer (e.g. by triggering the Cleanser's effect if a closer player was holding it, not the attacker themselves)
+* 🐛 Fixed outdated link to this changelog in the update message. Oops!
+* 🐛 Fixed Glowstone block not being consumed when used to reduce a Dummy Altar's cooldown.
+* 🐛 Fixed Echo Shards not being consumed when used to trigger a certain Dummy Altar ability.
+* 🐛 Fixed Dummies and Seekers rotating each other's limbs even if they didn't own it.
 * ⭐ "Added" Mimics, aggressive foes with much deadlier damage, but greatly reduced durability.
   * Has a 10% chance to replace any Dummy spawn, natural or otherwise (configuration coming soon:tm:)
   * Is faster than a Seeker, with the largest on-contact damage of all three entities (at a whopping 6 damage per hit).
@@ -43,11 +53,12 @@ Legend:
 * ⭐ Hurting a Dummy or Mimic now deals a small thorns damage to the attacker. Guess the Dummy's finally realized what Thorns was actually meant for.
   * As with previous on-hit features, this is guaranteed to only trigger for the *actual* attacker in multiplayer, thanks to recent internal changes to the Dummy's engine (DummyLib). Neat!
 * ⭐ Stun-locked Dummies (and Mimics) now have a small chance every tick to "break free", replacing the offending block with fire. As of current, the following requirements must be met for this to occur:
-  * The block must be directly at the Dummy's feet.
-  * The block must **not** be a Redstone Block.
+  * The block must be at the Dummy's feet or eye level.
+  * There must **not** be a Redstone Block at the Dummy's eyes or feet.
   * "Dummy Griefing" must be enabled in the current world.
-  * If all conditions are met, every tick has a 1% chance to break the Dummy free of the current stunlocking block (most often a Redstone Torch).
-* ⭐ Sleeping while a Dummy is within stalking distance now forces the player to wake up and "respawns" the Dummy above them.
+  * If all conditions are met, every tick has a 1% chance to break the stunlocking block, replacing it with fire or (if placing fire fails) air.
+  * All players within a 64-block radius can hear when a Dummy breaks free of a stunlock.
+* ⭐ Sleeping while a Dummy is within stalking distance now forces the player to wake up and teleports the Dummy above them.
 * 🔺 Dialed down a bit drop rates for the Dummy's items, as promised from v2.0.1. They are still more common than in prior versions, however.
 * 🔺 *Dimensional Bore* now leaves a Tinted Glass at the Dummy's feet. No longer shall you fall into the holes left by a teleporting Dummy.
 * 🔺 Increased on-contact damage dealt by Seekers from 2 to 4 damage. Now they stingy.
@@ -55,8 +66,16 @@ Legend:
   * "Dummy Staring Distance": 128 -> 32 blocks
   * "Dummy Stalking Distance": 512 -> 64 blocks
 * 🔺 Increased distance for the Dummy Altar's activation rite from 4 to 8 blocks.
+* 🔺 The Dummy Altar's structure can now be made of obsidian, in account of recent changes to the `#lumenfuchs-dummy:dummy_material` block tag
+  * Despite now being a Dummy Material:tm:, Crying Obsidian is not on the list of possible materials a Dummy Altar can spawn with.
+* 🔺 Greatly "expanded" list of biomes the Dummy Altar is allowed to spawn on
+  * Mostly just inlined biome tags (in addition to using the tags themselves) to ensure correct behavior in older versions.
 * 🔺 Tweaked status effects from negative Purity to be a bit less annoying at -20 Purity.
 * 🔺 Tweaked dummy entities' acceleration at low values to be slightly less abrupt.
+* 🔺 The Dummy no longer stops UI sounds with its attack ability, mostly due to incompatibilities with older versions.
+* 🔺 Tweaking "Appearance" settings now automatically updates existing dummy entities to reflect the new appearance. Enjoy :)
+* 🔺 Toggling "Weeping Dummy" off now automatically clears the "looked at" flag of existing dummy entities. Maybe enjoy? :think:
+* 🔧 DummyLib entities now reset their limbs when hurt or killed for better parity with vanilla mobs' behavior.
 * 🔧 Reorganized settings' internals to be both easier to manage and simpler to extend.
   * As a side effect, several "toggle" functions were removed in favor of using a macro-based alternative. If you were using one of them, see the link above on how to migrate to the new system.
 * 🔧 Improved random spawning logic for spawning a Dummy when the player is under open skies.
@@ -75,7 +94,7 @@ Legend:
 * 🔧 Optimized a variety of DummyLib and Lumenfuchs' Dummy functions by separating related command groups into their own functions.
   * Together with the en-masse macro removal and the new tick scheduler, this should make both packs run a fair bit faster on most systems.
 * 🔧 Removed block tag `#dummy_lib:transparent` in favor of using the vanilla `#minecraft:blocks_motion` inversely to how the old tag was used.
-<!-- * Top 10 things this update totally did: re-add compatibility for Minecraft 1.21.8 and below. :D -->
+* 🔧 Removed compatibility fixes for v2.0.1 and prior, as these are now unreachable due to v2.1.0 changes to scoreboard objectives.
 
 ## v2.0.1 - 2026-12-25
 

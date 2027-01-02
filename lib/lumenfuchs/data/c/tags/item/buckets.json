@@ -1,0 +1,19 @@
+{
+  "values": [
+    "bucket",
+    "water_bucket",
+    "lava_bucket",
+    "milk_bucket",
+    "powder_snow_bucket",
+    "cod_bucket",
+    "salmon_bucket",
+    "pufferfish_bucket",
+    "tropical_fish_bucket",
+    "axolotl_bucket",
+    "tadpole_bucket",
+    {
+      "id": "sulfur_cube_bucket",
+      "required": false
+    }
+  ]
+}

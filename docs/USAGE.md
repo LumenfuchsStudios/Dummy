@@ -10,7 +10,7 @@ The Dummy is a condensed mass of darkness, said to be from the depths of the Voi
 
 By default, the Dummy does not spawn on its own (see [#Natural Spawning](#dummynatural_spawning-default-true)). In order to be present in a world, the player must summon it by either of two methods:
 
-* Running the command: `/function lumenfuchs-dummy:dummy/summon`
+* Running the command: `/function lumenfuchs-dummy:entity/dummy/summon`
 * Building a Dummy Totem, made with (almost) any black-dyed material placed in a T shape, with a Glowstone block at its top.
 
 ![The Dummy Totem, an omen of darkness and destruction.](./.github/assets/dummy_totem.png)
@@ -40,7 +40,7 @@ The datapack is a proof-of-concept at creating entities without basing it on an 
 
 The Dummy is composed of six `minecraft:item_display` entities (the "limbs" -- arms, legs, torso and head) and one `minecraft:interaction` (the hitbox).
 
-All composing entities are assigned a Globally Unique Identifier (with the `dummy_lib.guid` objective) at spawn, which the `interaction` entity uses for moving the correct limbs around. A custom *move* function is implemented (as `dummy_lib:physics/move`), which teleports all limbs by their GUID to the target position, then realigns each one with the correct Y position. All other functions which target the limbs also use this GUID for ensuring the targeted limb belongs to that Dummy.
+All composing entities are assigned a Globally Unique Identifier (with the `c.guid` objective) at spawn, which the `interaction` entity uses for moving the correct limbs around. A custom *move* function is implemented (as `dummy_lib:physics/move`), which teleports all limbs by their GUID to the target position, then realigns each one with the correct Y position. All other functions which target the limbs also use this GUID for ensuring the targeted limb belongs to that Dummy.
 
 Some observations on working with a non-mob custom entity:
 

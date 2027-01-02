@@ -1,0 +1,13 @@
+{
+    "values": [
+        "#coal_ores",
+        "#copper_ores",
+        "#diamond_ores",
+        "#emerald_ores",
+        "#gold_ores",
+        "#iron_ores",
+        "#lapis_ores",
+        "#redstone_ores",
+        "nether_quartz_ore"
+    ]
+}

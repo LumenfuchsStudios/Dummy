@@ -1,5 +1,5 @@
 {
 	"values": [
-		"dummy_lib:__core/load"
+		"dummy_lib:core/load"
 	]
 }

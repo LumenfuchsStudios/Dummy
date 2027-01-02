@@ -1,0 +1,10 @@
+{
+    "values": [
+        {
+            "id": "copper_golem",
+            "required": false
+        },
+        "iron_golem",
+        "snow_golem"
+    ]
+}

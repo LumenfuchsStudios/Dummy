@@ -1,0 +1,13 @@
+{
+    "values": [
+        {
+            "id": "cushion",
+            "required": false
+        },
+        "end_crystal",
+        "glow_item_frame",
+        "item_frame",
+        "leash_knot",
+        "painting"
+    ]
+}

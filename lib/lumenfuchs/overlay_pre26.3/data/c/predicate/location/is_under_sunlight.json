@@ -1,0 +1,32 @@
+{
+	"condition": "all_of",
+	"terms": [
+		{
+			"condition": "inverted",
+			"term": {
+				"condition": "time_check",
+				"clock": "minecraft:overworld",
+				"value": {
+					"min": 13000,
+					"max": 23000
+				},
+				"period": 24000
+			}
+		},
+		{
+			"condition": "location_check",
+			"predicate": {
+				"can_see_sky": true,
+				"light": {
+					"light": {
+						"min": 1
+					}
+				}
+			}
+		},
+		{
+			"condition": "weather_check",
+			"thundering": false
+		}
+	]
+}

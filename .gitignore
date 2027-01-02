@@ -4,4 +4,8 @@
 build
 out
 
+__pycache__
+
+spyglass.json
+
 .*

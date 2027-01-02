@@ -1,0 +1,24 @@
+{
+  "values": [
+    "#impact_projectiles",
+    "eye_of_ender",
+    "ender_pearl",
+    {
+      "id": "potion",
+      "required": false
+    },
+    {
+      "id": "splash_potion",
+      "required": false
+    },
+    {
+      "id": "lingering_potion",
+      "required": false
+    },
+    "shulker_bullet",
+    "experience_bottle",
+    "fishing_bobber",
+    "llama_spit",
+    "trident"
+  ]
+}

@@ -1,0 +1,1 @@
+$execute facing entity @p[nbt={ UUID: $(UUID) }, distance=..32] eyes run return run $(command)

@@ -1,0 +1,1 @@
+$execute as @p[nbt={ UUID: $(UUID) }, distance=..32] unless items entity @s weapon.mainhand $(item) run return run $(command)

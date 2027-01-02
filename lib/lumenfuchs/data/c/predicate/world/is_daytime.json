@@ -1,0 +1,4 @@
+{
+  "type": "inverted",
+  "term": "c:world/is_nighttime"
+}

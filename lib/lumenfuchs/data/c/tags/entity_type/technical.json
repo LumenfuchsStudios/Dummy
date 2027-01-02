@@ -1,0 +1,25 @@
+{
+  "values": [
+    "#c:blocks",
+    "#c:vehicles",
+    "#c:projectiles",
+    "#c:stationary",
+    "area_effect_cloud",
+    "armor_stand",
+    "evoker_fangs",
+    "experience_orb",
+    "fishing_bobber",
+    "item",
+    "lightning_bolt",
+    "ominous_item_spawner",
+    {
+      "id": "mannequin",
+      "required": false
+    },
+    "block_display",
+    "item_display",
+    "text_display",
+    "interaction",
+    "marker"
+  ]
+}

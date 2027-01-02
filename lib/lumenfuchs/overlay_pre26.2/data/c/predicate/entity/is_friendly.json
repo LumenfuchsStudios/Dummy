@@ -1,0 +1,19 @@
+{
+  "condition": "any_of",
+  "terms": [
+    {
+      "condition": "inverted",
+      "term": {
+        "condition": "reference",
+        "name": "c:entity/is_hostile"
+      }
+    },
+    {
+      "condition": "entity_properties",
+      "entity": "this",
+      "predicate": {
+        "nbt": "{ Tags: [ c.is_friendly ] }"
+      }
+    }
+  ]
+}

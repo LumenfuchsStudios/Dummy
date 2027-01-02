@@ -1,0 +1,49 @@
+{
+  "values": [
+    "#cave_vines",
+    "#leaves",
+    "#wool",
+    {
+      "id": "#wool_slabs",
+      "required": false
+    },
+    {
+      "id": "#wool_stairs",
+      "required": false
+    },
+    {
+      "id": "bush",
+      "required": false
+    },
+    "cobweb",
+    "dead_bush",
+    "fern",
+    "glow_lichen",
+    "hanging_roots",
+    "large_fern",
+    "nether_sprouts",
+    {
+      "id": "pale_hanging_moss",
+      "required": false
+    },
+    "seagrass",
+    {
+      "id": "short_dry_grass",
+      "required": false
+    },
+    "short_grass",
+    "small_dripleaf",
+    {
+      "id": "tall_dry_grass",
+      "required": false
+    },
+    "tall_grass",
+    "tall_seagrass",
+    "tripwire",
+    "twisting_vines",
+    "twisting_vines_plant",
+    "vine",
+    "weeping_vines",
+    "weeping_vines_plant"
+  ]
+}

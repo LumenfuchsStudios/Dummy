@@ -1,7 +1,9 @@
 {
     "pack": {
         "description": "Translation pack for Lumenfuchs' Dummy.",
-        "min_format": [97, 1],
+        "pack_format": 97,
+        "supported_formats": [34, 104],
+        "min_format": 34,
 		"max_format": 104
     }
 }

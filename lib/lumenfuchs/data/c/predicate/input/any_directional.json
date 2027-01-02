@@ -1,0 +1,9 @@
+{
+  "type": "any_of",
+  "terms": [
+    "c:input/forward",
+    "c:input/backward",
+    "c:input/left",
+    "c:input/right"
+  ]
+}

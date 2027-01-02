@@ -1,0 +1,9 @@
+{
+    "values": [
+        "#is_forest",
+        "#is_taiga",
+        "#is_savanna",
+        "#is_jungle",
+        "#has_structure/village_plains"
+    ]
+}

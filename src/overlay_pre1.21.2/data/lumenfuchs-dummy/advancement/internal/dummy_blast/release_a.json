@@ -1,0 +1,31 @@
+{
+	"criteria": {
+		"requirement": {
+			"trigger": "consume_item",
+			"conditions": {
+				"item": {
+					"items": "echo_shard",
+					"components": {
+						"custom_data": {
+							"lumenfuchs-dummy.items.dummy_attack": true
+						}
+					}
+				},
+				"player": {
+					"equipment": {
+						"mainhand": {
+							"components": {
+								"custom_data": {
+									"lumenfuchs-dummy.items.dummy_attack": true
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"rewards": {
+		"function": "lumenfuchs-dummy:item/dummy_attack/release_a"
+	}
+}

@@ -1,0 +1,29 @@
+{
+  "values": [
+    "bee",
+    "cave_spider",
+    "dolphin",
+    "drowned",
+    "enderman",
+    "fox",
+    "goat",
+    "iron_golem",
+    "llama",
+    {
+      "id": "nautilus",
+      "required": false
+    },
+    "panda",
+    "piglin",
+    "polar_bear",
+    "pufferfish",
+    "spider",
+    "trader_llama",
+    "wolf",
+    {
+      "id": "zombie_nautilus",
+      "required": false
+    },
+    "zombified_piglin"
+  ]
+}

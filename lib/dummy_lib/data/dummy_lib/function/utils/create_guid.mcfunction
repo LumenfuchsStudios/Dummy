@@ -4,12 +4,12 @@
 
 
 # Set target
-scoreboard players operation @s dummy_lib.guid = #dummy_lib_guid dummy_lib.guid
+scoreboard players operation @s c.guid = #dummy_lib_guid c.guid
 
 # Set limbs
-execute positioned ~ ~1 ~ as @e[type=#dummy_lib:technical, tag=dummy_lib.entity.dummy_limb, distance=..2] \
-        unless score @s dummy_lib.guid matches 1.. run scoreboard players operation @s dummy_lib.guid = #dummy_lib_guid dummy_lib.guid
+execute positioned ~ ~1 ~ as @e[type=#c:technical, tag=dummy_lib.entity.dummy_limb, distance=..2] \
+        unless score @s c.guid matches 1.. run scoreboard players operation @s c.guid = #dummy_lib_guid c.guid
 
 
 # Increase global GUID
-scoreboard players add #dummy_lib_guid dummy_lib.guid 1
+scoreboard players add #dummy_lib_guid c.guid 1

@@ -1,0 +1,20 @@
+{
+  "type": "any_of",
+  "terms": [
+    {
+      "type": "inverted",
+      "term": "c:entity/is_hostile"
+    },
+    {
+      "type": "entity_properties",
+      "entity": "this",
+      "predicate": {
+        "entity_tags": {
+          "any_of": [
+            "c.is_friendly"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+    "values": [
+        "cat",
+        "donkey",
+        "horse",
+        "llama",
+        "mule",
+        {
+            "id": "nautilus",
+            "required": false
+        },
+        "parrot",
+        "skeleton_horse",
+        "trader_llama",
+        "wolf",
+        "zombie_horse",
+        {
+            "id": "zombie_nautilus",
+            "required": false
+        }
+    ]
+}

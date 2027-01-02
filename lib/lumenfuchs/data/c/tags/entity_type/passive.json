@@ -1,0 +1,52 @@
+{
+  "values": [
+    "allay",
+    "armadillo",
+    "axolotl",
+    "bat",
+    "camel",
+    {
+      "id": "camel_husk",
+      "required": false
+    },
+    "cat",
+    "chicken",
+    "cod",
+    {
+      "id": "copper_golem",
+      "required": false
+    },
+    "cow",
+    "donkey",
+    "frog",
+    "glow_squid",
+    {
+      "id": "happy_ghast",
+      "required": false
+    },
+    "horse",
+    "mooshroom",
+    "mule",
+    "ocelot",
+    "parrot",
+    "pig",
+    "rabbit",
+    "salmon",
+    "sheep",
+    "skeleton_horse",
+    "sniffer",
+    "snow_golem",
+    "squid",
+    "strider",
+    {
+      "id": "sulfur_cube",
+      "required": false
+    },
+    "tadpole",
+    "tropical_fish",
+    "turtle",
+    "villager",
+    "wandering_trader",
+    "zombie_horse"
+  ]
+}

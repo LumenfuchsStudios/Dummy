@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#c:mounts",
+    "#c:tameable",
+    "#c:golems",
+    "player",
+    "villager",
+    "wandering_trader"
+  ]
+}
